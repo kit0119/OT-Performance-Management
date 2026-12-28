@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_documentation element="" label="Performance" language="en" table="x_aenpl_ot_perfo_0_performance">
+        <sys_documentation action="INSERT_OR_UPDATE">
+            <element/>
+            <help/>
+            <hint/>
+            <label>Performance</label>
+            <language>en</language>
+            <name>x_aenpl_ot_perfo_0_performance</name>
+            <plural>Performances</plural>
+            <sys_class_name>sys_documentation</sys_class_name>
+            <sys_created_by>Kunal.K</sys_created_by>
+            <sys_created_on>2026-02-27 07:46:10</sys_created_on>
+            <sys_id>281cc7fdeb13fa90eb98f82000d0cdbd</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>Performance</sys_name>
+            <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+            <sys_update_name>sys_documentation_x_aenpl_ot_perfo_0_performance__en</sys_update_name>
+            <sys_updated_by>Kunal.K</sys_updated_by>
+            <sys_updated_on>2026-02-27 07:46:10</sys_updated_on>
+            <url/>
+            <url_target/>
+        </sys_documentation>
+    </sys_documentation>
+</record_update>

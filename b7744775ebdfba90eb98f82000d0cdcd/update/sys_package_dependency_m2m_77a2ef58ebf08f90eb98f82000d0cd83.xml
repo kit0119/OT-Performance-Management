@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_package_dependency_m2m">
+    <sys_package_dependency_m2m action="INSERT_OR_UPDATE">
+        <dependency display_value="CMDB CI Class Models" source="sn_cmdb_ci_class">ae99d84b2320330006c0110d96bf65b3</dependency>
+        <min_version>1.81.1</min_version>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-05-08 07:08:16</sys_created_on>
+        <sys_id>77a2ef58ebf08f90eb98f82000d0cd83</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-05-08 07:08:16</sys_updated_on>
+    </sys_package_dependency_m2m>
+</record_update>

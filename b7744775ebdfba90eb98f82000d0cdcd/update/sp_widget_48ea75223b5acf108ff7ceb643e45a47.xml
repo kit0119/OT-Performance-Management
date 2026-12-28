@@ -1,0 +1,1248 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function ($scope) {
+  var c = this;
+
+  $scope.viewMode = $scope.data.viewMode || 'summary';
+
+  // Instantiate filters using the response variables provided by the Server Script execution
+  $scope.filters = {
+    target_date: $scope.data.targetDate ? new Date($scope.data.targetDate) : new Date(),
+    start_date: $scope.data.startDate ? new Date($scope.data.startDate) : null,
+    end_date: $scope.data.endDate ? new Date($scope.data.endDate) : null,
+    shift: $scope.data.selectedShift || '1', // Fallback to 'A' safely on startup
+    shop_name: $scope.data.selectedShop || ''
+  };
+
+  function computeBars() {
+    if ($scope.viewMode === 'comparison' && $scope.data.points) {
+      if (!$scope.data.maxValue) return;
+      $scope.data.points.forEach(function (p) {
+        p.expectedPct = (p.expected / $scope.data.maxValue) * 100;
+        p.actualPct = (p.actual / $scope.data.maxValue) * 100;
+      });
+    } else if ($scope.viewMode === 'summary' && $scope.data.blocks) {
+      if (!$scope.data.summaryMaxValue) return;
+      $scope.data.blocks.forEach(function (b) {
+        b.expectedPct = (b.expected / $scope.data.summaryMaxValue) * 100;
+        b.actualPct = (b.actual / $scope.data.summaryMaxValue) * 100;
+      });
+    }
+  }
+
+  computeBars();
+
+  function toLocalDateString(d) {
+    if (!d) return '';
+    var year = d.getFullYear();
+    var month = ('0' + (d.getMonth() + 1)).slice(-2);
+    var day = ('0' + d.getDate()).slice(-2);
+    return year + '-' + month + '-' + day;
+  }
+
+  c.applyFilters = function () {
+    var input = {
+      viewMode: $scope.viewMode,
+      shift: $scope.filters.shift,
+      shop_name: $scope.filters.shop_name,
+      target_date: toLocalDateString($scope.filters.target_date),
+      start_date: toLocalDateString($scope.filters.start_date),
+      end_date: toLocalDateString($scope.filters.end_date)
+    };
+
+    c.server.get(input).then(function (res) {
+      $scope.data = res.data;
+      if ($scope.data.targetDate) $scope.filters.target_date = new Date($scope.data.targetDate);
+      if ($scope.data.startDate) $scope.filters.start_date = new Date($scope.data.startDate);
+      if ($scope.data.endDate) $scope.filters.end_date = new Date($scope.data.endDate);
+      computeBars();
+    });
+  };
+
+  c.switchView = function (mode) {
+    $scope.viewMode = mode;
+    
+    // Explicitly check view toggle context updates
+    if (mode === 'comparison') {
+      // Force 'Shift A' if no value is present, and set default 'BIW SHOP'
+      if (!$scope.filters.shift || $scope.filters.shift === '') {
+        $scope.filters.shift = '1';
+      }
+      if (!$scope.filters.shop_name || $scope.filters.shop_name === '') {
+        $scope.filters.shop_name = 'BIW SHOP';
+      }
+    } else if (mode === 'summary') {
+      // Keep 'Shift A' as default, but wipe Shop Name back to "All"
+      if (!$scope.filters.shift || $scope.filters.shift === '') {
+        $scope.filters.shift = 'A';
+      }
+      $scope.filters.shop_name = '';
+    }
+
+    c.applyFilters();
+  };
+};
+
+// api.controller = function ($scope) {
+//   var c = this;
+
+
+//   $scope.viewMode = $scope.data.viewMode || 'summary';
+
+//   $scope.filters = {
+//     target_date: $scope.data.targetDate ? new Date($scope.data.targetDate) : new Date(),
+//     start_date: $scope.data.startDate ? new Date($scope.data.startDate) : null,
+//     end_date: $scope.data.endDate ? new Date($scope.data.endDate) : null,
+//     shift: $scope.data.selectedShift || '1', // Changed from '' to 'A'
+//     shop_name: $scope.data.selectedShop || ''
+//   };
+
+//   function computeBars() {
+//     if ($scope.viewMode === 'comparison' && $scope.data.points) {
+//       if (!$scope.data.maxValue) return;
+//       $scope.data.points.forEach(function (p) {
+//         p.expectedPct = (p.expected / $scope.data.maxValue) * 100;
+//         p.actualPct = (p.actual / $scope.data.maxValue) * 100;
+//       });
+//     } else if ($scope.viewMode === 'summary' && $scope.data.blocks) {
+//       if (!$scope.data.summaryMaxValue) return;
+//       $scope.data.blocks.forEach(function (b) {
+//         b.expectedPct = (b.expected / $scope.data.summaryMaxValue) * 100;
+//         b.actualPct = (b.actual / $scope.data.summaryMaxValue) * 100;
+//       });
+//     }
+//   }
+
+
+//   computeBars();
+
+//   function toLocalDateString(d) {
+//     if (!d) return '';
+//     var year = d.getFullYear();
+//     var month = ('0' + (d.getMonth() + 1)).slice(-2);
+//     var day = ('0' + d.getDate()).slice(-2);
+//     return year + '-' + month + '-' + day;
+//   }
+
+//   c.applyFilters = function () {
+//     var input = {
+//       viewMode: $scope.viewMode,
+//       shift: $scope.filters.shift,
+//       shop_name: $scope.filters.shop_name,
+//       target_date: toLocalDateString($scope.filters.target_date),
+//       start_date: toLocalDateString($scope.filters.start_date),
+//       end_date: toLocalDateString($scope.filters.end_date)
+//     };
+
+//     c.server.get(input).then(function (res) {
+//       $scope.data = res.data;
+//       if ($scope.data.targetDate) $scope.filters.target_date = new Date($scope.data.targetDate);
+//       if ($scope.data.startDate) $scope.filters.start_date = new Date($scope.data.startDate);
+//       if ($scope.data.endDate) $scope.filters.end_date = new Date($scope.data.endDate);
+//       computeBars();
+//     });
+//   };
+
+//  /* c.switchView = function (mode) {
+//     $scope.viewMode = mode;
+//     c.applyFilters();
+//   };*/
+
+//   c.switchView = function (mode) {
+//     $scope.viewMode = mode;
+    
+//     var input = {
+//       viewMode: $scope.viewMode,
+//       shift: $scope.filters.shift,
+//       shop_name: $scope.filters.shop_name,
+//       target_date: toLocalDateString($scope.filters.target_date),
+//       start_date: toLocalDateString($scope.filters.start_date),
+//       end_date: toLocalDateString($scope.filters.end_date)
+//     };
+
+//     c.server.get(input).then(function (res) {
+//       $scope.data = res.data;
+//       if ($scope.data.targetDate) $scope.filters.target_date = new Date($scope.data.targetDate);
+//       if ($scope.data.startDate) $scope.filters.start_date = new Date($scope.data.startDate);
+//       if ($scope.data.endDate) $scope.filters.end_date = new Date($scope.data.endDate);
+//       computeBars();
+//     });
+//   };
+// };]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.ot-widget {&#13;
+  font-family: Arial, sans-serif;&#13;
+  padding: 16px;&#13;
+  background: #fff;&#13;
+}&#13;
+&#13;
+.header {&#13;
+  margin-bottom: 12px;&#13;
+}&#13;
+&#13;
+.title {&#13;
+  font-size: 18px;&#13;
+  font-weight: 700;&#13;
+  color: #444;&#13;
+}&#13;
+&#13;
+.subtitle {&#13;
+  font-size: 13px;&#13;
+  color: #666;&#13;
+  margin-top: 4px;&#13;
+}&#13;
+&#13;
+.legend {&#13;
+  display: flex;&#13;
+  gap: 18px;&#13;
+  margin-bottom: 16px;&#13;
+  font-size: 13px;&#13;
+  align-items: center;&#13;
+}&#13;
+&#13;
+.legend strong {&#13;
+  margin-right: 2px;&#13;
+}&#13;
+&#13;
+.key {&#13;
+  display: inline-block;&#13;
+  width: 12px;&#13;
+  height: 12px;&#13;
+  margin-right: 6px;&#13;
+  border-radius: 2px;&#13;
+}&#13;
+&#13;
+.key.expected, .progress-bar.expected, .bar.expected { &#13;
+  background: #4e79a7; &#13;
+}&#13;
+.key.actual { &#13;
+  background: #e74c3c; &#13;
+}&#13;
+.progress-bar.actual.red, .bar.actual.red { &#13;
+  background: #e74c3c; &#13;
+}&#13;
+.progress-bar.actual.amber, .bar.actual.amber { &#13;
+  background: #f39c12; &#13;
+}&#13;
+.progress-bar.actual.green, .bar.actual.green { &#13;
+  background: #2ca02c; &#13;
+}&#13;
+&#13;
+.filters {&#13;
+  display: flex;&#13;
+  gap: 14px;&#13;
+  align-items: flex-end;&#13;
+  flex-wrap: wrap;&#13;
+  margin-bottom: 14px;&#13;
+  padding-bottom: 12px;&#13;
+  border-bottom: 1px solid #eee;&#13;
+}&#13;
+&#13;
+.filter-item {&#13;
+  display: flex;&#13;
+  flex-direction: column;&#13;
+  font-size: 12px;&#13;
+  color: #666;&#13;
+}&#13;
+&#13;
+.filter-item input,&#13;
+.filter-item select {&#13;
+  margin-top: 4px;&#13;
+  padding: 6px 8px;&#13;
+  border: 1px solid #ccc;&#13;
+  border-radius: 4px;&#13;
+  font-size: 13px;&#13;
+  min-width: 140px;&#13;
+  height: 34px;&#13;
+  box-sizing: border-box;&#13;
+}&#13;
+&#13;
+.action-btn {&#13;
+  padding: 7px 16px;&#13;
+  color: #fff;&#13;
+  border: none;&#13;
+  border-radius: 4px;&#13;
+  font-size: 13px;&#13;
+  cursor: pointer;&#13;
+  height: 34px;&#13;
+  transition: background 0.2s ease;&#13;
+}&#13;
+&#13;
+.apply-btn { background: #4e79a7; }&#13;
+.apply-btn:hover { background: #3d6489; }&#13;
+.compare-btn { background: #2c3e50; }&#13;
+.compare-btn:hover { background: #1a252f; }&#13;
+.back-btn { background: #7f8c8d; }&#13;
+.back-btn:hover { background: #95a5a6; }&#13;
+&#13;
+.summary-container {&#13;
+  display: flex;&#13;
+  flex-direction: column;&#13;
+  gap: 16px;&#13;
+}&#13;
+&#13;
+.block-card {&#13;
+  border: 1px solid #eef0f2;&#13;
+  border-radius: 6px;&#13;
+  padding: 14px 20px;&#13;
+  background: #fff;&#13;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.02);&#13;
+}&#13;
+&#13;
+.block-title {&#13;
+  font-size: 14px;&#13;
+  font-weight: 700;&#13;
+  color: #333;&#13;
+  margin-bottom: 10px;&#13;
+}&#13;
+&#13;
+.progress-row {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  margin-bottom: 6px;&#13;
+  font-size: 12px;&#13;
+}&#13;
+&#13;
+.row-label {&#13;
+  width: 70px;&#13;
+  color: #666;&#13;
+}&#13;
+&#13;
+.progress-track {&#13;
+  flex: 1;&#13;
+  background: #f2f2f2;&#13;
+  height: 16px;&#13;
+  border-radius: 3px;&#13;
+  overflow: hidden;&#13;
+  margin-right: 12px;&#13;
+}&#13;
+&#13;
+.progress-bar {&#13;
+  height: 100%;&#13;
+  border-radius: 3px 0 0 3px;&#13;
+}&#13;
+&#13;
+.row-value {&#13;
+  width: 30px;&#13;
+  text-align: right;&#13;
+  font-weight: 600;&#13;
+  color: #444;&#13;
+}&#13;
+&#13;
+/* --- Chart Layout Section --- */&#13;
+&#13;
+.chart {&#13;
+  display: flex;&#13;
+  gap: 12px;&#13;
+  height: 360px;&#13;
+  border: 1px solid #ddd;&#13;
+  border-radius: 8px;&#13;
+  padding: 24px 16px 16px 16px;&#13;
+  box-sizing: border-box;&#13;
+  background: #fff;&#13;
+}&#13;
+&#13;
+/* 1. Anchored Y-axis */&#13;
+.y-axis {&#13;
+  width: 40px;&#13;
+  display: flex;&#13;
+  flex-direction: column;&#13;
+  justify-content: space-between;&#13;
+  align-items: flex-end;&#13;
+  font-size: 11px;&#13;
+  color: #666;&#13;
+  padding-right: 6px;&#13;
+  flex-shrink: 0; &#13;
+  margin-bottom: 24px; /* Matches the baseline grid gap */&#13;
+}&#13;
+&#13;
+/* 2. Scrollable plot context */&#13;
+.plot-area {&#13;
+  flex: 1;&#13;
+  position: relative;&#13;
+  display: flex;&#13;
+  align-items: flex-end;&#13;
+  overflow-x: auto; &#13;
+  overflow-y: hidden; &#13;
+  height: 100%;&#13;
+}&#13;
+&#13;
+/* 3. Global grid lines spanning container space */&#13;
+.grid-lines {&#13;
+  position: absolute;&#13;
+  top: 14px; &#13;
+  left: 0;&#13;
+  bottom: 24px; &#13;
+  right: 0;&#13;
+  display: flex;&#13;
+  flex-direction: column;&#13;
+  justify-content: space-between;&#13;
+  pointer-events: none;&#13;
+}&#13;
+&#13;
+.grid-lines div { &#13;
+  border-top: 1px solid #eee; &#13;
+  width: 100%;&#13;
+}&#13;
+&#13;
+/* 4. Bars flex wrapper row */&#13;
+.bars-row {&#13;
+  display: flex;&#13;
+  align-items: flex-end;&#13;
+  justify-content: flex-start; &#13;
+  gap: 40px; &#13;
+  position: relative;&#13;
+  z-index: 1;&#13;
+  height: 100%; &#13;
+  padding-left: 10px;&#13;
+  padding-right: 10px;&#13;
+  min-width: max-content; &#13;
+  box-sizing: border-box;&#13;
+}&#13;
+&#13;
+.day-group {&#13;
+  display: flex;&#13;
+  flex-direction: column;&#13;
+  align-items: center;&#13;
+  flex-shrink: 0;&#13;
+  height: 100%; &#13;
+  justify-content: flex-end; &#13;
+}&#13;
+&#13;
+.bar-group {&#13;
+  flex: 1;&#13;
+  display: flex;&#13;
+  gap: 12px;              &#13;
+  align-items: flex-end;&#13;
+  justify-content: center;&#13;
+  height: calc(100% - 24px); &#13;
+  padding-top: 14px; &#13;
+  box-sizing: border-box;&#13;
+}&#13;
+&#13;
+.bar-container {&#13;
+  display: flex;&#13;
+  flex-direction: column;&#13;
+  justify-content: flex-end;&#13;
+  align-items: center;&#13;
+  height: 100%;&#13;
+}&#13;
+&#13;
+.bar-value {&#13;
+  font-size: 10px;&#13;
+  font-weight: 600;&#13;
+  color: #444;&#13;
+  margin-bottom: 4px;&#13;
+  text-align: center;&#13;
+}&#13;
+&#13;
+.bar {&#13;
+  width: 36px;           &#13;
+  border-radius: 4px 4px 0 0;&#13;
+  transition: height 0.2s ease-in-out;&#13;
+  position: relative; /* Context parent container for absolute textual layers */&#13;
+}&#13;
+&#13;
+/* --- Absolute Inner Bar Labels (E / A) --- */&#13;
+.inner-bar-label {&#13;
+  position: absolute;&#13;
+  bottom: 6px; &#13;
+  left: 0;&#13;
+  right: 0;&#13;
+  text-align: center;&#13;
+  font-size: 11px;&#13;
+  font-weight: 800;&#13;
+  color: #ffffff; &#13;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4); &#13;
+  pointer-events: none;&#13;
+}&#13;
+&#13;
+/* 5. Date tick styles */&#13;
+.x-label {&#13;
+  height: 24px;&#13;
+  line-height: 24px; &#13;
+  font-size: 11px;&#13;
+  font-weight: bold;&#13;
+  color: #333;&#13;
+  text-align: center;&#13;
+  box-sizing: border-box;&#13;
+}&#13;
+&#13;
+/* --- Empty Fallback States --- */&#13;
+.no-data-card {&#13;
+  display: flex;&#13;
+  flex-direction: column;&#13;
+  align-items: center;&#13;
+  justify-content: center;&#13;
+  border: 1px dashed #ccc;&#13;
+  border-radius: 8px;&#13;
+  background-color: #fafafa;&#13;
+  padding: 40px 20px;&#13;
+  text-align: center;&#13;
+  color: #666;&#13;
+  margin-top: 10px;&#13;
+}&#13;
+&#13;
+.no-data-card i {&#13;
+  font-size: 32px;&#13;
+  color: #999;&#13;
+  margin-bottom: 12px;&#13;
+}&#13;
+&#13;
+.no-data-card p {&#13;
+  font-size: 14px;&#13;
+  font-weight: 600;&#13;
+  margin: 0;&#13;
+}&#13;
+&#13;
+/* --- Metric Card Component Blocks --- */&#13;
+.shop-metrics-grid {&#13;
+  display: flex;&#13;
+  margin-top: 14px;&#13;
+  padding-top: 10px;&#13;
+  border-top: 1px dashed #eef0f2;&#13;
+  gap: 12px; &#13;
+}&#13;
+&#13;
+.metric-cell {&#13;
+  flex: 1;&#13;
+  text-align: center;&#13;
+  padding: 10px 4px;&#13;
+  border-radius: 6px;&#13;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.03); &#13;
+}&#13;
+&#13;
+.metric-lbl {&#13;
+  font-size: 11px;&#13;
+  text-transform: uppercase;&#13;
+  font-weight: 700;&#13;
+  margin-bottom: 4px;&#13;
+}&#13;
+&#13;
+.metric-val {&#13;
+  font-size: 16px;&#13;
+  font-weight: 700;&#13;
+}&#13;
+&#13;
+/* --- Card Gradients &amp; Layout Theme Outlines --- */&#13;
+.jph-cell {&#13;
+  background: linear-gradient(to bottom, #ffffff 50%, #f2f7f5 100%);&#13;
+  border-bottom: 2px solid #2e7d32; &#13;
+  border-top: 1px solid #e8ebe9;&#13;
+  border-left: 1px solid #e8ebe9;&#13;
+  border-right: 1px solid #e8ebe9;&#13;
+}&#13;
+.jph-cell .metric-lbl { color: #78909c; }&#13;
+.jph-cell .metric-val { color: #1b5e20; } &#13;
+&#13;
+.gap-cell {&#13;
+  background: linear-gradient(to bottom, #ffffff 50%, #fdf8f2 100%);&#13;
+  border-bottom: 2px solid #d84315; &#13;
+  border-top: 1px solid #f5ede2;&#13;
+  border-left: 1px solid #f5ede2;&#13;
+  border-right: 1px solid #f5ede2;&#13;
+}&#13;
+.gap-cell .metric-lbl { color: #78909c; }&#13;
+.gap-cell .metric-val { color: #bf360c; } &#13;
+&#13;
+.resources-cell {&#13;
+  background: linear-gradient(to bottom, #ffffff 50%, #f6f3f8 100%);&#13;
+  border-bottom: 2px solid #6a1b9a; &#13;
+  border-top: 1px solid #ece6f2;&#13;
+  border-left: 1px solid #ece6f2;&#13;
+  border-right: 1px solid #ece6f2;&#13;
+}&#13;
+.resources-cell .metric-lbl { color: #78909c; }&#13;
+.resources-cell .metric-val { color: #4a148c; }&#13;
+&#13;
+.legend {&#13;
+  display: flex;&#13;
+  gap: 20px;&#13;
+  margin-bottom: 16px;&#13;
+  padding: 4px 0;&#13;
+  align-items: center;&#13;
+}&#13;
+&#13;
+.legend-item {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  gap: 8px;&#13;
+}&#13;
+&#13;
+.text-key {&#13;
+  display: inline-flex;&#13;
+  align-items: center;&#13;
+  justify-content: center;&#13;
+  width: 20px;&#13;
+  height: 20px;&#13;
+  font-size: 14px;&#13;
+  font-weight: 800;&#13;
+  color: #555;&#13;
+  background-color: #f0f2f5;&#13;
+  border: 1px solid #dcdfe6;&#13;
+  border-radius: 4px;&#13;
+  font-family: monospace, sans-serif;&#13;
+}&#13;
+&#13;
+.legend-text {&#13;
+  font-size: 13px;&#13;
+  font-weight: 600;&#13;
+  color: #666;&#13;
+}&#13;
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id/>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>Oracle OT Comparison</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function () {
+
+  function formatShortDate(dateVal) {
+    if (!dateVal) return '';
+    var dateOnly = dateVal.split('T')[0].split(' ')[0];
+    var gd = new GlideDate();
+    gd.setValue(dateOnly);
+    return gd.getByFormat('dd MMM');
+  }
+
+  function formatPlainDate(dateVal) {
+    if (!dateVal) return '';
+    return dateVal.split('T')[0].split(' ')[0];
+  }
+
+  function loadFilterOptions() {
+    data.shopOptions = [];
+    var shopAgg = new GlideAggregate('x_aenpl_ot_perfo_0_ot_oracle_prod');
+    shopAgg.addNotNullQuery('shopname');
+    shopAgg.groupBy('shopname');
+    shopAgg.query();
+    while (shopAgg.next()) {
+      var shopVal = ('' + shopAgg.getValue('shopname')).trim();
+      if (shopVal && data.shopOptions.indexOf(shopVal) === -1) {
+        data.shopOptions.push(shopVal);
+      }
+    }
+
+    data.shiftOptions = [];
+    var seenShiftValues = [];
+    var shiftAgg = new GlideAggregate('x_aenpl_ot_perfo_0_ot_oracle_prod');
+    shiftAgg.addNotNullQuery('shift');
+    shiftAgg.groupBy('shift');
+    shiftAgg.query();
+    while (shiftAgg.next()) {
+      var shiftValue = ('' + shiftAgg.getValue('shift')).trim();     
+      var shiftLabel = ('' + shiftAgg.getDisplayValue('shift')).trim(); 
+      if (shiftValue && seenShiftValues.indexOf(shiftValue) === -1) {
+        seenShiftValues.push(shiftValue);
+        data.shiftOptions.push({ value: shiftValue, label: shiftLabel });
+      }
+    }
+  }
+
+  loadFilterOptions();
+
+  var viewMode = (input && input.viewMode) ? input.viewMode : 'summary';
+  data.viewMode = viewMode;
+
+  // Shift ALWAYS defaults to 'A' across both views if not explicitly overridden by input
+  var shift = '1';
+  if (input && typeof input.shift !== 'undefined') {
+    shift = input.shift;
+  }
+
+  // Shop Name defaults to 'BIW SHOP' ONLY in comparison mode, otherwise blank ('All')
+  var shopName = '';
+  if (input && typeof input.shop_name !== 'undefined') {
+    shopName = input.shop_name;
+  } else if (viewMode === 'comparison') {
+    shopName = 'BIW SHOP';
+  }
+  
+  data.selectedShift = shift;
+  data.selectedShop = shopName;
+
+  if (viewMode === 'summary') {
+    var targetDate = (input && input.target_date) ? formatPlainDate(input.target_date) : new GlideDateTime().getDate().getByFormat('yyyy-MM-dd');
+    data.targetDate = targetDate;
+    data.blocks = [];
+
+    // --- 1. Fetch Resources Unique Count from Associate Log ---
+    var shopResourceMap = {};
+    var punchGr = new GlideRecord('x_aenpl_ot_perfo_0_associate_punch_in_out');
+    if (targetDate) {
+      punchGr.addQuery('punch_date', targetDate);
+    }
+    if (shift) {
+		var shiftName = '';
+		if(shift == '1' ){
+			shiftName = 'A';
+			}
+			else if(shift == '2'){
+				shiftName = 'B';
+			}
+			else if(shift == '3'){
+				shiftName = 'C';
+			}
+
+      punchGr.addQuery('shift', shiftName);
+    }
+    punchGr.addQuery('punch_type', '1');
+    punchGr.orderBy('person_number');
+    punchGr.orderBy('punch_time');
+    punchGr.query();
+
+    var seenPersons = {};
+    while (punchGr.next()) {
+      var person = punchGr.getValue('person_number');
+      var sNameFromPunch = ('' + punchGr.getValue('shop_name')).trim();
+      
+      if (!seenPersons[person]) {
+        seenPersons[person] = true;
+        if (!shopResourceMap[sNameFromPunch]) {
+          shopResourceMap[sNameFromPunch] = 0;
+        }
+        shopResourceMap[sNameFromPunch]++;
+      }
+    }
+
+    // --- 2. Fetch Dashboard Progress Metrics ---
+    var summaryGr = new GlideRecord('x_aenpl_ot_perfo_0_ot_oracle_prod');
+    if (targetDate) {
+      var targetGdtStart = new GlideDateTime();
+      targetGdtStart.setDisplayValue(targetDate + ' 00:00:00');
+      var targetGdtEnd = new GlideDateTime();
+      targetGdtEnd.setDisplayValue(targetDate + ' 23:59:59');
+      
+      summaryGr.addQuery('days', '>=', targetGdtStart);
+      summaryGr.addQuery('days', '<=', targetGdtEnd);
+    }
+    if (shift) summaryGr.addQuery('shift', shift);
+    if (shopName) summaryGr.addQuery('shopname', shopName);
+    summaryGr.query();
+
+    var blockMap = {};
+    while (summaryGr.next()) {
+      var sName = ('' + summaryGr.getValue('shopname')).trim();
+      var tgt = parseFloat(summaryGr.getValue('target')) || 0;
+      var prod = parseFloat(summaryGr.getValue('prodcount')) || 0;
+      var jphVal = parseFloat(summaryGr.getValue('jph')) || 0;
+      var gapVal = parseFloat(summaryGr.getValue('gap')) || 0;
+
+      if (!blockMap[sName]) {
+        blockMap[sName] = { 
+          shopName: sName, 
+          expected: 0, 
+          actual: 0,
+          jph: 0,
+          gap: 0,
+          resources: shopResourceMap[sName] || 0
+        };
+      }
+      blockMap[sName].expected += tgt;
+      blockMap[sName].actual += prod;
+      blockMap[sName].jph += jphVal;
+      blockMap[sName].gap += gapVal;
+    }
+
+    var maxSummaryVal = 1;
+    for (var key in blockMap) {
+      maxSummaryVal = Math.max(maxSummaryVal, blockMap[key].expected, blockMap[key].actual);
+      data.blocks.push(blockMap[key]);
+    }
+    data.summaryMaxValue = maxSummaryVal;
+  }
+
+  if (viewMode === 'comparison') {
+    var startDate, endDate;
+    if (input && input.start_date && input.end_date) {
+      startDate = formatPlainDate(input.start_date);
+      endDate = formatPlainDate(input.end_date);
+    } else {
+      var end = new GlideDateTime();
+      var start = new GlideDateTime();
+      start.addDaysUTC(-2);
+      startDate = start.getDate().getByFormat('yyyy-MM-dd');
+      endDate = end.getDate().getByFormat('yyyy-MM-dd');
+    }
+    data.startDate = startDate;
+    data.endDate = endDate;
+
+    var pointsMap = {};
+    var order = [];
+    var gr = new GlideRecord('x_aenpl_ot_perfo_0_ot_oracle_prod');
+
+    if (startDate) {
+      var startGdt = new GlideDateTime();
+      startGdt.setDisplayValue(startDate + ' 00:00:00');
+      gr.addQuery('days', '>=', startGdt);
+    }
+    if (endDate) {
+      var endGdt = new GlideDateTime();
+      endGdt.setDisplayValue(endDate + ' 23:59:59');
+      gr.addQuery('days', '<=', endGdt);
+    }
+    if (shift) gr.addQuery('shift', shift);
+    if (shopName) gr.addQuery('shopname', shopName);
+
+    gr.orderBy('days');
+    gr.query();
+
+    while (gr.next()) {
+      var dateVal = gr.getDisplayValue('days');  
+      var dateKey = formatPlainDate(dateVal);
+      var displayDate = formatShortDate(dateVal);
+
+      var target = parseFloat(gr.getValue('target')) || 0;
+      var prodcount = parseFloat(gr.getValue('prodcount')) || 0;
+
+      if (!pointsMap[dateKey]) {
+        pointsMap[dateKey] = { date: displayDate, expected: 0, actual: 0 };
+        order.push(dateKey);
+      }
+      pointsMap[dateKey].expected += target;
+      pointsMap[dateKey].actual += prodcount;
+    }
+
+    data.points = [];
+    for (var i = 0; i < order.length; i++) {
+      data.points.push(pointsMap[order[i]]);
+    }
+
+    var maxVal = 1;
+    for (var j = 0; j < data.points.length; j++) {
+      maxVal = Math.max(maxVal, data.points[j].expected, data.points[j].actual);
+    }
+    var niceMax = Math.ceil(maxVal / 10) * 10;
+    if (niceMax === 0) niceMax = 10;
+    data.maxValue = niceMax;
+
+    var steps = 4;
+    data.yAxisLabels = [];
+    for (var s = steps; s >= 0; s--) {
+      data.yAxisLabels.push(Math.round(niceMax * s / steps));
+    }
+  }
+
+})();
+
+// (function () {
+
+//   function formatShortDate(dateVal) {
+//     if (!dateVal) return '';
+//     var dateOnly = dateVal.split('T')[0].split(' ')[0];
+//     var gd = new GlideDate();
+//     gd.setValue(dateOnly);
+//     return gd.getByFormat('dd MMM');
+//   }
+
+//   function formatPlainDate(dateVal) {
+//     if (!dateVal) return '';
+//     return dateVal.split('T')[0].split(' ')[0];
+//   }
+
+//   function loadFilterOptions() {
+//     data.shopOptions = [];
+//     var shopAgg = new GlideAggregate('u_ot_oracle_prod');
+//     shopAgg.addNotNullQuery('u_shopname');
+//     shopAgg.groupBy('u_shopname');
+//     shopAgg.query();
+//     while (shopAgg.next()) {
+//       var shopVal = ('' + shopAgg.getValue('u_shopname')).trim();
+//       if (shopVal && data.shopOptions.indexOf(shopVal) === -1) {
+//         data.shopOptions.push(shopVal);
+//       }
+//     }
+
+//     data.shiftOptions = [];
+//     var seenShiftValues = [];
+//     var shiftAgg = new GlideAggregate('u_ot_oracle_prod');
+//     shiftAgg.addNotNullQuery('u_shift');
+//     shiftAgg.groupBy('u_shift');
+//     shiftAgg.query();
+//     while (shiftAgg.next()) {
+//       var shiftValue = ('' + shiftAgg.getValue('u_shift')).trim();     
+//       var shiftLabel = ('' + shiftAgg.getDisplayValue('u_shift')).trim(); 
+//       if (shiftValue && seenShiftValues.indexOf(shiftValue) === -1) {
+//         seenShiftValues.push(shiftValue);
+//         data.shiftOptions.push({ value: shiftValue, label: shiftLabel });
+//       }
+//     }
+//   }
+
+//   loadFilterOptions();
+
+//   var viewMode = (input && input.viewMode) ? input.viewMode : 'summary';
+//   data.viewMode = viewMode;
+
+//   var shift = (input && input.shift) ? input.shift : '';
+//   var shopName = (input && input.shop_name) ? input.shop_name : '';
+  
+//   data.selectedShift = shift;
+//   data.selectedShop = shopName;
+
+//   if (viewMode === 'summary') {
+//     var targetDate = (input && input.target_date) ? formatPlainDate(input.target_date) : new GlideDateTime().getDate().getByFormat('yyyy-MM-dd');
+//     data.targetDate = targetDate;
+//     data.blocks = [];
+
+//     // --- 1. Fetch Resources Count first ---
+//     var shopResourceMap = {};
+//     var punchGr = new GlideRecord('u_associate_punch_in_out');
+//     if (targetDate) {
+//       punchGr.addQuery('u_punch_date', targetDate);
+//     }
+//     if (shift) {
+//       punchGr.addQuery('u_shift', shift);
+//     }
+//     punchGr.addQuery('u_punch_type', '1');
+//     punchGr.orderBy('u_person_number');
+//     punchGr.orderBy('u_punch_time');
+//     punchGr.query();
+
+//     var seenPersons = {};
+//     while (punchGr.next()) {
+//       var person = punchGr.getValue('u_person_number');
+//       var sNameFromPunch = ('' + punchGr.getValue('u_shop_name')).trim();
+      
+//       if (!seenPersons[person]) {
+//         seenPersons[person] = true;
+//         if (!shopResourceMap[sNameFromPunch]) {
+//           shopResourceMap[sNameFromPunch] = 0;
+//         }
+//         shopResourceMap[sNameFromPunch]++;
+//       }
+//     }
+
+//     // --- 2. Fetch Dashboard Metrics ---
+//     var summaryGr = new GlideRecord('u_ot_oracle_prod');
+//     if (targetDate) {
+//       var targetGdtStart = new GlideDateTime();
+//       targetGdtStart.setDisplayValue(targetDate + ' 00:00:00');
+//       var targetGdtEnd = new GlideDateTime();
+//       targetGdtEnd.setDisplayValue(targetDate + ' 23:59:59');
+      
+//       summaryGr.addQuery('u_days', '>=', targetGdtStart);
+//       summaryGr.addQuery('u_days', '<=', targetGdtEnd);
+//     }
+//     if (shift) summaryGr.addQuery('u_shift', shift);
+//     if (shopName) summaryGr.addQuery('u_shopname', shopName);
+//     summaryGr.query();
+
+//     var blockMap = {};
+//     while (summaryGr.next()) {
+//       var sName = ('' + summaryGr.getValue('u_shopname')).trim();
+//       var tgt = parseFloat(summaryGr.getValue('u_target')) || 0;
+//       var prod = parseFloat(summaryGr.getValue('u_prodcount')) || 0;
+//       var jphVal = parseFloat(summaryGr.getValue('u_jph')) || 0;
+//       var gapVal = parseFloat(summaryGr.getValue('u_gap')) || 0;
+
+//       if (!blockMap[sName]) {
+//         blockMap[sName] = { 
+//           shopName: sName, 
+//           expected: 0, 
+//           actual: 0,
+//           jph: 0,
+//           gap: 0,
+//           resources: shopResourceMap[sName] || 0
+//         };
+//       }
+//       blockMap[sName].expected += tgt;
+//       blockMap[sName].actual += prod;
+//       blockMap[sName].jph += jphVal;
+//       blockMap[sName].gap += gapVal;
+//     }
+
+//     var maxSummaryVal = 1;
+//     for (var key in blockMap) {
+//       maxSummaryVal = Math.max(maxSummaryVal, blockMap[key].expected, blockMap[key].actual);
+//       data.blocks.push(blockMap[key]);
+//     }
+//     data.summaryMaxValue = maxSummaryVal;
+//   }
+
+//   if (viewMode === 'comparison') {
+//     var startDate, endDate;
+//     if (input && input.start_date && input.end_date) {
+//       startDate = formatPlainDate(input.start_date);
+//       endDate = formatPlainDate(input.end_date);
+//     } else {
+//       var end = new GlideDateTime();
+//       var start = new GlideDateTime();
+//       start.addDaysUTC(-2);
+//       startDate = start.getDate().getByFormat('yyyy-MM-dd');
+//       endDate = end.getDate().getByFormat('yyyy-MM-dd');
+//     }
+//     data.startDate = startDate;
+//     data.endDate = endDate;
+
+//     var pointsMap = {};
+//     var order = [];
+//     var gr = new GlideRecord('u_ot_oracle_prod');
+
+//     if (startDate) {
+//       var startGdt = new GlideDateTime();
+//       startGdt.setDisplayValue(startDate + ' 00:00:00');
+//       gr.addQuery('u_days', '>=', startGdt);
+//     }
+//     if (endDate) {
+//       var endGdt = new GlideDateTime();
+//       endGdt.setDisplayValue(endDate + ' 23:59:59');
+//       gr.addQuery('u_days', '<=', endGdt);
+//     }
+//     if (shift) gr.addQuery('u_shift', shift);
+//     if (shopName) gr.addQuery('u_shopname', shopName);
+
+//     gr.orderBy('u_days');
+//     gr.query();
+
+//     while (gr.next()) {
+//       var dateVal = gr.getDisplayValue('u_days');  
+//       var dateKey = formatPlainDate(dateVal);
+//       var displayDate = formatShortDate(dateVal);
+
+//       var target = parseFloat(gr.getValue('u_target')) || 0;
+//       var prodcount = parseFloat(gr.getValue('u_prodcount')) || 0;
+
+//       if (!pointsMap[dateKey]) {
+//         pointsMap[dateKey] = { date: displayDate, expected: 0, actual: 0 };
+//         order.push(dateKey);
+//       }
+//       pointsMap[dateKey].expected += target;
+//       pointsMap[dateKey].actual += prodcount;
+//     }
+
+//     data.points = [];
+//     for (var i = 0; i < order.length; i++) {
+//       data.points.push(pointsMap[order[i]]);
+//     }
+
+//     var maxVal = 1;
+//     for (var j = 0; j < data.points.length; j++) {
+//       maxVal = Math.max(maxVal, data.points[j].expected, data.points[j].actual);
+//     }
+//     var niceMax = Math.ceil(maxVal / 10) * 10;
+//     if (niceMax === 0) niceMax = 10;
+//     data.maxValue = niceMax;
+
+//     var steps = 4;
+//     data.yAxisLabels = [];
+//     for (var s = steps; s >= 0; s--) {
+//       data.yAxisLabels.push(Math.round(niceMax * s / steps));
+//     }
+//   }
+
+// })();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-07-28 12:56:03</sys_created_on>
+        <sys_id>48ea75223b5acf108ff7ceb643e45a47</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>Oracle OT Comparison</sys_name>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name>sp_widget_48ea75223b5acf108ff7ceb643e45a47</sys_update_name>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-08-06 09:52:02</sys_updated_on>
+        <template><![CDATA[<div class="ot-widget">
+  <div class="header">
+    <div class="title">Expected vs Actual Dashboard</div>
+    <div class="subtitle" ng-if="viewMode === 'comparison'">Trend: {{data.startDate}} to {{data.endDate}}</div>
+    <div class="subtitle" ng-if="viewMode === 'summary'"> Date: {{data.targetDate}}</div>
+  </div>
+
+  <div class="filters">
+    <div class="filter-item" ng-if="viewMode === 'summary'">
+      <label>Date</label>
+      <input type="date" ng-model="filters.target_date">
+    </div>
+
+    <div class="filter-item" ng-if="viewMode === 'comparison'">
+      <label>From</label>
+      <input type="date" ng-model="filters.start_date">
+    </div>
+    <div class="filter-item" ng-if="viewMode === 'comparison'">
+      <label>To</label>
+      <input type="date" ng-model="filters.end_date">
+    </div>
+
+    <div class="filter-item">
+      <label>Shop Name</label>
+      <select ng-model="filters.shop_name">
+        <option value="">All</option>
+        <option ng-repeat="shop in data.shopOptions" value="{{shop}}">{{shop}}</option>
+      </select>
+    </div>
+    <div class="filter-item">
+      <label>Shift</label>
+      <select ng-model="filters.shift">
+        <option value="">All</option>
+        <option ng-repeat="sh in data.shiftOptions" value="{{sh.value}}">{{sh.label}}</option>
+      </select>
+    </div>
+
+    <button class="action-btn apply-btn" ng-click="c.applyFilters()">Apply</button>
+    <button class="action-btn compare-btn" ng-if="viewMode === 'summary'" ng-click="c.switchView('comparison')">Compare</button>
+    <button class="action-btn back-btn" ng-if="viewMode === 'comparison'" ng-click="c.switchView('summary')">Back to Summary</button>
+  </div>
+
+<div class="legend" ng-if="viewMode === 'comparison'">
+  <div class="legend-item">
+    <span class="text-key">E</span>
+    <span class="legend-text">Expected</span>
+  </div>
+  <div class="legend-item">
+    <span class="text-key">A</span>
+    <span class="legend-text">Actual</span>
+  </div>
+</div>
+<!--
+  <div class="summary-container" ng-if="viewMode === 'summary'">
+    <div class="block-card" ng-repeat="block in data.blocks">
+      <div class="block-title">{{block.shopName}}</div>
+      
+      <div class="progress-row">
+        <div class="row-label">Expected</div>
+        <div class="progress-track">
+          <div class="progress-bar expected" style="width: {{block.expectedPct}}%;"></div>
+        </div>
+        <div class="row-value">{{block.expected}}</div>
+      </div>
+      
+      <div class="progress-row">
+        <div class="row-label">Actual</div>
+        <div class="progress-track">
+          <div class="progress-bar actual" 
+               ng-class="block.actual < (block.expected * 0.5) ? 'red' : (block.actual < (block.expected * 0.9) ? 'amber' : 'green')" 
+               style="width: {{block.actualPct}}%;"></div>
+        </div>
+        <div class="row-value">{{block.actual}}</div>
+      </div>
+    </div>
+  </div>
+-->
+  
+  <div class="summary-container" ng-if="viewMode === 'summary'">
+    <div class="block-card" ng-repeat="block in data.blocks">
+      <div class="block-title">{{block.shopName}}</div>
+      
+      <div class="progress-row">
+        <div class="row-label">Expected</div>
+        <div class="progress-track">
+          <div class="progress-bar expected" style="width: 100%;"></div>
+        </div>
+        <div class="row-value">{{block.expected}}</div>
+      </div>
+      
+      <div class="progress-row">
+        <div class="row-label">Actual</div>
+        <div class="progress-track">
+          <div class="progress-bar actual" 
+               ng-class="block.expected === 0 ? 'green' : (block.actual < (block.expected * 0.5) ? 'red' : (block.actual < (block.expected * 0.9) ? 'amber' : 'green'))" 
+               style="width: {{block.actualPct}}%;"></div>
+        </div>
+        <div class="row-value">{{block.actual}}</div>
+      </div>
+
+      <div class="shop-metrics-grid">
+        <div class="metric-cell jph-cell">
+          <div class="metric-lbl">JPH</div>
+          <!--<div class="metric-val">{{block.jph}}</div>-->
+          <div class="metric-val">{{+block.jph.toFixed(2)}}</div>
+        </div>
+        <div class="metric-cell gap-cell">
+          <div class="metric-lbl">GAP</div>
+          <div class="metric-val">{{block.gap}}</div>
+        </div>
+        <div class="metric-cell resources-cell">
+          <div class="metric-lbl">Available Associates</div>
+          <div class="metric-val">{{block.resources}}</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <!--<div class="chart" ng-if="viewMode === 'comparison'">
+    <div class="y-axis">
+      <span ng-repeat="label in data.yAxisLabels">{{label}}</span>
+    </div>
+    <div class="plot-area">
+      <div class="grid-lines">
+        <div ng-repeat="label in data.yAxisLabels"></div>
+      </div>
+      <div class="bars-row">
+        <div class="day-group" ng-repeat="point in data.points">
+          <div class="bar-group">
+            <div class="bar-container">
+              <div class="bar-value">{{point.expected}}</div>
+              <div class="bar expected" style="height:{{point.expectedPct}}%;"></div>
+            </div>
+            <div class="bar-container">
+              <div class="bar-value">{{point.actual}}</div>
+              <div class="bar actual" 
+                   ng-class="point.actual < (point.expected * 0.5) ? 'red' : (point.actual < (point.expected * 0.9) ? 'amber' : 'green')" 
+                   style="height:{{point.actualPct}}%;"></div>
+            </div>
+          </div>
+          <div class="x-label">{{point.date}}</div>
+        </div>
+      </div>
+    </div>
+  </div>-->
+  
+  <div class="chart" ng-if="viewMode === 'comparison'">
+    <div class="y-axis">
+      <span ng-repeat="label in data.yAxisLabels">{{label}}</span>
+    </div>
+    <div class="plot-area">
+      <div class="grid-lines">
+        <div ng-repeat="label in data.yAxisLabels"></div>
+      </div>
+      <div class="bars-row">
+        <div class="day-group" ng-repeat="point in data.points">
+          <div class="bar-group">
+            
+            <div class="bar-container">
+              <div class="bar-value">{{point.expected}}</div>
+              <div class="bar expected" style="height:{{point.expectedPct}}%;">
+                <span class="inner-bar-label">E</span>
+              </div>
+            </div>
+            
+            <div class="bar-container">
+              <div class="bar-value">{{point.actual}}</div>
+              <div class="bar actual" 
+                   ng-class="point.actual < (point.expected * 0.5) ? 'red' : (point.actual < (point.expected * 0.9) ? 'amber' : 'green')" 
+                   style="height:{{point.actualPct}}%;">
+                <span class="inner-bar-label">A</span>
+              </div>
+            </div>
+            
+          </div>
+          <div class="x-label">{{point.date}}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<div class="no-data-card" ng-if="(viewMode === 'summary' && (!data.blocks || data.blocks.length === 0)) || (viewMode === 'comparison' && (!data.points || data.points.length === 0))">
+    <i class="fa fa-info-circle" aria-hidden="true"></i>
+    <p>No data available for the selected filters.</p>
+  </div>
+</div>
+
+]]></template>
+    </sp_widget>
+</record_update>

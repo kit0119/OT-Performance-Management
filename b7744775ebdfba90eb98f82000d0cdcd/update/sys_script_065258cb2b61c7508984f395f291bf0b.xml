@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>false</action_insert>
+        <action_query>false</action_query>
+        <action_update>false</action_update>
+        <active>false</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>cmdb_ci_oe</collection>
+        <condition/>
+        <description/>
+        <execute_function>false</execute_function>
+        <filter_condition table="cmdb_ci_oe">u_connectionCHANGESTODisconnected^EQ<item display_value="Disconnected" endquery="false" field="u_connection" goto="false" newquery="false" operator="CHANGESTO" or="false" value="Disconnected"/>
+            <item endquery="true" field="" goto="false" newquery="false" operator="=" or="false" value=""/>
+        </filter_condition>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>Notification when machine disconnected</name>
+        <order>100</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[(function executeRule(current, previous) {
+
+    try {
+
+        // Machine Name
+        var machineName = current.getDisplayValue('name'); // Change field if different
+
+        // =====================================
+        // 1. SEND WHATSAPP ALERT
+        // =====================================
+
+        // Dynamic record link using current record's sys_id
+        var sysId = current.sys_id.toString();
+        var recordLink = 'https://otsmmahindraautogenaipov.service-now.com/cmdb_ci_oe.do?sys_id=' + sysId;
+
+        var message =
+            '⚠️ MACHINE DISCONNECTED ALERT ⚠️\n\n' +
+            'Machine: ' + machineName + '\n' +
+            'Status: Disconnected\n' +
+            'Time: ' + gs.nowDateTime() + '\n\n' +
+            'Immediate attention is required.\n' +
+            'Please check the machine connection.\n\n' +
+            'For more information, click the link below:\n' +
+            recordLink;
+
+        var waBody =
+            'To=whatsapp%3A%2B919540382528' +
+            '&From=whatsapp%3A%2B14155238886' +
+            '&Body=' + encodeURIComponent(message);
+
+        var waRequest = new sn_ws.RESTMessageV2(
+            'Twilio WhatsApp',
+            'Send WhatsApp'
+        );
+
+        waRequest.setRequestBody(waBody);
+
+        var waResponse = waRequest.execute();
+
+        gs.info('WhatsApp Status: ' + waResponse.getStatusCode());
+
+        // =====================================
+        // 2. MAKE VOICE CALL
+        // =====================================
+
+        var twiml =
+            '<Response>' +
+            '<Say voice="Polly.Joanna">' +
+            'Attention. Machine connection lost. ' +
+            'Machine ' + machineName +
+            ' is currently disconnected. ' +
+            'Immediate action is required. ' +
+            'Please check the machine connection. ' +
+            'Thank you.' +
+            '</Say>' +
+            '</Response>';
+
+        var callBody =
+            'To=%2B919540382528' +
+            '&From=%2B13366525265' +
+            '&Twiml=' + encodeURIComponent(twiml);
+
+        var callRequest = new sn_ws.RESTMessageV2(
+            'Twilio Voice Call',
+            'Make Call'
+        );
+
+        callRequest.setRequestBody(callBody);
+
+        var callResponse = callRequest.execute();
+
+        gs.info('Call Status: ' + callResponse.getStatusCode());
+
+    } catch (ex) {
+
+        gs.error('Machine Disconnect Alert Error: ' + ex.getMessage());
+
+    }
+
+})(current, previous);]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-06-22 11:49:39</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>065258cb2b61c7508984f395f291bf0b</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Notification when machine disconnected</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name>sys_script_065258cb2b61c7508984f395f291bf0b</sys_update_name>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-06-22 11:49:39</sys_updated_on>
+        <template/>
+        <when>before</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=065258cb2b61c7508984f395f291bf0b"/>
+</record_update>

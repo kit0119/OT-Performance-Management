@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($scope) {
+  var c = this;
+
+  // Helper function to resolve color based on status key
+  c.getStatusColor = function(statusKey) {
+    var status = c.data.statuses.find(function(s) {
+      return s.key === statusKey;
+    });
+    return status ? status.color : '#e2e8f0'; // Default subtle gray fallback
+  };
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.machine-status-card {&#13;
+  background: #ffffff;&#13;
+  border-radius: 10px;&#13;
+  padding: 24px;&#13;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);&#13;
+  border: 1px solid #e2e8f0;&#13;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;&#13;
+&#13;
+  .widget-header {&#13;
+    margin-bottom: 32px;&#13;
+&#13;
+    .widget-title {&#13;
+      margin: 0 0 16px 0;&#13;
+      font-size: 20px;&#13;
+      font-weight: 600;&#13;
+      color: #1e293b;&#13;
+    }&#13;
+&#13;
+    .status-legend {&#13;
+      display: flex;&#13;
+      flex-wrap: wrap;&#13;
+      gap: 20px;&#13;
+&#13;
+      .legend-item {&#13;
+        display: flex;&#13;
+        flex-direction: column;&#13;
+        gap: 6px;&#13;
+        min-width: 140px;&#13;
+&#13;
+        .legend-label {&#13;
+          font-size: 13px;&#13;
+          color: #475569;&#13;
+          font-weight: 500;&#13;
+        }&#13;
+&#13;
+        .legend-bar {&#13;
+          height: 10px;&#13;
+          border-radius: 4px;&#13;
+          width: 100%;&#13;
+        }&#13;
+      }&#13;
+    }&#13;
+  }&#13;
+&#13;
+  .machine-grid {&#13;
+    display: grid;&#13;
+    grid-template-columns: repeat(2, 1fr);&#13;
+    gap: 18px 24px;&#13;
+&#13;
+    @media (max-width: 768px) {&#13;
+      grid-template-columns: 1fr;&#13;
+    }&#13;
+&#13;
+    .machine-item {&#13;
+      display: flex;&#13;
+      flex-direction: column;&#13;
+      gap: 6px;&#13;
+      padding: 8px 12px;&#13;
+      border-radius: 6px;&#13;
+      background: #f8fafc;&#13;
+      border: 1px solid #f1f5f9;&#13;
+      transition: all 0.2s ease-in-out;&#13;
+&#13;
+      &amp;:hover {&#13;
+        background: #ffffff;&#13;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);&#13;
+        border-color: #cbd5e1;&#13;
+      }&#13;
+&#13;
+      .machine-name {&#13;
+        font-size: 11px;&#13;
+        font-weight: 600;&#13;
+        letter-spacing: 0.2px;&#13;
+        color: #334155;&#13;
+        white-space: nowrap;&#13;
+        overflow: hidden;&#13;
+        text-overflow: ellipsis;&#13;
+      }&#13;
+&#13;
+      .status-bar {&#13;
+        height: 12px;&#13;
+        border-radius: 3px;&#13;
+        width: 100%;&#13;
+        transition: opacity 0.2s ease;&#13;
+        &#13;
+        &amp;:hover {&#13;
+          opacity: 0.85;&#13;
+        }&#13;
+      }&#13;
+    }&#13;
+  }&#13;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id/>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>Machine Status Dashboard</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  /* Define Status Legend & Colors */
+  data.statuses = [
+    { key: 'running', label: 'Running', color: '#48bb78' },
+    { key: 'idle', label: 'Idle', color: '#d97706' },
+    { key: 'faulty', label: 'Faulty', color: '#e53e3e' },
+    { key: 'disconnected', label: 'Disconnected', color: '#fc8181' }
+  ];
+
+  /* Mock Data matching your image */
+  data.machines = [
+    { name: 'MHEL_LE_ASSLY_AUTO_VALVE_LOCK_ROBOT', status: 'faulty' },
+    { name: 'MHEL_LE_ASSLY_HLA_COBOT', status: 'disconnected' },
+    { name: 'MHEL_LE_ASSLY_CAMP_CAP_FASTNING', status: 'idle' },
+    { name: 'MHEL_LE_ASSLY_HSA_D15_CONVEYOR', status: 'running' },
+    { name: 'MHEL_LE_ASSLY_CAM_SPROCKET', status: 'disconnected' },
+    { name: 'MHEL_LE_ASSLY_HSA_G12_CONVEYOR', status: 'running' },
+    { name: 'MHEL_LE_ASSLY_CONROD_MACHINE', status: 'unknown' },
+    { name: 'MHEL_LE_ASSLY_L1_CONVEYOR', status: 'running' },
+    { name: 'MHEL_LE_ASSLY_CYL_HEAD_FASTENING', status: 'running' },
+    { name: 'MHEL_LE_ASSLY_L2_ADV_COLD_TEST_1', status: 'running' },
+    { name: 'MHEL_LE_ASSLY_CYL_HEAD_FASTENING_2', status: 'running' },
+    { name: 'MHEL_LE_ASSLY_L2_ADV_COLD_TEST_2', status: 'running' }
+  ];
+
+  /* 
+  // Dynamic Query Example (uncomment when connecting to a ServiceNow custom table):
+  
+  data.machines = [];
+  var gr = new GlideRecord('u_machine_status');
+  gr.addActiveQuery();
+  gr.query();
+  while (gr.next()) {
+    data.machines.push({
+      sys_id: gr.getUniqueValue(),
+      name: gr.getValue('u_name'),
+      status: gr.getValue('u_status')
+    });
+  }
+  */
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-07-28 12:53:02</sys_created_on>
+        <sys_id>453af92e3b1acf108ff7ceb643e45aa8</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Machine Status Dashboard</sys_name>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name>sp_widget_453af92e3b1acf108ff7ceb643e45aa8</sys_update_name>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-07-28 12:53:02</sys_updated_on>
+        <template><![CDATA[<div class="machine-status-card">
+  <!-- Header & Legend -->
+  <div class="widget-header">
+    <h3 class="widget-title">Machine Status</h3>
+    
+    <div class="status-legend">
+      <div class="legend-item" ng-repeat="status in c.data.statuses">
+        <span class="legend-label">{{status.label}}</span>
+        <span class="legend-bar" ng-style="{'background-color': status.color}"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Machine Grid -->
+  <div class="machine-grid">
+    <div class="machine-item" ng-repeat="machine in c.data.machines">
+      <div class="machine-name" title="{{machine.name}}">{{machine.name}}</div>
+      <div class="status-bar" 
+           ng-style="{'background-color': c.getStatusColor(machine.status)}"
+           uib-tooltip="{{machine.status | uppercase}}"
+           tooltip-placement="top">
+      </div>
+    </div>
+  </div>
+</div>]]></template>
+    </sp_widget>
+</record_update>

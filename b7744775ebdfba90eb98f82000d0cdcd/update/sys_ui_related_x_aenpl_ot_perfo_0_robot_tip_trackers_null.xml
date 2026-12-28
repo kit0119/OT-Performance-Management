@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_related sys_domain="global" table="x_aenpl_ot_perfo_0_robot_tip_trackers" version="2" view="">
+        <sys_ui_related_list_entry action="INSERT_OR_UPDATE">
+            <filter/>
+            <list_id display_value="Robot Tip Trackers - Default view" name="x_aenpl_ot_perfo_0_robot_tip_trackers" related_list="NULL" sys_domain="global" view="Default view">ad6a11b3ebe48790eb98f82000d0cde8</list_id>
+            <order_by/>
+            <position>0</position>
+            <related_list>REL:13a41dffeb648790eb98f82000d0cd6b</related_list>
+            <sys_class_name>sys_ui_related_list_entry</sys_class_name>
+            <sys_created_by>sneha.j</sys_created_by>
+            <sys_created_on>2026-05-06 07:55:52</sys_created_on>
+            <sys_id>6d6a11b3ebe48790eb98f82000d0cdeb</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>sneha.j</sys_updated_by>
+            <sys_updated_on>2026-05-06 07:55:52</sys_updated_on>
+        </sys_ui_related_list_entry>
+        <sys_ui_related_list action="INSERT_OR_UPDATE">
+            <calculated_name>Robot Tip Trackers - Default view</calculated_name>
+            <filter/>
+            <name>x_aenpl_ot_perfo_0_robot_tip_trackers</name>
+            <order_by/>
+            <position/>
+            <related_list/>
+            <sys_class_name>sys_ui_related_list</sys_class_name>
+            <sys_created_by>sneha.j</sys_created_by>
+            <sys_created_on>2026-05-06 07:55:52</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>ad6a11b3ebe48790eb98f82000d0cde8</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>Robot Tip Trackers - Default view</sys_name>
+            <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+            <sys_update_name>sys_ui_related_x_aenpl_ot_perfo_0_robot_tip_trackers_null</sys_update_name>
+            <sys_updated_by>sneha.j</sys_updated_by>
+            <sys_updated_on>2026-05-06 07:55:52</sys_updated_on>
+            <sys_user/>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_related_list>
+    </sys_ui_related>
+</record_update>

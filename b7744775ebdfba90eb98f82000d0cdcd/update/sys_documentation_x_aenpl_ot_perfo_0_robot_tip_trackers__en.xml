@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_documentation element="" label="Robot Tip Trackers" language="en" table="x_aenpl_ot_perfo_0_robot_tip_trackers">
+        <sys_documentation action="INSERT_OR_UPDATE">
+            <element/>
+            <help/>
+            <hint/>
+            <label>Robot Tip Trackers</label>
+            <language>en</language>
+            <name>x_aenpl_ot_perfo_0_robot_tip_trackers</name>
+            <plural>Robot Tip Trackers</plural>
+            <sys_class_name>sys_documentation</sys_class_name>
+            <sys_created_by>hiten.d</sys_created_by>
+            <sys_created_on>2026-04-23 11:47:55</sys_created_on>
+            <sys_id>16d25b27eb544790eb98f82000d0cdef</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>Robot Tip Trackers</sys_name>
+            <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+            <sys_update_name>sys_documentation_x_aenpl_ot_perfo_0_robot_tip_trackers__en</sys_update_name>
+            <sys_updated_by>hiten.d</sys_updated_by>
+            <sys_updated_on>2026-04-23 11:47:55</sys_updated_on>
+            <url/>
+            <url_target/>
+        </sys_documentation>
+    </sys_documentation>
+</record_update>

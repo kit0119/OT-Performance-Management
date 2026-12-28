@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl_role">
+    <sys_security_acl_role action="INSERT_OR_UPDATE">
+        <sys_class_name>sys_security_acl_role</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-07-09 11:36:52</sys_created_on>
+        <sys_id>c3b2b31c2bca47508984f395f291bf0f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_aenpl_ot_perfo_0_ot_productions.x_aenpl_ot_perfo_0.ot_productions_user</sys_name>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_security_acl display_value="x_aenpl_ot_perfo_0_ot_productions">7eb2b31c2bca47508984f395f291bf01</sys_security_acl>
+        <sys_update_name>sys_security_acl_role_c3b2b31c2bca47508984f395f291bf0f</sys_update_name>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-07-09 11:36:52</sys_updated_on>
+        <sys_user_role display_value="x_aenpl_ot_perfo_0.ot_productions_user" name="x_aenpl_ot_perfo_0.ot_productions_user">2eb23b542bca47508984f395f291bfe0</sys_user_role>
+    </sys_security_acl_role>
+</record_update>

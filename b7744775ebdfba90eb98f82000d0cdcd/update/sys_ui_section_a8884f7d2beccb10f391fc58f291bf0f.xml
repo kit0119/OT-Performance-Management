@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_section caption="" section_id="a8884f7d2beccb10f391fc58f291bf0f" sys_domain="global" table="x_aenpl_ot_perfo_0_cbm" version="3" view="">
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>machine_name</element>
+            <position>0</position>
+            <sys_created_by>hiten.d</sys_created_by>
+            <sys_created_on>2026-06-22 11:59:18</sys_created_on>
+            <sys_id>75d414072ba1c7508984f395f291bfc3</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_aenpl_ot_perfo_0_cbm" sys_domain="global" view="Default view">a8884f7d2beccb10f391fc58f291bf0f</sys_ui_section>
+            <sys_updated_by>hiten.d</sys_updated_by>
+            <sys_updated_on>2026-06-22 11:59:18</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>escalation_group_2</element>
+            <position>1</position>
+            <sys_created_by>hiten.d</sys_created_by>
+            <sys_created_on>2026-06-22 11:59:18</sys_created_on>
+            <sys_id>bdd414072ba1c7508984f395f291bfc4</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_aenpl_ot_perfo_0_cbm" sys_domain="global" view="Default view">a8884f7d2beccb10f391fc58f291bf0f</sys_ui_section>
+            <sys_updated_by>hiten.d</sys_updated_by>
+            <sys_updated_on>2026-06-22 11:59:18</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>machine_parameter</element>
+            <position>2</position>
+            <sys_created_by>hiten.d</sys_created_by>
+            <sys_created_on>2026-06-22 11:59:18</sys_created_on>
+            <sys_id>3dd414072ba1c7508984f395f291bfc5</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_aenpl_ot_perfo_0_cbm" sys_domain="global" view="Default view">a8884f7d2beccb10f391fc58f291bf0f</sys_ui_section>
+            <sys_updated_by>hiten.d</sys_updated_by>
+            <sys_updated_on>2026-06-22 11:59:18</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>warning_max_val</element>
+            <position>3</position>
+            <sys_created_by>hiten.d</sys_created_by>
+            <sys_created_on>2026-06-22 11:59:18</sys_created_on>
+            <sys_id>b9d414072ba1c7508984f395f291bfc6</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_aenpl_ot_perfo_0_cbm" sys_domain="global" view="Default view">a8884f7d2beccb10f391fc58f291bf0f</sys_ui_section>
+            <sys_updated_by>hiten.d</sys_updated_by>
+            <sys_updated_on>2026-06-22 11:59:18</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>warning_min_val</element>
+            <position>4</position>
+            <sys_created_by>hiten.d</sys_created_by>
+            <sys_created_on>2026-06-22 11:59:18</sys_created_on>
+            <sys_id>39d414072ba1c7508984f395f291bfc7</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_aenpl_ot_perfo_0_cbm" sys_domain="global" view="Default view">a8884f7d2beccb10f391fc58f291bf0f</sys_ui_section>
+            <sys_updated_by>hiten.d</sys_updated_by>
+            <sys_updated_on>2026-06-22 11:59:18</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>escalation_group_1</element>
+            <position>5</position>
+            <sys_created_by>hiten.d</sys_created_by>
+            <sys_created_on>2026-06-22 11:59:18</sys_created_on>
+            <sys_id>b5d414072ba1c7508984f395f291bfc8</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_aenpl_ot_perfo_0_cbm" sys_domain="global" view="Default view">a8884f7d2beccb10f391fc58f291bf0f</sys_ui_section>
+            <sys_updated_by>hiten.d</sys_updated_by>
+            <sys_updated_on>2026-06-22 11:59:18</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>actual_value</element>
+            <position>6</position>
+            <sys_created_by>hiten.d</sys_created_by>
+            <sys_created_on>2026-06-22 11:59:18</sys_created_on>
+            <sys_id>35d414072ba1c7508984f395f291bfc9</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_aenpl_ot_perfo_0_cbm" sys_domain="global" view="Default view">a8884f7d2beccb10f391fc58f291bf0f</sys_ui_section>
+            <sys_updated_by>hiten.d</sys_updated_by>
+            <sys_updated_on>2026-06-22 11:59:18</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.split</element>
+            <position>7</position>
+            <sys_created_by>hiten.d</sys_created_by>
+            <sys_created_on>2026-06-22 11:59:18</sys_created_on>
+            <sys_id>b1d414072ba1c7508984f395f291bfca</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_aenpl_ot_perfo_0_cbm" sys_domain="global" view="Default view">a8884f7d2beccb10f391fc58f291bf0f</sys_ui_section>
+            <sys_updated_by>hiten.d</sys_updated_by>
+            <sys_updated_on>2026-06-22 11:59:18</sys_updated_on>
+            <sys_user/>
+            <type>.split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>active_work_order</element>
+            <position>8</position>
+            <sys_created_by>hiten.d</sys_created_by>
+            <sys_created_on>2026-06-22 11:59:19</sys_created_on>
+            <sys_id>31d414072ba1c7508984f395f291bfcb</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_aenpl_ot_perfo_0_cbm" sys_domain="global" view="Default view">a8884f7d2beccb10f391fc58f291bf0f</sys_ui_section>
+            <sys_updated_by>hiten.d</sys_updated_by>
+            <sys_updated_on>2026-06-22 11:59:19</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>green_max_val</element>
+            <position>9</position>
+            <sys_created_by>hiten.d</sys_created_by>
+            <sys_created_on>2026-06-22 11:59:19</sys_created_on>
+            <sys_id>bdd414072ba1c7508984f395f291bfcb</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_aenpl_ot_perfo_0_cbm" sys_domain="global" view="Default view">a8884f7d2beccb10f391fc58f291bf0f</sys_ui_section>
+            <sys_updated_by>hiten.d</sys_updated_by>
+            <sys_updated_on>2026-06-22 11:59:19</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>min_val</element>
+            <position>10</position>
+            <sys_created_by>hiten.d</sys_created_by>
+            <sys_created_on>2026-06-22 11:59:19</sys_created_on>
+            <sys_id>3dd414072ba1c7508984f395f291bfcc</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_aenpl_ot_perfo_0_cbm" sys_domain="global" view="Default view">a8884f7d2beccb10f391fc58f291bf0f</sys_ui_section>
+            <sys_updated_by>hiten.d</sys_updated_by>
+            <sys_updated_on>2026-06-22 11:59:19</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>denominator</element>
+            <position>11</position>
+            <sys_created_by>hiten.d</sys_created_by>
+            <sys_created_on>2026-06-22 11:59:19</sys_created_on>
+            <sys_id>b9d414072ba1c7508984f395f291bfcd</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_aenpl_ot_perfo_0_cbm" sys_domain="global" view="Default view">a8884f7d2beccb10f391fc58f291bf0f</sys_ui_section>
+            <sys_updated_by>hiten.d</sys_updated_by>
+            <sys_updated_on>2026-06-22 11:59:19</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>category</element>
+            <position>12</position>
+            <sys_created_by>hiten.d</sys_created_by>
+            <sys_created_on>2026-06-22 11:59:19</sys_created_on>
+            <sys_id>39d414072ba1c7508984f395f291bfce</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_aenpl_ot_perfo_0_cbm" sys_domain="global" view="Default view">a8884f7d2beccb10f391fc58f291bf0f</sys_ui_section>
+            <sys_updated_by>hiten.d</sys_updated_by>
+            <sys_updated_on>2026-06-22 11:59:19</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>max_val</element>
+            <position>13</position>
+            <sys_created_by>hiten.d</sys_created_by>
+            <sys_created_on>2026-06-22 11:59:19</sys_created_on>
+            <sys_id>b5d414072ba1c7508984f395f291bfcf</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_aenpl_ot_perfo_0_cbm" sys_domain="global" view="Default view">a8884f7d2beccb10f391fc58f291bf0f</sys_ui_section>
+            <sys_updated_by>hiten.d</sys_updated_by>
+            <sys_updated_on>2026-06-22 11:59:19</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>green_min_val</element>
+            <position>14</position>
+            <sys_created_by>hiten.d</sys_created_by>
+            <sys_created_on>2026-06-22 11:59:19</sys_created_on>
+            <sys_id>06d414072ba1c7508984f395f291bfd0</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_aenpl_ot_perfo_0_cbm" sys_domain="global" view="Default view">a8884f7d2beccb10f391fc58f291bf0f</sys_ui_section>
+            <sys_updated_by>hiten.d</sys_updated_by>
+            <sys_updated_on>2026-06-22 11:59:19</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.end_split</element>
+            <position>15</position>
+            <sys_created_by>hiten.d</sys_created_by>
+            <sys_created_on>2026-06-22 11:59:19</sys_created_on>
+            <sys_id>82d414072ba1c7508984f395f291bfd1</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_aenpl_ot_perfo_0_cbm" sys_domain="global" view="Default view">a8884f7d2beccb10f391fc58f291bf0f</sys_ui_section>
+            <sys_updated_by>hiten.d</sys_updated_by>
+            <sys_updated_on>2026-06-22 11:59:19</sys_updated_on>
+            <sys_user/>
+            <type>.end_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>report_type</element>
+            <position>16</position>
+            <sys_created_by>hiten.d</sys_created_by>
+            <sys_created_on>2026-06-22 11:59:19</sys_created_on>
+            <sys_id>02d414072ba1c7508984f395f291bfd2</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_aenpl_ot_perfo_0_cbm" sys_domain="global" view="Default view">a8884f7d2beccb10f391fc58f291bf0f</sys_ui_section>
+            <sys_updated_by>hiten.d</sys_updated_by>
+            <sys_updated_on>2026-06-22 11:59:19</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>activity.xml</element>
+            <position>17</position>
+            <sys_created_by>hiten.d</sys_created_by>
+            <sys_created_on>2026-06-22 11:59:19</sys_created_on>
+            <sys_id>8ed414072ba1c7508984f395f291bfd2</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter display_value="Activities (filtered)">444ea5c6bf310100e628555b3f0739d6</sys_ui_formatter>
+            <sys_ui_section caption="NULL" display_value="" name="x_aenpl_ot_perfo_0_cbm" sys_domain="global" view="Default view">a8884f7d2beccb10f391fc58f291bf0f</sys_ui_section>
+            <sys_updated_by>hiten.d</sys_updated_by>
+            <sys_updated_on>2026-06-22 11:59:19</sys_updated_on>
+            <sys_user/>
+            <type>formatter</type>
+        </sys_ui_element>
+        <sys_ui_section action="INSERT_OR_UPDATE">
+            <caption/>
+            <header>false</header>
+            <name>x_aenpl_ot_perfo_0_cbm</name>
+            <roles/>
+            <sys_class_name>sys_ui_section</sys_class_name>
+            <sys_created_by>Kunal.K</sys_created_by>
+            <sys_created_on>2026-04-30 10:49:05</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>a8884f7d2beccb10f391fc58f291bf0f</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_aenpl_ot_perfo_0_cbm</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+            <sys_update_name>sys_ui_section_a8884f7d2beccb10f391fc58f291bf0f</sys_update_name>
+            <sys_updated_by>Kunal.K</sys_updated_by>
+            <sys_updated_on>2026-04-30 10:49:05</sys_updated_on>
+            <sys_user/>
+            <title>true</title>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_section>
+    </sys_ui_section>
+</record_update>

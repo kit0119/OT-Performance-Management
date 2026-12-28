@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller=function($scope) {
+  /* widget controller */
+  var c = this;
+  c.params = c.data.input;
+	
+  c.selectedBar = null;
+
+  $scope.$on('oee.bar.clicked', function(event, data) {
+    $scope.$applyAsync(function() {
+      c.selectedBar = data;
+    });
+
+    console.log("Received:", data);
+  });
+
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>/* Card stays same design system */
+.ot-table-card {
+  background: #16192d;
+  border: 1px solid rgba(255,255,255,.08);
+  padding: 14px;
+  margin-top: 75px;
+}
+
+/* Override Bootstrap table */
+.ot-table {
+  margin-bottom: 0;
+  color: #e9edff;
+  font-size: 13px;
+  background: transparent;
+}
+
+/* Header */
+.ot-table &gt; thead &gt; tr &gt; th {
+  background: #1a1d38;
+  color: #9ca4ce;
+  font-size: 11px;
+  letter-spacing: .4px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  border-top: none;
+  padding: 10px 12px;
+}
+
+/* Cells */
+.ot-table &gt; tbody &gt; tr &gt; td {
+  padding: 12px;
+  border-top: none;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+
+/* Zebra rows */
+.ot-table &gt; tbody &gt; tr:nth-child(even) {
+  background: rgba(255,255,255,.02);
+}
+.heading{
+color : white;
+}
+
+/* Hover */
+.ot-table &gt; tbody &gt; tr:hover {
+  background: rgba(255,255,255,.05);
+}
+
+/* OEE highlight */
+.ot-table &gt; tbody &gt; tr &gt; td:nth-child(2) {
+  color: #73ffbe;
+  font-weight: 600;
+}
+
+/* Time subtle */
+.ot-table &gt; tbody &gt; tr &gt; td:nth-child(3) {
+  color: #9ca4ce;
+  font-size: 12px;
+}
+
+/* Fix Bootstrap responsive scroll look */
+.table-responsive {
+  border: none;
+}
+
+/* Mobile tweaks */
+@media (max-width: 768px) {
+  .ot-table &gt; thead {
+    display: none; /* hide header */
+  }
+
+  .ot-table &gt; tbody &gt; tr {
+    display: block;
+    margin-bottom: 10px;
+    background: #171a31;
+    border-radius: 12px;
+    padding: 10px;
+  }
+
+  .ot-table &gt; tbody &gt; tr &gt; td {
+    display: block;
+    padding: 6px 10px;
+    border: none;
+  }
+
+  .ot-table &gt; tbody &gt; tr &gt; td:before {
+    content: attr(data-label);
+    display: block;
+    font-size: 10px;
+    color: #9ca4ce;
+    margin-bottom: 2px;
+  }
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>true</has_preview>
+        <id>production-trend-list</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>Production Trend List</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  /* populate the 'data' object */
+  /* e.g., data.table = $sp.getValue('table'); */
+
+  var inputData = input || {};
+  data.records = [];
+
+  var gr = new GlideRecord('x_aenpl_ot_perfo_0_line_oee');
+
+  if (inputData.line)
+    gr.addQuery('u_line', inputData.line);
+
+  gr.orderByDesc('sys_created_on');
+  gr.query();
+
+  while (gr.next()) {
+    data.records.push({
+      oee: gr.getValue('overall_oee'),
+      production: gr.getValue('total_production'),
+      time: gr.getDisplayValue('sys_created_on')
+    });
+  }
+
+
+
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>shikha.kushwaha</sys_created_by>
+        <sys_created_on>2026-04-21 07:20:49</sys_created_on>
+        <sys_id>a062c40f2b58c390f391fc58f291bff6</sys_id>
+        <sys_mod_count>12</sys_mod_count>
+        <sys_name>Production Trend List</sys_name>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name>sp_widget_a062c40f2b58c390f391fc58f291bff6</sys_update_name>
+        <sys_updated_by>shikha.kushwaha</sys_updated_by>
+        <sys_updated_on>2026-04-21 11:25:08</sys_updated_on>
+        <template><![CDATA[<div class="ot-side-card ot-table-card">
+  <h3 class = 'heading'>Production Trend Records</h3>
+
+  <div class="table-responsive">
+    <table class="table ot-table">
+      <thead>
+        <tr>
+          <th>Production</th>
+          <th>OEE</th>
+          <th>Time</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="r in c.data.records">
+          <td>{{r.production}}</td>
+          <td>{{r.oee}}</td>
+          <td>{{r.time}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<div ng-if="c.selectedBar">
+  <p>Actual: {{c.selectedBar.actual}}</p>
+  <p>Target: {{c.selectedBar.target}}</p>
+</div>
+
+<div ng-if="!c.selectedBar">
+  Click a bar to see details
+</div>]]></template>
+    </sp_widget>
+</record_update>

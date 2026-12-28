@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_documentation element="expected_associates" label="Expected Associates" language="en" table="x_aenpl_ot_perfo_0_resource_allocation">
+        <sys_documentation action="INSERT_OR_UPDATE">
+            <element>expected_associates</element>
+            <help/>
+            <hint/>
+            <label>Expected Associates</label>
+            <language>en</language>
+            <name>x_aenpl_ot_perfo_0_resource_allocation</name>
+            <plural>Expected Associates</plural>
+            <sys_class_name>sys_documentation</sys_class_name>
+            <sys_created_by>hiten.d</sys_created_by>
+            <sys_created_on>2026-07-09 12:26:11</sys_created_on>
+            <sys_id>d90eb3542b8e47508984f395f291bff2</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>Expected Associates</sys_name>
+            <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+            <sys_update_name>sys_documentation_x_aenpl_ot_perfo_0_resource_allocation_expected_associates_en</sys_update_name>
+            <sys_updated_by>hiten.d</sys_updated_by>
+            <sys_updated_on>2026-07-09 12:26:11</sys_updated_on>
+            <url/>
+            <url_target/>
+        </sys_documentation>
+    </sys_documentation>
+</record_update>

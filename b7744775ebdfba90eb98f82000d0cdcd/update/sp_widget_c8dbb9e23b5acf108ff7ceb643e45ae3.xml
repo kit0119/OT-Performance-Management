@@ -1,0 +1,926 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function() {
+  var c = this;
+
+  function toDateString(d) {
+    if (!d) return '';
+    var yyyy = d.getFullYear();
+    var mm = ('0' + (d.getMonth() + 1)).slice(-2);
+    var dd = ('0' + d.getDate()).slice(-2);
+    return yyyy + '-' + mm + '-' + dd;
+  }
+
+  c.filters = {
+    date: new Date(),
+    source: '',       
+    lineName: '',
+    shift: ''
+  };
+
+  c.data.loading = false;
+
+  c.onSourceChange = function() {
+    if (c.filters.source !== 'SQL Server') {
+      c.filters.lineName = '';
+    }
+  };
+
+  c.applyFilters = function() {
+    c.data.loading = true;
+
+    c.server.get({
+      date: toDateString(c.filters.date),
+      source: c.filters.source,     
+      lineName: c.filters.lineName,
+      shift: c.filters.shift
+    }).then(function(response) {
+      c.data.shops = response.data.shops || [];
+      c.data.shiftGroups = response.data.shiftGroups || [];
+      c.data.totals = response.data.totals || {};
+      c.data.lineNames = response.data.lineNames || [];
+      c.data.shifts = response.data.shifts || [];
+      c.data.sources = response.data.sources || [];  
+      c.data.summary = response.data.summary || { expected: 0, actual: 0, attainmentRate: 0, recordCount: 0 };
+      c.data.error = response.data.error || null;
+      c.data.tableRecordCount = response.data.tableRecordCount || 0;
+      c.data.loading = false;
+    }, function() {
+      c.data.loading = false;
+    });
+  };
+
+  c.resetFilters = function() {
+    c.filters.date = new Date();
+    c.filters.source = '';
+    c.filters.lineName = '';
+    c.filters.shift = '';
+    c.applyFilters();
+  };
+
+  c.applyFilters();
+}]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.production-widget {&#13;
+  background: #f7f4ee;&#13;
+  padding: 20px;&#13;
+  border-radius: 10px;&#13;
+  font-family: -apple-system, "Segoe UI", Roboto, sans-serif;&#13;
+}&#13;
+&#13;
+.production-widget .panel-heading {&#13;
+  background: transparent;&#13;
+  border: none;&#13;
+  padding: 0 0 16px 0;&#13;
+}&#13;
+&#13;
+.production-widget .panel-heading h3 {&#13;
+  color: #2c2c2c;&#13;
+  font-weight: 600;&#13;
+  margin: 0;&#13;
+}&#13;
+&#13;
+.production-widget .panel-body {&#13;
+  padding: 0;&#13;
+}&#13;
+&#13;
+.production-widget .filters-row {&#13;
+  background: transparent;&#13;
+  border: none;&#13;
+  padding: 0 0 20px 0;&#13;
+}&#13;
+&#13;
+.production-widget .filters-row label {&#13;
+  font-size: 12px;&#13;
+  font-weight: 700;&#13;
+  color: #4a4a4a;&#13;
+  margin-bottom: 6px;&#13;
+  display: block;&#13;
+}&#13;
+&#13;
+.production-widget .filters-row .form-control {&#13;
+  background: #fff;&#13;
+  border: 1px solid #e2ddd2;&#13;
+  border-radius: 8px;&#13;
+  height: 44px;&#13;
+  box-shadow: none;&#13;
+  color: #333;&#13;
+}&#13;
+&#13;
+.production-widget .filters-row .form-control:focus {&#13;
+  border-color: #14746f;&#13;
+  box-shadow: 0 0 0 2px rgba(20, 116, 111, 0.12);&#13;
+}&#13;
+&#13;
+.production-widget .filter-btn-group {&#13;
+  display: flex;&#13;
+  align-items: flex-end;&#13;
+}&#13;
+&#13;
+.production-widget .filter-btns {&#13;
+  display: flex;&#13;
+  gap: 10px;&#13;
+  width: 100%;&#13;
+}&#13;
+&#13;
+.production-widget .filter-btns .btn-reset {&#13;
+  padding: 0 18px;&#13;
+}&#13;
+&#13;
+.production-widget .filter-btns .btn-apply {&#13;
+  padding: 0 20px;&#13;
+  flex: 1;&#13;
+}&#13;
+&#13;
+.production-widget .btn-apply {&#13;
+  background: #146c68;&#13;
+  border: 1px solid #146c68;&#13;
+  color: #fff;&#13;
+  font-weight: 600;&#13;
+  height: 44px;&#13;
+  border-radius: 8px;&#13;
+}&#13;
+&#13;
+.production-widget .btn-apply:hover {&#13;
+  background: #0e5652;&#13;
+  border-color: #0e5652;&#13;
+  color: #fff;&#13;
+}&#13;
+&#13;
+.production-widget .btn-reset {&#13;
+  background: #fff;&#13;
+  border: 1px solid #e2ddd2;&#13;
+  color: #2c2c2c;&#13;
+  font-weight: 600;&#13;
+  height: 44px;&#13;
+  border-radius: 8px;&#13;
+}&#13;
+&#13;
+.production-widget .btn-reset:hover {&#13;
+  background: #f2efe8;&#13;
+}&#13;
+&#13;
+.production-widget .kpi-row {&#13;
+  display: flex;&#13;
+  gap: 16px;&#13;
+  margin-bottom: 20px;&#13;
+  flex-wrap: wrap;&#13;
+}&#13;
+&#13;
+.production-widget .kpi-card {&#13;
+  background: #fff;&#13;
+  border: 1px solid #ece7db;&#13;
+  border-radius: 12px;&#13;
+  padding: 20px 22px;&#13;
+  flex: 1 1 200px;&#13;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.03);&#13;
+}&#13;
+&#13;
+.production-widget .kpi-card .kpi-label {&#13;
+  font-size: 13px;&#13;
+  font-weight: 700;&#13;
+  color: #5a5a5a;&#13;
+  margin-bottom: 8px;&#13;
+}&#13;
+&#13;
+.production-widget .kpi-card .kpi-value {&#13;
+  font-size: 34px;&#13;
+  font-weight: 800;&#13;
+  color: #1f1f1f;&#13;
+  line-height: 1;&#13;
+}&#13;
+&#13;
+.production-widget .kpi-card .kpi-value.kpi-good { color: #1e8449; }&#13;
+.production-widget .kpi-card .kpi-value.kpi-bad  { color: #c0392b; }&#13;
+&#13;
+.production-widget .details-card {&#13;
+  background: #fff;&#13;
+  border: 1px solid #ece7db;&#13;
+  border-radius: 12px;&#13;
+  padding: 22px;&#13;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.03);&#13;
+}&#13;
+&#13;
+.production-widget .details-title {&#13;
+  font-size: 18px;&#13;
+  font-weight: 600;&#13;
+  color: #2c2c2c;&#13;
+  margin: 0 0 14px 0;&#13;
+}&#13;
+&#13;
+.production-widget .loading-msg,&#13;
+.production-widget .no-data-msg {&#13;
+  padding: 30px 0;&#13;
+  color: #9a9a9a;&#13;
+  font-size: 14px;&#13;
+  text-align: center;&#13;
+}&#13;
+&#13;
+.production-table {&#13;
+  margin-bottom: 0;&#13;
+  font-size: 13px;&#13;
+  border: none;&#13;
+}&#13;
+&#13;
+.production-table thead th {&#13;
+  background: transparent;&#13;
+  color: #8a8a8a;&#13;
+  text-align: left;&#13;
+  vertical-align: middle;&#13;
+  font-weight: 700;&#13;
+  font-size: 11px;&#13;
+  letter-spacing: 0.4px;&#13;
+  text-transform: uppercase;&#13;
+  border: none;&#13;
+  border-bottom: 1px solid #ece7db;&#13;
+  padding: 10px 12px;&#13;
+}&#13;
+&#13;
+.production-table thead th.shop-col-header,&#13;
+.production-table thead th.total-col-header {&#13;
+  text-align: center;&#13;
+}&#13;
+&#13;
+.production-table td {&#13;
+  text-align: center;&#13;
+  vertical-align: middle;&#13;
+  border: none;&#13;
+  border-bottom: 1px solid #f1eee6;&#13;
+  padding: 12px;&#13;
+  color: #333;&#13;
+}&#13;
+&#13;
+.production-table td.metric-label {&#13;
+  text-align: left;&#13;
+  font-weight: 600;&#13;
+  color: #4a4a4a;&#13;
+  white-space: nowrap;&#13;
+}&#13;
+&#13;
+.production-table .total-col-header,&#13;
+.production-table td.total-col {&#13;
+  background: #faf8f3;&#13;
+  font-weight: 700;&#13;
+}&#13;
+&#13;
+.production-table thead th.shift-col-header {&#13;
+  text-align: center;&#13;
+  width: 90px;&#13;
+}&#13;
+&#13;
+.production-table td.shift-label {&#13;
+  background: #146c68;&#13;
+  color: #fff;&#13;
+  font-weight: 700;&#13;
+  text-align: center;&#13;
+  vertical-align: middle;&#13;
+  font-size: 12px;&#13;
+  letter-spacing: 0.5px;&#13;
+  text-transform: uppercase;&#13;
+  border-radius: 6px;&#13;
+  writing-mode: vertical-rl;&#13;
+  transform: rotate(180deg);&#13;
+  padding: 10px 6px;&#13;
+}&#13;
+&#13;
+.production-table td.shift-label.total-shift-label {&#13;
+  background: #2c2c2c;&#13;
+}&#13;
+&#13;
+.gap-negative {&#13;
+  color: #c0392b;&#13;
+  font-weight: 700;&#13;
+}&#13;
+&#13;
+.gap-positive {&#13;
+  color: #1e8449;&#13;
+  font-weight: 700;&#13;
+}&#13;
+&#13;
+.production-widget .alert-danger {&#13;
+  border-radius: 8px;&#13;
+}&#13;
+&#13;
+.shop-group-header {&#13;
+  text-align: center !important;&#13;
+  font-weight: 600;&#13;
+  background: #f5f5f0;&#13;
+  border-bottom: 1px solid #eee;&#13;
+  padding: 8px 12px; /* match whatever padding your other &lt;th&gt; use */&#13;
+  box-sizing: border-box;&#13;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id/>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>OT Production</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[// (function() {
+
+//   var TABLE          = 'u_ot_oracle_prod';   
+//   var FIELD_SHOP      = 'u_shopname';              
+//   var FIELD_SHIFT      = 'u_shift';                  
+//   //var FIELD_LINE       = 'u_linename';              
+//   var FIELD_DATE       = 'u_days';        
+//   //var FIELD_SOURCE     = 'u_source';                
+
+//   var FIELD_JPH        = 'u_jph';                    
+//   var FIELD_EXPECTED   = 'u_target';       
+//   var FIELD_ACTUAL     = 'u_prodcount';  
+//   var FIELD_GAP        = 'u_gap';                   
+
+//   data.lineNames   = [];
+//   data.shifts      = [];
+//   data.shops       = [];
+//   data.sources     = [];
+//   data.shiftGroups = [];
+//   data.totals      = {};
+//   data.summary     = { expected: 0, actual: 0, attainmentRate: 0, recordCount: 0 };
+//   data.error       = null;
+//   data.tableRecordCount = 0;
+
+//   if (!gs.tableExists(TABLE)) {
+//     data.error = "Table '" + TABLE + "' does not exist. Update the TABLE " +
+//       "variable in the server script CONFIG block to your real table name.";
+//     return;
+//   }
+
+//   var checkGr = new GlideRecord(TABLE);
+//   var missingFields = [];
+//   [FIELD_SHOP, FIELD_SHIFT, FIELD_LINE, FIELD_DATE, FIELD_SOURCE, FIELD_JPH, FIELD_EXPECTED, FIELD_ACTUAL, FIELD_GAP]
+//     .forEach(function(f) {
+//       if (!checkGr.isValidField(f)) missingFields.push(f);
+//     });
+//   if (missingFields.length > 0) {
+//     data.error = "These fields don't exist on '" + TABLE + "': " +
+//       missingFields.join(', ') + ". Update the FIELD_* variables in the " +
+//       "server script CONFIG block to your real column names.";
+//     return;
+//   }
+
+//   try {
+//   var countGr = new GlideAggregate(TABLE);
+//   countGr.addAggregate('COUNT');
+//   countGr.query();
+//   if (countGr.next()) {
+//     data.tableRecordCount = parseInt(countGr.getAggregate('COUNT'), 10) || 0;
+//   }
+
+//   var lnGr = new GlideAggregate(TABLE);
+//   lnGr.groupBy(FIELD_LINE);
+//   lnGr.query();
+//   while (lnGr.next()) {
+//     var ln = lnGr.getValue(FIELD_LINE);
+//     if (ln) data.lineNames.push(ln);
+//   }
+
+
+//   var srcGr = new GlideAggregate(TABLE);
+//   srcGr.groupBy(FIELD_SOURCE);
+//   srcGr.query();
+//   var masterSourcesSet = {};
+//   while (srcGr.next()) {
+//     var src = srcGr.getValue(FIELD_SOURCE);
+//     if (src) masterSourcesSet[src] = true;
+//   }
+//   data.sources = Object.keys(masterSourcesSet).sort();
+
+//   // --- OPTIMIZED: build shiftLabelMap from distinct values only, instead of
+//   // scanning every row in the table. Same resulting map as before. ---
+//   var shiftValGr = new GlideAggregate(TABLE);
+//   shiftValGr.addNotNullQuery(FIELD_SHIFT);
+//   shiftValGr.groupBy(FIELD_SHIFT);
+//   shiftValGr.query();
+//   var distinctShiftValues = [];
+//   while (shiftValGr.next()) {
+//     var sv = shiftValGr.getValue(FIELD_SHIFT);
+//     if (sv) distinctShiftValues.push(sv);
+//   }
+
+//   var shiftLabelMap = {}; // raw value (e.g. "1") -> display label (e.g. "A")
+//   distinctShiftValues.forEach(function(sv) {
+//     var labelGr = new GlideRecord(TABLE);
+//     labelGr.addQuery(FIELD_SHIFT, sv);
+//     labelGr.setLimit(1);
+//     labelGr.query();
+//     if (labelGr.next()) {
+//       shiftLabelMap[sv] = labelGr.getDisplayValue(FIELD_SHIFT) || sv;
+//     }
+//   });
+
+//   data.shifts = Object.keys(shiftLabelMap)
+//     .map(function(v) { return { value: v, label: shiftLabelMap[v] }; })
+//     .sort(function(a, b) { return a.label.localeCompare(b.label); });
+
+
+//   var shopGr = new GlideAggregate(TABLE);
+//   if (input.source) {
+//     shopGr.addQuery(FIELD_SOURCE, input.source);
+//   }
+//   shopGr.groupBy(FIELD_SHOP);
+//   shopGr.query();
+//   var masterShopsSet = {};
+//   while (shopGr.next()) {
+//     var shp = shopGr.getValue(FIELD_SHOP);
+//     if (shp) masterShopsSet[shp] = true;
+//   }
+//   data.shops = Object.keys(masterShopsSet).sort();
+
+
+// function applyCommonFilters(g) {
+//     if (input.date) {
+//       var startGdt = new GlideDateTime(input.date + ' 00:00:00');
+//       var endGdt   = new GlideDateTime(input.date + ' 23:59:59');
+//       g.addQuery(FIELD_DATE, '>=', startGdt);
+//       g.addQuery(FIELD_DATE, '<=', endGdt);
+//     }
+//     if (input.source) {
+//       g.addQuery(FIELD_SOURCE, input.source);
+//     }
+//     if (input.lineName) {
+//       g.addQuery(FIELD_LINE, input.lineName);
+//     }
+//     if (input.shift) {
+//       g.addQuery(FIELD_SHIFT, input.shift);
+//     }
+//   }
+
+
+//   var countFilteredGr = new GlideAggregate(TABLE);
+//   countFilteredGr.addAggregate('COUNT');
+//   applyCommonFilters(countFilteredGr);
+//   countFilteredGr.query();
+//   if (countFilteredGr.next()) {
+//     data.summary.recordCount = parseInt(countFilteredGr.getAggregate('COUNT'), 10) || 0;
+//   }
+
+//   // --- OPTIMIZED: instead of pulling every matching row ordered by date
+//   // and discarding duplicates in JS, first find the MAX(date) per
+//   // shop+shift via GlideAggregate, then fetch only those exact rows.
+//   // Result in `latest{}` is identical: one record per shop/shift key,
+//   // being the row with the most recent FIELD_DATE. ---
+//   var latest = {};
+
+//   var maxDateGr = new GlideAggregate(TABLE);
+//   applyCommonFilters(maxDateGr);
+//   maxDateGr.addAggregate('MAX', FIELD_DATE);
+//   maxDateGr.groupBy(FIELD_SHOP);
+//   maxDateGr.groupBy(FIELD_SHIFT);
+//   maxDateGr.query();
+
+//   var maxDateKeys = []; // { shop, shift, maxDate }
+//   while (maxDateGr.next()) {
+//     var mShop  = maxDateGr.getValue(FIELD_SHOP)  || 'Unknown';
+//     var mShift = maxDateGr.getValue(FIELD_SHIFT) || 'Unknown';
+//     var mDate  = maxDateGr.getAggregate('MAX', FIELD_DATE);
+//     if (mDate) {
+//       maxDateKeys.push({ shop: mShop, shift: mShift, maxDate: mDate });
+//     }
+//   }
+
+//   maxDateKeys.forEach(function(k) {
+//     var key = k.shop + '|||' + k.shift;
+//     if (latest[key]) return;
+
+//     var rowGr = new GlideRecord(TABLE);
+//     applyCommonFilters(rowGr);
+//     if (k.shop !== 'Unknown')  rowGr.addQuery(FIELD_SHOP, k.shop);
+//     if (k.shift !== 'Unknown') rowGr.addQuery(FIELD_SHIFT, k.shift);
+//     rowGr.addQuery(FIELD_DATE, k.maxDate);
+//     rowGr.orderByDesc(FIELD_DATE);
+//     rowGr.setLimit(1);
+//     rowGr.query();
+
+//     if (rowGr.next()) {
+//       latest[key] = {
+//         jph:      parseFloat(rowGr.getValue(FIELD_JPH))      || 0,
+//         expected: parseFloat(rowGr.getValue(FIELD_EXPECTED)) || 0,
+//         actual:   parseFloat(rowGr.getValue(FIELD_ACTUAL))   || 0,
+//         gap:      parseFloat(rowGr.getValue(FIELD_GAP))      || 0
+//       };
+//     }
+//   });
+
+
+//   var totalsExpected = {}, totalsActual = {}, totalsGap = {};
+//   data.shops.forEach(function(s) {
+//     totalsExpected[s] = 0;
+//     totalsActual[s]   = 0;
+//     totalsGap[s]       = 0;
+//   });
+
+//   var shiftList = data.shifts.length > 0 ? data.shifts : [{ value: 'Unknown', label: 'Unknown' }];
+
+//   shiftList.forEach(function(shiftObj) {
+//     var rows = { jph: {}, expected: {}, actual: {}, gap: {} };
+//     var rowTotalExp = 0, rowTotalAct = 0, rowTotalGap = 0, rowTotalJph = 0;
+
+//     data.shops.forEach(function(shop) {
+//       var rec = latest[shop + '|||' + shiftObj.value];
+
+//       rows.jph[shop]      = rec ? rec.jph      : 0;
+//       rows.expected[shop] = rec ? rec.expected : 0;
+//       rows.actual[shop]   = rec ? rec.actual   : 0;
+//       rows.gap[shop]      = rec ? rec.gap      : 0;
+
+//       rowTotalJph += rows.jph[shop];
+//       rowTotalExp += rows.expected[shop];
+//       rowTotalAct += rows.actual[shop];
+//       rowTotalGap += rows.gap[shop];
+
+//       totalsExpected[shop] += rows.expected[shop];
+//       totalsActual[shop]   += rows.actual[shop];
+//       totalsGap[shop]       += rows.gap[shop];
+//     });
+
+//     rows.jph.total      = rowTotalJph;
+//     rows.expected.total = rowTotalExp;
+//     rows.actual.total   = rowTotalAct;
+//     rows.gap.total       = rowTotalGap;
+
+//     data.shiftGroups.push({ name: shiftObj.label, value: shiftObj.value, rows: rows });
+//   });
+
+//   data.totals.expected = totalsExpected;
+//   data.totals.actual   = totalsActual;
+//   data.totals.gap       = totalsGap;
+
+//   var grandExp = 0, grandAct = 0, grandGap = 0;
+//   data.shops.forEach(function(shop) {
+//     grandExp += totalsExpected[shop];
+//     grandAct += totalsActual[shop];
+//     grandGap  += totalsGap[shop];
+//   });
+//   data.totals.expected.total = grandExp;
+//   data.totals.actual.total   = grandAct;
+//   data.totals.gap.total       = grandGap;
+
+//   data.summary.expected = grandExp;
+//   data.summary.actual   = grandAct;
+//   data.summary.attainmentRate = grandExp > 0 ? (grandAct / grandExp) * 100 : 0;
+
+//   } catch (e) {
+//     // Catch anything unexpected (bad filter value, type mismatch, etc.)
+//     // so the widget shows a message instead of crashing the page.
+//     data.error = 'Server script error: ' + e.message;
+//     gs.error('[Production Tracking Dashboard] ' + e.message);
+//   }
+
+// })();
+
+
+(function() {
+
+  var TABLE          = 'x_aenpl_ot_perfo_0_ot_oracle_prod';   
+  var FIELD_SHOP      = 'shopname';              
+  var FIELD_SHIFT      = 'shift';                  
+  var FIELD_DATE       = 'days';        
+
+  var FIELD_JPH        = 'jph';                    
+  var FIELD_EXPECTED   = 'target';       
+  var FIELD_ACTUAL     = 'prodcount';  
+  var FIELD_GAP        = 'gap';                   
+
+  data.shifts      = [];
+  data.shops       = [];
+  data.shiftGroups = [];
+  data.totals      = {};
+  data.summary     = { expected: 0, actual: 0, attainmentRate: 0, recordCount: 0 };
+  data.error       = null;
+  data.tableRecordCount = 0;
+
+  if (!gs.tableExists(TABLE)) {
+    data.error = "Table '" + TABLE + "' does not exist. Update the TABLE " +
+      "variable in the server script CONFIG block to your real table name.";
+    return;
+  }
+
+  var checkGr = new GlideRecord(TABLE);
+  var missingFields = [];
+  [FIELD_SHOP, FIELD_SHIFT, FIELD_DATE, FIELD_JPH, FIELD_EXPECTED, FIELD_ACTUAL, FIELD_GAP]
+    .forEach(function(f) {
+      if (!checkGr.isValidField(f)) missingFields.push(f);
+    });
+  if (missingFields.length > 0) {
+    data.error = "These fields don't exist on '" + TABLE + "': " +
+      missingFields.join(', ') + ". Update the FIELD_* variables in the " +
+      "server script CONFIG block to your real column names.";
+    return;
+  }
+
+  try {
+  var countGr = new GlideAggregate(TABLE);
+  countGr.addAggregate('COUNT');
+  countGr.query();
+  if (countGr.next()) {
+    data.tableRecordCount = parseInt(countGr.getAggregate('COUNT'), 10) || 0;
+  }
+
+  // --- OPTIMIZED: build shiftLabelMap from distinct values only, instead of
+  // scanning every row in the table. Same resulting map as before. ---
+  var shiftValGr = new GlideAggregate(TABLE);
+  shiftValGr.addNotNullQuery(FIELD_SHIFT);
+  shiftValGr.groupBy(FIELD_SHIFT);
+  shiftValGr.query();
+  var distinctShiftValues = [];
+  while (shiftValGr.next()) {
+    var sv = shiftValGr.getValue(FIELD_SHIFT);
+    if (sv) distinctShiftValues.push(sv);
+  }
+
+  var shiftLabelMap = {}; // raw value (e.g. "1") -> display label (e.g. "A")
+  distinctShiftValues.forEach(function(sv) {
+    var labelGr = new GlideRecord(TABLE);
+    labelGr.addQuery(FIELD_SHIFT, sv);
+    labelGr.setLimit(1);
+    labelGr.query();
+    if (labelGr.next()) {
+      shiftLabelMap[sv] = labelGr.getDisplayValue(FIELD_SHIFT) || sv;
+    }
+  });
+
+  data.shifts = Object.keys(shiftLabelMap)
+    .map(function(v) { return { value: v, label: shiftLabelMap[v] }; })
+    .sort(function(a, b) { return a.label.localeCompare(b.label); });
+
+
+  var shopGr = new GlideAggregate(TABLE);
+  shopGr.groupBy(FIELD_SHOP);
+  shopGr.query();
+  var masterShopsSet = {};
+  while (shopGr.next()) {
+    var shp = shopGr.getValue(FIELD_SHOP);
+    if (shp) masterShopsSet[shp] = true;
+  }
+  data.shops = Object.keys(masterShopsSet).sort();
+
+
+function applyCommonFilters(g) {
+    if (input.date) {
+      var startGdt = new GlideDateTime(input.date + ' 00:00:00');
+      var endGdt   = new GlideDateTime(input.date + ' 23:59:59');
+      g.addQuery(FIELD_DATE, '>=', startGdt);
+      g.addQuery(FIELD_DATE, '<=', endGdt);
+    }
+    if (input.shift) {
+      g.addQuery(FIELD_SHIFT, input.shift);
+    }
+  }
+
+
+  var countFilteredGr = new GlideAggregate(TABLE);
+  countFilteredGr.addAggregate('COUNT');
+  applyCommonFilters(countFilteredGr);
+  countFilteredGr.query();
+  if (countFilteredGr.next()) {
+    data.summary.recordCount = parseInt(countFilteredGr.getAggregate('COUNT'), 10) || 0;
+  }
+
+  // --- OPTIMIZED: instead of pulling every matching row ordered by date
+  // and discarding duplicates in JS, first find the MAX(date) per
+  // shop+shift via GlideAggregate, then fetch only those exact rows.
+  // Result in `latest{}` is identical: one record per shop/shift key,
+  // being the row with the most recent FIELD_DATE. ---
+  var latest = {};
+
+  var maxDateGr = new GlideAggregate(TABLE);
+  applyCommonFilters(maxDateGr);
+  maxDateGr.addAggregate('MAX', FIELD_DATE);
+  maxDateGr.groupBy(FIELD_SHOP);
+  maxDateGr.groupBy(FIELD_SHIFT);
+  maxDateGr.query();
+
+  var maxDateKeys = []; // { shop, shift, maxDate }
+  while (maxDateGr.next()) {
+    var mShop  = maxDateGr.getValue(FIELD_SHOP)  || 'Unknown';
+    var mShift = maxDateGr.getValue(FIELD_SHIFT) || 'Unknown';
+    var mDate  = maxDateGr.getAggregate('MAX', FIELD_DATE);
+    if (mDate) {
+      maxDateKeys.push({ shop: mShop, shift: mShift, maxDate: mDate });
+    }
+  }
+
+  maxDateKeys.forEach(function(k) {
+    var key = k.shop + '|||' + k.shift;
+    if (latest[key]) return;
+
+    var rowGr = new GlideRecord(TABLE);
+    applyCommonFilters(rowGr);
+    if (k.shop !== 'Unknown')  rowGr.addQuery(FIELD_SHOP, k.shop);
+    if (k.shift !== 'Unknown') rowGr.addQuery(FIELD_SHIFT, k.shift);
+    rowGr.addQuery(FIELD_DATE, k.maxDate);
+    rowGr.orderByDesc(FIELD_DATE);
+    rowGr.setLimit(1);
+    rowGr.query();
+
+    if (rowGr.next()) {
+      latest[key] = {
+        jph:      parseFloat(rowGr.getValue(FIELD_JPH))      || 0,
+        expected: parseFloat(rowGr.getValue(FIELD_EXPECTED)) || 0,
+        actual:   parseFloat(rowGr.getValue(FIELD_ACTUAL))   || 0,
+        gap:      parseFloat(rowGr.getValue(FIELD_GAP))      || 0
+      };
+    }
+  });
+
+
+  var totalsExpected = {}, totalsActual = {}, totalsGap = {};
+  data.shops.forEach(function(s) {
+    totalsExpected[s] = 0;
+    totalsActual[s]   = 0;
+    totalsGap[s]       = 0;
+  });
+
+  var shiftList = data.shifts.length > 0 ? data.shifts : [{ value: 'Unknown', label: 'Unknown' }];
+
+  shiftList.forEach(function(shiftObj) {
+    var rows = { jph: {}, expected: {}, actual: {}, gap: {} };
+    var rowTotalExp = 0, rowTotalAct = 0, rowTotalGap = 0, rowTotalJph = 0;
+
+    data.shops.forEach(function(shop) {
+      var rec = latest[shop + '|||' + shiftObj.value];
+
+      rows.jph[shop]      = rec ? rec.jph      : 0;
+      rows.expected[shop] = rec ? rec.expected : 0;
+      rows.actual[shop]   = rec ? rec.actual   : 0;
+      rows.gap[shop]      = rec ? rec.gap      : 0;
+
+      rowTotalJph += rows.jph[shop];
+      rowTotalExp += rows.expected[shop];
+      rowTotalAct += rows.actual[shop];
+      rowTotalGap += rows.gap[shop];
+
+      totalsExpected[shop] += rows.expected[shop];
+      totalsActual[shop]   += rows.actual[shop];
+      totalsGap[shop]       += rows.gap[shop];
+    });
+
+    rows.jph.total      = rowTotalJph;
+    rows.expected.total = rowTotalExp;
+    rows.actual.total   = rowTotalAct;
+    rows.gap.total       = rowTotalGap;
+
+    data.shiftGroups.push({ name: shiftObj.label, value: shiftObj.value, rows: rows });
+  });
+
+  data.totals.expected = totalsExpected;
+  data.totals.actual   = totalsActual;
+  data.totals.gap       = totalsGap;
+
+  var grandExp = 0, grandAct = 0, grandGap = 0;
+  data.shops.forEach(function(shop) {
+    grandExp += totalsExpected[shop];
+    grandAct += totalsActual[shop];
+    grandGap  += totalsGap[shop];
+  });
+  data.totals.expected.total = grandExp;
+  data.totals.actual.total   = grandAct;
+  data.totals.gap.total       = grandGap;
+
+  data.summary.expected = grandExp;
+  data.summary.actual   = grandAct;
+  data.summary.attainmentRate = grandExp > 0 ? (grandAct / grandExp) * 100 : 0;
+
+  } catch (e) {
+    // Catch anything unexpected (bad filter value, type mismatch, etc.)
+    // so the widget shows a message instead of crashing the page.
+    data.error = 'Server script error: ' + e.message;
+    gs.error('[Production Tracking Dashboard] ' + e.message);
+  }
+
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-07-28 13:00:10</sys_created_on>
+        <sys_id>c8dbb9e23b5acf108ff7ceb643e45ae3</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>OT Production</sys_name>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name>sp_widget_c8dbb9e23b5acf108ff7ceb643e45ae3</sys_update_name>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-08-06 09:55:32</sys_updated_on>
+        <template><![CDATA[<div class="panel panel-default production-widget">
+
+  <div class="panel-heading">
+    <h3>${Production Tracking Dashboard}</h3>
+  </div>
+
+  <div class="panel-body filters-row">
+    <div class="row">
+      <div class="col-sm-3">
+        <label>${Date}</label>
+        <input type="date"
+               class="form-control"
+               ng-model="c.filters.date">
+      </div>
+	  <!--
+      <div class="col-sm-3">
+        <label>${Source}</label>
+        <select class="form-control" ng-model="c.filters.source" ng-change="c.onSourceChange()">
+          <option value="">${All Sources}</option>
+          <option ng-repeat="src in c.data.sources track by src" value="{{src}}">{{src}}</option>
+        </select>
+      </div>
+-->
+      <div class="col-sm-3" ng-if="c.filters.source === 'SQL Server'">
+        <label>${Line Name}</label>
+        <select class="form-control" ng-model="c.filters.lineName">
+          <option value="">${All Lines}</option>
+          <option ng-repeat="ln in c.data.lineNames" value="{{ln}}">{{ln}}</option>
+        </select>
+      </div>
+
+      <div class="col-sm-3">
+        <label>${Shift}</label>
+        <select class="form-control" ng-model="c.filters.shift">
+          <option value="">${All Shifts}</option>
+          <option ng-repeat="sh in c.data.shifts track by sh.value" value="{{sh.value}}">{{sh.label}}</option>
+        </select>
+      </div>
+
+      <div class="col-sm-3 filter-btn-group">
+        <label>&nbsp;</label>
+        <div class="filter-btns">
+          <button class="btn btn-reset" ng-click="c.resetFilters()">${Reset}</button>
+          <button class="btn btn-apply" ng-click="c.applyFilters()">
+            <i class="fa fa-filter" aria-hidden="true"></i> ${Apply Filters}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert alert-danger" ng-if="c.data.error" style="margin: 10px 15px;">
+    <strong>${Configuration issue:}</strong> {{c.data.error}}
+  </div>
+
+  <div ng-if="c.data.loading" class="text-center loading-msg">
+    <i class="fa fa-spinner fa-spin" aria-hidden="true"></i> ${Loading data...}
+  </div>
+
+  <div class="details-card table-responsive" ng-if="!c.data.loading && !c.data.error">
+    <!--<h4 class="details-title">${Details}</h4>-->
+    <table class="table production-table">
+      <thead>
+       <tr>
+          <th class="shift-col-header" colspan="2"></th>
+          <th class="shop-group-header" colspan="{{c.data.shops.length}}">${Shop Names}</th>
+        </tr>
+        <tr>
+          <th class="shift-col-header">${SHIFT}</th>
+          <th class="shop-col-header">${METRIC}</th>
+          <th ng-repeat="shop in c.data.shops track by $index">{{shop}}</th>
+        </tr>
+      </thead>
+
+      <tbody ng-repeat="shift in c.data.shiftGroups track by shift.name">
+        <tr>
+          <td class="shift-label" rowspan="4">{{shift.name}}</td>
+          <td class="metric-label">${JPH}</td>
+          <td ng-repeat="shop in c.data.shops track by $index">{{shift.rows.jph[shop] | number:1}}</td>
+        </tr>
+
+        <tr>
+          <td class="metric-label">${Expected}</td>
+          <td ng-repeat="shop in c.data.shops track by $index">{{shift.rows.expected[shop] | number:0}}</td>
+        </tr>
+
+        <tr>
+          <td class="metric-label">${Actual}</td>
+          <td ng-repeat="shop in c.data.shops track by $index">{{shift.rows.actual[shop] | number:0}}</td>
+        </tr>
+
+        <tr>
+          <td class="metric-label">${GAP}</td>
+          <td ng-repeat="shop in c.data.shops track by $index"
+              ng-class="{'gap-negative': shift.rows.gap[shop] < 0, 'gap-positive': shift.rows.gap[shop] >= 0}">
+            {{shift.rows.gap[shop] | number:0}}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="text-center no-data-msg" ng-if="c.data.shops.length === 0">
+      ${No records found for the selected filters}
+      <div style="font-size:12px; color:#aaa; margin-top:4px;">
+        ({{c.data.tableRecordCount}} ${total records on the table, unfiltered})
+      </div>
+    </div>
+  </div>
+
+</div>]]></template>
+    </sp_widget>
+</record_update>

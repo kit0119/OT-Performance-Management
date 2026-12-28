@@ -1,0 +1,1108 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_hub_flow">
+    <sys_hub_flow action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <acls/>
+        <active>true</active>
+        <annotation/>
+        <attributes>browserActivatedIn=chrome,integrationActivatedIn=standalone,labelCacheCleanUpExecuted=true,timeFromCreateToActivate=4143085000,viewActivatedIn=naturalLanguage</attributes>
+        <authored_on_release_version>28100</authored_on_release_version>
+        <callable_by_client_api>false</callable_by_client_api>
+        <category/>
+        <copied_from/>
+        <copied_from_name/>
+        <description/>
+        <display_name_after_preview/>
+        <flow_priority>MEDIUM</flow_priority>
+        <generation_source/>
+        <internal_name>kepware_wo_creation</internal_name>
+        <label_cache>[{"name":"1fe5d064-ee78-4201-af38-becacb5df7e9.item","label":"9 - For Each➛Robot Tip Trackers Record","reference":"x_aenpl_ot_perfo_0_robot_tip_trackers","reference_display":"Robot Tip Trackers","type":"reference","base_type":"reference","usedInstances":{"10da2be9-36d6-40ac-9fec-06e30397cbf3":["record"]},"attributes":{"pills_draggable_inside_block":"true","pills_draggable_outside_block":"false"}},{"name":"b99c298b-ac21-4d50-8ff1-6485f7eda656.Records","label":"8 - Look Up Records➛Robot Tip Trackers Records","reference":"x_aenpl_ot_perfo_0_robot_tip_trackers","reference_display":"Robot Tip Trackers","type":"records","base_type":"records","usedInstances":{"1fe5d064-ee78-4201-af38-becacb5df7e9":["items"]},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"Created or Updated_1.current.sys_id","label":"Trigger - Record Created or Updated➛Robot Tip Trackers Record➛Sys ID","reference":"","reference_display":"Sys ID","type":"GUID","base_type":"GUID","parent_table_name":"x_aenpl_ot_perfo_0_robot_tip_trackers","column_name":"sys_id","usedInstances":{"b99c298b-ac21-4d50-8ff1-6485f7eda656":["conditions"]}},{"name":"011707f1-8e80-4743-b49c-a42b7c6f86c3.item","label":"6 - For Each➛Work Order Record","reference":"wm_order","reference_display":"Work Order","type":"reference","base_type":"reference","usedInstances":{"f022b906-0fed-402b-a35f-80de42bc5ba7":["record"]},"attributes":{"pills_draggable_inside_block":"true","pills_draggable_outside_block":"false"}},{"name":"4aec5301-4523-4168-a4f7-ffdac27a01dc.Record","label":"5 - Look Up Record➛Work Order Record","reference":"wm_order","reference_display":"Work Order","type":"reference","base_type":"reference","usedInstances":{"7c0ce00a-1468-48c2-b029-0c2e93d5e4d8":["condition"]},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"Created or Updated_1.current.active_work_order","label":"Trigger - Record Created or Updated➛Robot Tip Trackers Record➛Active Work Order","reference":"","reference_display":"Active Work Order","type":"boolean","base_type":"boolean","parent_table_name":"x_aenpl_ot_perfo_0_robot_tip_trackers","column_name":"active_work_order","usedInstances":{"136aee01-0973-42f6-9a00-f9c831dee074":["condition"]}},{"name":"Created or Updated_1.current.actual_value","label":"Trigger - Record Created or Updated➛Robot Tip Trackers Record➛Actual Value","reference":"","reference_display":"Actual Value","type":"decimal","base_type":"decimal","parent_table_name":"x_aenpl_ot_perfo_0_robot_tip_trackers","column_name":"actual_value","usedInstances":{"136aee01-0973-42f6-9a00-f9c831dee074":["condition"]}},{"name":"Created or Updated_1.current.red_min","label":"Trigger - Record Created or Updated➛Robot Tip Trackers Record➛Red Min","reference":"","reference_display":"Red Min","type":"decimal","base_type":"decimal","parent_table_name":"x_aenpl_ot_perfo_0_robot_tip_trackers","column_name":"red_min","usedInstances":{"136aee01-0973-42f6-9a00-f9c831dee074":["condition"]}},{"name":"Created or Updated_1.current.id","label":"Trigger - Record Created or Updated➛Robot Tip Trackers Record➛ID","reference":"cmdb_ci_oe","reference_display":"Operational Equipment","type":"reference","base_type":"reference","parent_table_name":"x_aenpl_ot_perfo_0_robot_tip_trackers","column_name":"id","usedInstances":{"283d4b80-72ba-498a-882a-14a307da23ce":["cmdb_ci"],"4aec5301-4523-4168-a4f7-ffdac27a01dc":["conditions"],"a8717ebb-9946-402f-9e0d-f6f76038fa16":["conditions"]}},{"name":"283d4b80-72ba-498a-882a-14a307da23ce.record","label":"2 - Create Record➛Work Order Record","reference":"wm_order","reference_display":"Work Order","type":"reference","base_type":"reference","usedInstances":{"cdac64be-8a91-460a-92c4-8098395f1705":["condition"]},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"Created or Updated_1.current","label":"Trigger - Record Created or Updated➛Robot Tip Trackers Record","reference":"x_aenpl_ot_perfo_0_robot_tip_trackers","reference_display":"Robot Tip Trackers","type":"reference","base_type":"reference","usedInstances":{"ae8f834e-ef6f-45e9-a61a-b0688b6fe966":["record"]},"attributes":{}}]</label_cache>
+        <master_snapshot>e42cceffeb20c790eb98f82000d0cddb</master_snapshot>
+        <master_snapshot_digest/>
+        <name>Kepware WO Creation</name>
+        <natlang/>
+        <outputs/>
+        <pre_compiled>false</pre_compiled>
+        <remote_trigger_id>2ea08d132ba1cb508984f395f291bff5</remote_trigger_id>
+        <run_as>user</run_as>
+        <run_with_roles/>
+        <sc_callable>false</sc_callable>
+        <show_draft_actions>false</show_draft_actions>
+        <show_triggered_flows>false</show_triggered_flows>
+        <status>published</status>
+        <substatus/>
+        <sys_class_name>sys_hub_flow</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-05-06 10:57:47</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>16040e37ebec8790eb98f82000d0cd37</sys_id>
+        <sys_mod_count>57</sys_mod_count>
+        <sys_name>Kepware WO Creation</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name>sys_hub_flow_16040e37ebec8790eb98f82000d0cd37</sys_update_name>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-06-23 09:49:16</sys_updated_on>
+        <type>flow</type>
+        <updation_source/>
+        <version>2</version>
+        <version_record>47a0cd132ba1cb508984f395f291bf8f</version_record>
+    </sys_hub_flow>
+    <sys_translated_text action="delete_multiple" query="documentkey=16040e37ebec8790eb98f82000d0cd37"/>
+    <sys_variable_value action="delete_multiple" query="document_key=16040e37ebec8790eb98f82000d0cd37"/>
+    <sys_flow_record_trigger action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <condition table="x_aenpl_ot_perfo_0_robot_tip_trackers">actual_valueVALCHANGES<item endquery="false" field="actual_value" goto="false" newquery="false" operator="VALCHANGES" or="false" value=""/>
+        </condition>
+        <name/>
+        <on_delete>false</on_delete>
+        <on_insert>true</on_insert>
+        <on_update>true</on_update>
+        <published_version/>
+        <run_flow_in>background</run_flow_in>
+        <run_on_extended>false</run_on_extended>
+        <run_when_setting>both</run_when_setting>
+        <run_when_user_list/>
+        <run_when_user_setting>any</run_when_user_setting>
+        <sys_class_name>sys_flow_record_trigger</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-06-23 09:49:16</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>2ea08d132ba1cb508984f395f291bff5</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_overrides/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-06-23 09:49:16</sys_updated_on>
+        <table>x_aenpl_ot_perfo_0_robot_tip_trackers</table>
+        <trigger_definition/>
+    </sys_flow_record_trigger>
+    <sys_trigger_runner_mapping action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <data>{"run_flow_in":"background","run_when_user_list":[],"run_when_setting":"both","run_when_user_setting":"any","run_on_extended":"false"}</data>
+        <identifier>16040e37ebec8790eb98f82000d0cd37</identifier>
+        <identifier_type/>
+        <runner>FDTriggerRunner</runner>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-06-23 09:49:16</sys_created_on>
+        <sys_id>fea08d132ba1cb508984f395f291bff6</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-06-23 09:49:16</sys_updated_on>
+        <trigger display_value="">2ea08d132ba1cb508984f395f291bff5</trigger>
+    </sys_trigger_runner_mapping>
+    <sys_trigger_runner_mapping action="delete_multiple" query="identifier=16040e37ebec8790eb98f82000d0cd37^sys_idNOT INfea08d132ba1cb508984f395f291bff6"/>
+    <sys_hub_flow_stage action="delete_multiple" query="flow=16040e37ebec8790eb98f82000d0cd37"/>
+    <sys_flow_cat_variable_model action="delete_multiple" query="id=16040e37ebec8790eb98f82000d0cd37^sys_idNOT IN96040e37ebec8790eb98f82000d0cd3b"/>
+    <sys_flow_cat_variable_model action="INSERT_OR_UPDATE">
+        <id>16040e37ebec8790eb98f82000d0cd37</id>
+        <name>Kepware WO Creation</name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-05-06 10:57:47</sys_created_on>
+        <sys_id>96040e37ebec8790eb98f82000d0cd3b</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-05-06 10:57:47</sys_updated_on>
+    </sys_flow_cat_variable_model>
+    <sys_flow_cat_variable action="delete_multiple" query="flow_catalog_model=96040e37ebec8790eb98f82000d0cd3b"/>
+    <sys_hub_flow_input action="delete_multiple" query="model=16040e37ebec8790eb98f82000d0cd37^sys_idNOT IN28144677ebec8790eb98f82000d0cdfb,6c148677ebec8790eb98f82000d0cd60,a8148677ebec8790eb98f82000d0cd55"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,test_input_hidden=true,uiType=table_name,uiTypeLabel=Table Name</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>table_name</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">table_name</internal_type>
+        <label>Table Name</label>
+        <mandatory>false</mandatory>
+        <max_length>200</max_length>
+        <model display_value="Kepware WO Creation">16040e37ebec8790eb98f82000d0cd37</model>
+        <model_id>16040e37ebec8790eb98f82000d0cd37</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_input_16040e37ebec8790eb98f82000d0cd37</name>
+        <next_element/>
+        <order>101</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-05-06 10:57:56</sys_created_on>
+        <sys_id>28144677ebec8790eb98f82000d0cdfb</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-05-06 11:33:08</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=28144677ebec8790eb98f82000d0cdfb"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>child_label=FDChangeDetails,child_name=FDChangeDetails,child_type=object,child_type_label=Object,co_type_name=FDCollection,element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,pwd2droppable=true,uiType=array.object,uiTypeLabel=Array.Object</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>changed_fields</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="String">string</internal_type>
+        <label>Changed Fields</label>
+        <mandatory>false</mandatory>
+        <max_length>4000</max_length>
+        <model display_value="Kepware WO Creation">16040e37ebec8790eb98f82000d0cd37</model>
+        <model_id>16040e37ebec8790eb98f82000d0cd37</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_input_16040e37ebec8790eb98f82000d0cd37</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-05-06 10:57:57</sys_created_on>
+        <sys_id>6c148677ebec8790eb98f82000d0cd60</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-05-06 10:57:57</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=6c148677ebec8790eb98f82000d0cd60"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=document_id,uiTypeLabel=Document ID</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent>table_name</dependent>
+        <dependent_on_field>table_name</dependent_on_field>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>current</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">document_id</internal_type>
+        <label>Record</label>
+        <mandatory>true</mandatory>
+        <max_length>200</max_length>
+        <model display_value="Kepware WO Creation">16040e37ebec8790eb98f82000d0cd37</model>
+        <model_id>16040e37ebec8790eb98f82000d0cd37</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_input_16040e37ebec8790eb98f82000d0cd37</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-05-06 10:57:56</sys_created_on>
+        <sys_id>a8148677ebec8790eb98f82000d0cd55</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-05-06 11:33:08</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>true</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=a8148677ebec8790eb98f82000d0cd55"/>
+    <sys_hub_flow_output action="delete_multiple" query="model=16040e37ebec8790eb98f82000d0cd37"/>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=16040e37ebec8790eb98f82000d0cd37"/>
+    <sys_hub_trigger_instance_v2 action="delete_multiple" query="flow=16040e37ebec8790eb98f82000d0cd37^sys_idNOT INd4140677ebec8790eb98f82000d0cda1"/>
+    <sys_hub_trigger_instance_v2 action="INSERT_OR_UPDATE">
+        <comment/>
+        <display_text/>
+        <flow display_value="Kepware WO Creation">16040e37ebec8790eb98f82000d0cd37</flow>
+        <generation_source/>
+        <name>Created or Updated</name>
+        <published_version/>
+        <remote_sys_id/>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-05-06 10:57:55</sys_created_on>
+        <sys_id>d4140677ebec8790eb98f82000d0cda1</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-06-23 08:15:47</sys_updated_on>
+        <trigger_definition display_value="Created or Updated">a45d9180c32222002841b63b12d3aea7</trigger_definition>
+        <trigger_inputs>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</trigger_inputs>
+        <trigger_outputs/>
+        <trigger_type>record_create_or_update</trigger_type>
+        <updation_source/>
+    </sys_hub_trigger_instance_v2>
+    <sys_hub_action_instance_v2 action="delete_multiple" query="flow=16040e37ebec8790eb98f82000d0cd37^sys_idNOT IN8adb02ffeb20c790eb98f82000d0cdfe,973a0e7beb20c790eb98f82000d0cdc0"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent display_value="Update Record">baf174c8c3c232002841b63b12d3aee4</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>f9d01dd2c31332002841b63b12d3aea1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Kepware WO Creation">16040e37ebec8790eb98f82000d0cd37</flow>
+        <generation_source/>
+        <order>4</order>
+        <parent_ui_id>cdac64be-8a91-460a-92c4-8098395f1705</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-05-06 11:31:54</sys_created_on>
+        <sys_id>8adb02ffeb20c790eb98f82000d0cdfe</sys_id>
+        <sys_mod_count>10</sys_mod_count>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-06-23 09:51:00</sys_updated_on>
+        <ui_id>ae8f834e-ef6f-45e9-a61a-b0688b6fe966</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VVy27iMBT9lchrhBKgVctuVIQ0UqeVWoZNp7Ic+wasOrHHdmgZxL/PdeIAKlUfUjdVd/i+fM7JPfhuQ6QgYzICkWbn2SkfZsPhIE0HZ6MsPx3m2UAMGUBGeqRiJWClBa6twPOKqToENpsLC8yDSLRNfhsRftKsz2trofLbLZYK6Yxi63nswAhfSiUwT8Z39z1imMXhHiwZb56l3otOsRwUlt508J7D9WsTzkLzukRcVHbBy9g5iZnk5wQz2BTgZGmPwJOHSgACKZhy0CMlq5Cltmsy9rbGAPIX15Va7yqWsvIt0ZI9OfkPbx6loa4AZMajCLsjjQK14WLCPLvFydzXdqeXlhxcq4mAgtXKXxzG2oJr46Wu2hbPctV1a1WX1VWrCNkNOPgetUMQYALPgLylVdwu9eNNB3Iqq0aSSFFpztTuxLy3Mq99gLMhoKDRuGTGyGpBjdUr2TQjlLK/UHjoF0o/4p1OLqo+4wF3H1Vl/SnGJ014zqwMJH7hGGze9ohbuwvFnNtTQQ3p3zogaYlFCrRRoZGANpsQmrmVxv/Aq1YQgW97cf/zk9c2jJ/vF+pg5t4DT5RBZRTVniLSQtOUWp3jyUtDvWX8Aaw7NsJNqElm0iSzfc3HrPEO4J01Zs1CvEwkuuModnnYm1y1ieiNk0/zxtlX8kak8eXN8ZYl0sGrf7oHm9S4wB3YgTUD6aO2D7RZlj91mg5FM//YBW9Uf8wP70Dd+WEqQQn3Ao3ODFAiTA+0pfXMEDGZzGNy92B84ouRfiVffJs34/4/9dx7SDUJAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=8adb02ffeb20c790eb98f82000d0cdfe"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Create Record">2de05916c31332002841b63b12d3aee1</action_type>
+        <action_type_parent display_value="Create Record">02f0b88cc3c632002841b63b12d3aeff</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>2de05916c31332002841b63b12d3aee1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Kepware WO Creation">16040e37ebec8790eb98f82000d0cd37</flow>
+        <generation_source/>
+        <order>2</order>
+        <parent_ui_id>136aee01-0973-42f6-9a00-f9c831dee074</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-05-06 11:24:53</sys_created_on>
+        <sys_id>973a0e7beb20c790eb98f82000d0cdc0</sys_id>
+        <sys_mod_count>10</sys_mod_count>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-06-23 09:51:00</sys_updated_on>
+        <ui_id>283d4b80-72ba-498a-882a-14a307da23ce</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1WwW7bOBD9FUFnwRBF25F8K9wN0HaTAEmaPdSNQJFDmyglaikqqWv433coyWmgOHAXWGBRIDdxZjh8b/hGnC+7UIlwEc4JxLOMzDkllCZxnKRTUsxpQRJBGcA0jMKKlYCRjhUa8m4RhQ9Mt974WObGCrBoEqqpNdveDZ6/jP0WXA0+vlFaWKjCxZevUVgzi1kceha7ketXMWlWgMbQWw/qFYxuWx+1/fl8b3DZO3oWizgK4buDSgACkUw3EIUlqwRzxm7DhbMtGiwwcVXp7VPERlUOE4Y+9nujfuCxaezjJCAzDr3vaZkPperN8j1z7AYzc9faIZRvjOLQ9DURIFmr3fK5rQ+4qp0yVb+loznsNrotq8u+JOFTgsPNoKVtEATUnqdHPtCQNxvzeH1Aea6qriSDUxvO9NOKOWdV0TqPZxeChhIT5SWra1Wt89qaB9VtRizlZK1xMZHaPOKhjVpXE8Y98AmWlU3O0f6+M98xqzyLC0yDm/dR2GybpWZN85MLFjH/u/VIemYDh7wvg9/CrardOzzgAQa4++ggdgFx9qqwSPFTSJ2+m2dCr60yVrntqo1jKpJ7ByVeoYN+vVsd5L8KF6vw2hTGBbfG6OBW1cFyw6o1BD40mQcXDCVfQfChamro6rAKo1V/ULe7kAmfZTJNCsLTMxLztMgkiIIlGfG+Lry77i6cl6LIH7HbOgn72guUUl4aAboLxSLmSvxi6v09XrMGe5TXJ6gbsA9ggxHkqcxSMU983jMJs1jSjEg+S2WXl9IRZI8IJWjH8E6nQXieLlcDvt0Sm9GBCIwNPtfCf+ZkwluLEnYTJfb7ey/crsrHGH1kqm5tFFx/jIIPlyNWCWQi44RllNLpnMSZjMVZMSsYFozEMh3DPx2P8E1Zs2p7FMw7zhE1/gRGODidZVnBqCjmZwRlS4uMSwmykNmcZOSFIIyF/HDOCOLpVPt7315Kqr5q+dqatj4Od3nxR3DT1rWxbizhFGSCJZhLTinxx1A+zVI5ExT/33T6Qpcn4/cvX5i3lnxrybeW/H9b8l8Odqff38Ngd65Ai+bIg3yY6oZmz/sHejTZDc7gbnAO0x35r6a7aRz/TvNdT+y3H++eTfKvDHpf/wHm21cE1wwAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=973a0e7beb20c790eb98f82000d0cdc0"/>
+    <sys_hub_sub_flow_instance_v2 action="delete_multiple" query="flow=16040e37ebec8790eb98f82000d0cd37"/>
+    <sys_hub_flow_logic_instance_v2 action="delete_multiple" query="flow=16040e37ebec8790eb98f82000d0cd37^sys_idNOT IN7b7b02bfeb20c790eb98f82000d0cdc2,cb44c2b7ebec8790eb98f82000d0cd74"/>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">942cceffeb20c790eb98f82000d0cd51</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Kepware WO Creation">16040e37ebec8790eb98f82000d0cd37</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>3</order>
+        <outputs_assigned/>
+        <parent_ui_id>136aee01-0973-42f6-9a00-f9c831dee074</parent_ui_id>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-05-06 11:30:23</sys_created_on>
+        <sys_id>7b7b02bfeb20c790eb98f82000d0cdc2</sys_id>
+        <sys_mod_count>9</sys_mod_count>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-06-23 09:49:12</sys_updated_on>
+        <ui_id>cdac64be-8a91-460a-92c4-8098395f1705</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1UXWvbQBD8K0HPstCH7dh+KaFtINDEpTYppQSxulvZR0869e5kxzX+79nTh2Mah5a2j33Tzd7uzOwN2nuqtlVtzVJdGSNWpTf7+uB7onQYfe+9Egr0Zh5TJRdWqDJtAN/bgKxd4fP8gmkEi/wNoVyYSsLu/myRrYXkGjuOCjRNsqi92f6nkt1VmErIUNKMhdWiXFG74HTKQ8ijKYtYEo+TOAzjyTDKxkkWxTwBhITu9Y1ve8kXHxrEf9WL4yPc9ExKcycrCn0PHy2WHIk6B2nQ9wooOVild0eEDPJ5KZ+BtSgtjfPc5UcjftDseDRyF3Mkjwzb4vGYdltrYbZWguG8cgJbxEImux6mZF2Ud60Pt2/MoZa23zchtaF5WDnRTkUnKV+s1fZTT3gtysZgV5SKgTyewNIastqicQ+DEgsalBZQVbSctNJqI5pm0lIEK0mHIJdqS6QuPwEwJzygHUFwTfi7Br4HLZyLWxpDza3MDIxgaZM1Gmc1WTg0a0m/105Qa7CzkrbboAuGaVHZK+LZYKf64L8M6klG9/t4kvBhNgkHl3EGg+F0AoPJJIZBNIQkvOQQJwwDjYxe/nC4WdzNl+9vPy6/vEz034z6F/mfwigfReHofP6H43P5P5P810Mf/yL07pl+M/NhGP4P/WnohUnb8HbeGvI/zvyDC3jLYNrccGTCkJClw276f7gr7CgAgp1CW6W/OQvP2OEJZJYGww0GAAA=</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">8b44c2b7ebec8790eb98f82000d0cd73</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Kepware WO Creation">16040e37ebec8790eb98f82000d0cd37</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>1</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-05-06 10:58:55</sys_created_on>
+        <sys_id>cb44c2b7ebec8790eb98f82000d0cd74</sys_id>
+        <sys_mod_count>15</sys_mod_count>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-06-23 09:49:12</sys_updated_on>
+        <ui_id>136aee01-0973-42f6-9a00-f9c831dee074</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1VTY/TMBD9K5XPVZU024rtbVVYCQmoxC7LgV0sx5601jp2sJ1+UOW/M3aSbkWLihAXJG6Z5/l6M8/xnpjaV7V39+bGObnUZPblaUikDhh+74lmJZAZ4UYL6aXRZEjWTNUB2+/nFpgHMTB28KkS4ZOmI15bC9qPGPdyDXRj7DM1VoBtmsc6STJRMOXg6+Xomikaa3WB0IZfCLRolVI3DXYqpKsU2z38Mw3zlVQC0XYNFbM4fQ+WzPY/HfldBVSxHBTyuvNW6iWGS4HWNZsUkzSZ8Gw8zcZJMn51lebTLE/HImNwNUW/PnB+tNUziw5FEHJ9+jgUMhsnQwJbD1oA1ovDGZKSaSRm7I7MvK0RQMpiodXu4LGS2mM2Eny3Tn6HkClJgmcBSIxDe3owabe+FuYrIzksqthbRDzLVRfDjapL/aGlEBYPBauV7xePSO0wH1Sh6dBG11NxtzKbj33BW6kjwe5QGc7UwWIex5DXHlzYBigoMREtWVXhcGhlzVrGYOylHC0VGqNCmQ0WDfcqisvoEc6IjW4Rfx3hB2ZlYPEe02AwbtBRx62sem6xOGniVOi3OvTT8uuY0HYY6NCG3UQNd003w9P7SyPwconnK+DPgzdb6TzyGHxenF6bcy5/Q6hFwor0mqfnhcqyc0IdvIvIqVx7Xr/QbHpBsx3yW6KdTP5r9lizoc2cOclpfDcwXfgD/LFon4I42xKu1ZAALh12ch+wt/3bFA52uHXJj6Hw9w4cXrDmB8Y0+iXlBgAA</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_pill_compound action="delete_multiple" query="attached_to=16040e37ebec8790eb98f82000d0cd37"/>
+    <sys_hub_flow_variable action="delete_multiple" query="model=16040e37ebec8790eb98f82000d0cd37"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_variable_16040e37ebec8790eb98f82000d0cd37"/>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>table_name</element>
+        <help/>
+        <hint/>
+        <label>Table Name</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_16040e37ebec8790eb98f82000d0cd37</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-05-06 10:57:56</sys_created_on>
+        <sys_id>24148677ebec8790eb98f82000d0cd51</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-05-06 10:57:56</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>current</element>
+        <help/>
+        <hint/>
+        <label>Record</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_16040e37ebec8790eb98f82000d0cd37</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-05-06 10:57:57</sys_created_on>
+        <sys_id>60148677ebec8790eb98f82000d0cd5d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-05-06 10:57:57</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>changed_fields</element>
+        <help/>
+        <hint/>
+        <label>Changed Fields</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_16040e37ebec8790eb98f82000d0cd37</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-05-06 10:57:57</sys_created_on>
+        <sys_id>b4148677ebec8790eb98f82000d0cd75</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-05-06 10:57:57</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_input_16040e37ebec8790eb98f82000d0cd37"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_output_16040e37ebec8790eb98f82000d0cd37"/>
+    <sys_hub_flow_snapshot action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <acls/>
+        <active>true</active>
+        <annotation/>
+        <attributes>browserActivatedIn=chrome,integrationActivatedIn=standalone,labelCacheCleanUpExecuted=true,viewActivatedIn=naturalLanguage</attributes>
+        <authored_on_release_version>28100</authored_on_release_version>
+        <callable_by_client_api>false</callable_by_client_api>
+        <category/>
+        <copied_from/>
+        <copied_from_name/>
+        <description/>
+        <flow_priority>MEDIUM</flow_priority>
+        <internal_name>kepware_wo_creation</internal_name>
+        <label_cache>[{"name":"1fe5d064-ee78-4201-af38-becacb5df7e9.item","label":"9 - For Each➛Robot Tip Trackers Record","reference":"x_aenpl_ot_perfo_0_robot_tip_trackers","reference_display":"Robot Tip Trackers","type":"reference","base_type":"reference","usedInstances":{"10da2be9-36d6-40ac-9fec-06e30397cbf3":["record"]},"attributes":{"pills_draggable_inside_block":"true","pills_draggable_outside_block":"false"}},{"name":"b99c298b-ac21-4d50-8ff1-6485f7eda656.Records","label":"8 - Look Up Records➛Robot Tip Trackers Records","reference":"x_aenpl_ot_perfo_0_robot_tip_trackers","reference_display":"Robot Tip Trackers","type":"records","base_type":"records","usedInstances":{"1fe5d064-ee78-4201-af38-becacb5df7e9":["items"]},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"Created or Updated_1.current.sys_id","label":"Trigger - Record Created or Updated➛Robot Tip Trackers Record➛Sys ID","reference":"","reference_display":"Sys ID","type":"GUID","base_type":"GUID","parent_table_name":"x_aenpl_ot_perfo_0_robot_tip_trackers","column_name":"sys_id","usedInstances":{"b99c298b-ac21-4d50-8ff1-6485f7eda656":["conditions"]}},{"name":"011707f1-8e80-4743-b49c-a42b7c6f86c3.item","label":"6 - For Each➛Work Order Record","reference":"wm_order","reference_display":"Work Order","type":"reference","base_type":"reference","usedInstances":{"f022b906-0fed-402b-a35f-80de42bc5ba7":["record"]},"attributes":{"pills_draggable_inside_block":"true","pills_draggable_outside_block":"false"}},{"name":"4aec5301-4523-4168-a4f7-ffdac27a01dc.Record","label":"5 - Look Up Record➛Work Order Record","reference":"wm_order","reference_display":"Work Order","type":"reference","base_type":"reference","usedInstances":{"7c0ce00a-1468-48c2-b029-0c2e93d5e4d8":["condition"]},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"Created or Updated_1.current.active_work_order","label":"Trigger - Record Created or Updated➛Robot Tip Trackers Record➛Active Work Order","reference":"","reference_display":"Active Work Order","type":"boolean","base_type":"boolean","parent_table_name":"x_aenpl_ot_perfo_0_robot_tip_trackers","column_name":"active_work_order","usedInstances":{"136aee01-0973-42f6-9a00-f9c831dee074":["condition"]}},{"name":"Created or Updated_1.current.actual_value","label":"Trigger - Record Created or Updated➛Robot Tip Trackers Record➛Actual Value","reference":"","reference_display":"Actual Value","type":"decimal","base_type":"decimal","parent_table_name":"x_aenpl_ot_perfo_0_robot_tip_trackers","column_name":"actual_value","usedInstances":{"136aee01-0973-42f6-9a00-f9c831dee074":["condition"]}},{"name":"Created or Updated_1.current.red_min","label":"Trigger - Record Created or Updated➛Robot Tip Trackers Record➛Red Min","reference":"","reference_display":"Red Min","type":"decimal","base_type":"decimal","parent_table_name":"x_aenpl_ot_perfo_0_robot_tip_trackers","column_name":"red_min","usedInstances":{"136aee01-0973-42f6-9a00-f9c831dee074":["condition"]}},{"name":"Created or Updated_1.current.id","label":"Trigger - Record Created or Updated➛Robot Tip Trackers Record➛ID","reference":"cmdb_ci_oe","reference_display":"Operational Equipment","type":"reference","base_type":"reference","parent_table_name":"x_aenpl_ot_perfo_0_robot_tip_trackers","column_name":"id","usedInstances":{"283d4b80-72ba-498a-882a-14a307da23ce":["cmdb_ci"],"4aec5301-4523-4168-a4f7-ffdac27a01dc":["conditions"],"a8717ebb-9946-402f-9e0d-f6f76038fa16":["conditions"]}},{"name":"283d4b80-72ba-498a-882a-14a307da23ce.record","label":"2 - Create Record➛Work Order Record","reference":"wm_order","reference_display":"Work Order","type":"reference","base_type":"reference","usedInstances":{"cdac64be-8a91-460a-92c4-8098395f1705":["condition"]},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"Created or Updated_1.current","label":"Trigger - Record Created or Updated➛Robot Tip Trackers Record","reference":"x_aenpl_ot_perfo_0_robot_tip_trackers","reference_display":"Robot Tip Trackers","type":"reference","base_type":"reference","usedInstances":{"ae8f834e-ef6f-45e9-a61a-b0688b6fe966":["record"]},"attributes":{}}]</label_cache>
+        <master>true</master>
+        <name>Kepware WO Creation</name>
+        <natlang/>
+        <outputs/>
+        <parent_flow display_value="Kepware WO Creation">16040e37ebec8790eb98f82000d0cd37</parent_flow>
+        <remote_trigger_id/>
+        <run_as>user</run_as>
+        <run_with_roles/>
+        <sc_callable>false</sc_callable>
+        <status>published</status>
+        <sys_class_name>sys_hub_flow_snapshot</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-05-06 11:33:09</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>e42cceffeb20c790eb98f82000d0cddb</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name/>
+        <sys_overrides/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-06-23 09:49:15</sys_updated_on>
+        <type>flow</type>
+        <version>2</version>
+    </sys_hub_flow_snapshot>
+    <sys_translated_text action="delete_multiple" query="documentkey=e42cceffeb20c790eb98f82000d0cddb"/>
+    <sys_variable_value action="delete_multiple" query="document_key=e42cceffeb20c790eb98f82000d0cddb"/>
+    <sys_hub_flow_stage action="delete_multiple" query="flow=e42cceffeb20c790eb98f82000d0cddb"/>
+    <sys_flow_cat_variable_model action="delete_multiple" query="id=e42cceffeb20c790eb98f82000d0cddb^sys_idNOT INac2cceffeb20c790eb98f82000d0cddc"/>
+    <sys_flow_cat_variable_model action="INSERT_OR_UPDATE">
+        <id>e42cceffeb20c790eb98f82000d0cddb</id>
+        <name>Kepware WO Creation</name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-05-06 11:33:09</sys_created_on>
+        <sys_id>ac2cceffeb20c790eb98f82000d0cddc</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-05-06 11:33:09</sys_updated_on>
+    </sys_flow_cat_variable_model>
+    <sys_flow_cat_variable action="delete_multiple" query="flow_catalog_model=ac2cceffeb20c790eb98f82000d0cddc"/>
+    <sys_hub_flow_input action="delete_multiple" query="model=e42cceffeb20c790eb98f82000d0cddb^sys_idNOT INac2c0233eb60c790eb98f82000d0cd0a,ac2cceffeb20c790eb98f82000d0cdde,e02cceffeb20c790eb98f82000d0cdff"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,test_input_hidden=true,uiType=table_name</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>table_name</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">table_name</internal_type>
+        <label>Table Name</label>
+        <mandatory>false</mandatory>
+        <max_length>200</max_length>
+        <model display_value="Kepware WO Creation">e42cceffeb20c790eb98f82000d0cddb</model>
+        <model_id>e42cceffeb20c790eb98f82000d0cddb</model_id>
+        <model_table>sys_hub_flow_snapshot</model_table>
+        <name>var__m_sys_hub_flow_input_e42cceffeb20c790eb98f82000d0cddb</name>
+        <next_element/>
+        <order>101</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-05-06 11:33:10</sys_created_on>
+        <sys_id>ac2c0233eb60c790eb98f82000d0cd0a</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-06-23 09:49:14</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=ac2c0233eb60c790eb98f82000d0cd0a"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=document_id</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent>table_name</dependent>
+        <dependent_on_field>table_name</dependent_on_field>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>current</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">document_id</internal_type>
+        <label>Record</label>
+        <mandatory>true</mandatory>
+        <max_length>200</max_length>
+        <model display_value="Kepware WO Creation">e42cceffeb20c790eb98f82000d0cddb</model>
+        <model_id>e42cceffeb20c790eb98f82000d0cddb</model_id>
+        <model_table>sys_hub_flow_snapshot</model_table>
+        <name>var__m_sys_hub_flow_input_e42cceffeb20c790eb98f82000d0cddb</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-05-06 11:33:10</sys_created_on>
+        <sys_id>ac2cceffeb20c790eb98f82000d0cdde</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-06-23 09:49:14</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>true</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=ac2cceffeb20c790eb98f82000d0cdde"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>child_label=FDChangeDetails,child_name=FDChangeDetails,child_type=object,child_type_label=Object,co_type_name=FDCollection,element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,pwd2droppable=true,uiType=array.object,uiTypeLabel=Array.Object</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>changed_fields</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="String">string</internal_type>
+        <label>Changed Fields</label>
+        <mandatory>false</mandatory>
+        <max_length>4000</max_length>
+        <model display_value="Kepware WO Creation">e42cceffeb20c790eb98f82000d0cddb</model>
+        <model_id>e42cceffeb20c790eb98f82000d0cddb</model_id>
+        <model_table>sys_hub_flow_snapshot</model_table>
+        <name>var__m_sys_hub_flow_input_e42cceffeb20c790eb98f82000d0cddb</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-05-06 11:33:10</sys_created_on>
+        <sys_id>e02cceffeb20c790eb98f82000d0cdff</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-06-23 08:15:50</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=e02cceffeb20c790eb98f82000d0cdff"/>
+    <sys_hub_flow_output action="delete_multiple" query="model=e42cceffeb20c790eb98f82000d0cddb"/>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=e42cceffeb20c790eb98f82000d0cddb"/>
+    <sys_hub_trigger_instance_v2 action="delete_multiple" query="flow=e42cceffeb20c790eb98f82000d0cddb^sys_idNOT INb82c0233eb60c790eb98f82000d0cd28"/>
+    <sys_hub_trigger_instance_v2 action="INSERT_OR_UPDATE">
+        <comment/>
+        <display_text/>
+        <flow display_value="Kepware WO Creation">e42cceffeb20c790eb98f82000d0cddb</flow>
+        <generation_source/>
+        <name>Created or Updated</name>
+        <published_version/>
+        <remote_sys_id/>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-05-06 11:33:10</sys_created_on>
+        <sys_id>b82c0233eb60c790eb98f82000d0cd28</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-06-23 08:15:50</sys_updated_on>
+        <trigger_definition display_value="Created or Updated">a45d9180c32222002841b63b12d3aea7</trigger_definition>
+        <trigger_inputs>H4sIAAAAAAAA/9Va227jNhD9FUFPLeAWuthWnD6luXQDZBPA8W4fgkCgKMomKpNeilLiLvLvHepiy7o4vihbb14SkTTnzPDMmaGVp+96iDwS6uf6BHkh0Xs6ZZIIhsLJckFgWKphl6G5mpsj5iPJxVI/lyImPT0QfD4h80WIJCwOUBjBIBc+Efq52dMTFMbkcRnd+rATfD7dJt9Tz6fh+dVFhC1Cl0t3QUTAXcMV3IMnSReuFAj/Q0QE630agaXl1/xjY7VGm9CFNlmvwTMa+oIw/fzpuacvkACTUsH5XpmiChMOTGKOzgxsW/BjGNZZ3/SGtmdavo0IMmDDanwqPsiGMK0DQF4lYT7xV7GpRVAQ5D+wcFla8RrRf2HPM0PNBgQQY5LFb/Xo5qHIhvGMU0weFpJylo1k6LJJHsZzdp+hVkEkAYpDWQQRRuII9iMLBZTJFY7gccZfxoXBG8pSn/LJkGMUrp6QlIJ6sSSRCnNAQwi4m0Uk4rFI0Y+vLx/GV+7fF5PLT9djd3z9OBnfXk6ur/S31C/3W6x2zBDmWNzMnbfVyd9QEqpji5aRC+fX0yMs6EJeYEmTgn9vvTWnLznzaRqVGq9xMRVt8rrwfhuxDaOV2rhksaA3whJ8c9PHrxd3l58u7v+6fqzzeW/2Oobj+2Ybe7FXYm85Eg1QZUNQyt5u43E+0k7kvmH8T1TORepQJhdeuxxkSXkLo/r6BP/If9+MHz4Xf08eAMULYjJyJXeR77ulmIJMACDFN+6T8GqNE8bpdApJQ9kiltG7KZHFpJ4X72eEiBls4a7Os54X6QGsTuKORoDvCbK6iHLuQnCX7ziOmcaZhmMB4ZUa8EIrdtdSnIpLwe0cTfMzCh5JSLAskSn4EpWfPtMoomxaQr8yno7UrYfLMoRCmo8x+tylKNSDnlT8OVYJTNy3DNsbGo7SARP+DEzDMQYo8G3D8M5KSlAH04pSVijRoSLspwdRSsFwhzOvBjaHbJRzYCfGJpt0L1xXxMhl57IbaGZH0CwFrSKf9l76uSJjNnxV6ba2uNZxB4H8BMEn/MLHXTqEHXQvCPkLKOwBmhdwQaaCx8yvao/aU6Pwe2NFR2rnQVe73ex6hfZLfmy/npryrcO+aojYsgPNs2yTOMP+0ACps5XKDUYjDyMrCJyhQ0yzonlrGI3YTljr3jnspIktbbrXyNekieZ7KN4RAGvqtzfA43Uvp2Oj6mVzP4e+vcwIcwGqcEOlYDWZm4bUJ8VctzleM52ss/rYPMfeyB8MHAc7cMOBPA/6xENm3xqgkTO0SVDJ8xqUbTBlQ2Q+8N6j7q3KfIsGfMmmTus6/5FkjYiUqvTsX5HT9SgzUKqN6iC0VEa40FQ4tdv1Qu2RQKVL77udVWguZ7XaDKb/hPEN06qTu+fstwY4Xd6PGDTwu4SmBcqptQ4VkiSbUT9WWJBloZFptwiLM2wSljWYdpgn2krsSICklUpNPcWuCZc05m1rE3BAClXIUe4OtrQvXQXF7Dwo1scFxT66ZSoysPWmeAjYn6hwpT3E4dWLM+LyoFGdaaDlXwbCld9banJGIJghdMVgSlN2u6wXWXtbK18wrOV9SneVSYW56vYV12BCEz/E8Y8pTxUqdHvHJb6NR35bieo7rb1ve52qTJ9osdqbGEkTz7ZWrP32re7ZWLNKebPJgx2rUadeN5ek47xuLErveX18udl2Q29AcfqFRIGeZMdwUPnAldYeH/u+oyzVJCFioyzcQHjTQS1e+Eonu7MVM/otJi6eITbN3hRtGEV4pmVLtGxJl7UvfEHLSK8WYUgQlYP5V9wwANnIMq38ocXH2lJ8iteFkRTwyemylHnF4R397ao3gnwbGNg2Tbv2bnlQfre8SeZ2iC2lxjq01Mxo+u60ZD5nqaRzkgrb6t2rNkcSz0jU04BV6VuMVPeoiGS6+ne9w2sWLr/tyXO1qRK1MjxpS45WZd9C2qRK9yYpb8jwKqHKYr71QrXFfbMT960u3LcPc79/dC3LI9JczPLodVzA8pq073/Z6M1l7Pk/iXK3HDUmAAA=</trigger_inputs>
+        <trigger_outputs/>
+        <trigger_type>record_create_or_update</trigger_type>
+        <updation_source/>
+    </sys_hub_trigger_instance_v2>
+    <sys_hub_action_instance_v2 action="delete_multiple" query="flow=e42cceffeb20c790eb98f82000d0cddb^sys_idNOT IN602c0233eb60c790eb98f82000d0cd23,e42c0233eb60c790eb98f82000d0cd25"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Create Record">2de05916c31332002841b63b12d3aee1</action_type>
+        <action_type_parent display_value="Create Record">02f0b88cc3c632002841b63b12d3aeff</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>2de05916c31332002841b63b12d3aee1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Kepware WO Creation">e42cceffeb20c790eb98f82000d0cddb</flow>
+        <generation_source/>
+        <order>2</order>
+        <parent_ui_id>136aee01-0973-42f6-9a00-f9c831dee074</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-05-06 11:33:10</sys_created_on>
+        <sys_id>602c0233eb60c790eb98f82000d0cd23</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-05-06 11:33:10</sys_updated_on>
+        <ui_id>283d4b80-72ba-498a-882a-14a307da23ce</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1WwW7bOBD9FUFnwRBF25F8K9wN0HaTAEmaPdSNQJFDmyglaikqqWv433coyWmgOHAXWGBRIDdxZjh8b/hGnC+7UIlwEc4JxLOMzDkllCZxnKRTUsxpQRJBGcA0jMKKlYCRjhUa8m4RhQ9Mt974WObGCrBoEqqpNdveDZ6/jP0WXA0+vlFaWKjCxZevUVgzi1kceha7ketXMWlWgMbQWw/qFYxuWx+1/fl8b3DZO3oWizgK4buDSgACkUw3EIUlqwRzxm7DhbMtGiwwcVXp7VPERlUOE4Y+9nujfuCxaezjJCAzDr3vaZkPperN8j1z7AYzc9faIZRvjOLQ9DURIFmr3fK5rQ+4qp0yVb+loznsNrotq8u+JOFTgsPNoKVtEATUnqdHPtCQNxvzeH1Aea6qriSDUxvO9NOKOWdV0TqPZxeChhIT5SWra1Wt89qaB9VtRizlZK1xMZHaPOKhjVpXE8Y98AmWlU3O0f6+M98xqzyLC0yDm/dR2GybpWZN85MLFjH/u/VIemYDh7wvg9/CrardOzzgAQa4++ggdgFx9qqwSPFTSJ2+m2dCr60yVrntqo1jKpJ7ByVeoYN+vVsd5L8KF6vw2hTGBbfG6OBW1cFyw6o1BD40mQcXDCVfQfChamro6rAKo1V/ULe7kAmfZTJNCsLTMxLztMgkiIIlGfG+Lry77i6cl6LIH7HbOgn72guUUl4aAboLxSLmSvxi6v09XrMGe5TXJ6gbsA9ggxHkqcxSMU983jMJs1jSjEg+S2WXl9IRZI8IJWjH8E6nQXieLlcDvt0Sm9GBCIwNPtfCf+ZkwluLEnYTJfb7ey/crsrHGH1kqm5tFFx/jIIPlyNWCWQi44RllNLpnMSZjMVZMSsYFozEMh3DPx2P8E1Zs2p7FMw7zhE1/gRGODidZVnBqCjmZwRlS4uMSwmykNmcZOSFIIyF/HDOCOLpVPt7315Kqr5q+dqatj4Od3nxR3DT1rWxbizhFGSCJZhLTinxx1A+zVI5ExT/33T6Qpcn4/cvX5i3lnxrybeW/H9b8l8Odqff38Ngd65Ai+bIg3yY6oZmz/sHejTZDc7gbnAO0x35r6a7aRz/TvNdT+y3H++eTfKvDHpf/wHm21cE1wwAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=602c0233eb60c790eb98f82000d0cd23"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent display_value="Update Record">baf174c8c3c232002841b63b12d3aee4</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>f9d01dd2c31332002841b63b12d3aea1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Kepware WO Creation">e42cceffeb20c790eb98f82000d0cddb</flow>
+        <generation_source/>
+        <order>4</order>
+        <parent_ui_id>cdac64be-8a91-460a-92c4-8098395f1705</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-05-06 11:33:10</sys_created_on>
+        <sys_id>e42c0233eb60c790eb98f82000d0cd25</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-05-06 11:33:10</sys_updated_on>
+        <ui_id>ae8f834e-ef6f-45e9-a61a-b0688b6fe966</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VVy27iMBT9lchrhBKgVctuVIQ0UqeVWoZNp7Ic+wasOrHHdmgZxL/PdeIAKlUfUjdVd/i+fM7JPfhuQ6QgYzICkWbn2SkfZsPhIE0HZ6MsPx3m2UAMGUBGeqRiJWClBa6twPOKqToENpsLC8yDSLRNfhsRftKsz2trofLbLZYK6Yxi63nswAhfSiUwT8Z39z1imMXhHiwZb56l3otOsRwUlt508J7D9WsTzkLzukRcVHbBy9g5iZnk5wQz2BTgZGmPwJOHSgACKZhy0CMlq5Cltmsy9rbGAPIX15Va7yqWsvIt0ZI9OfkPbx6loa4AZMajCLsjjQK14WLCPLvFydzXdqeXlhxcq4mAgtXKXxzG2oJr46Wu2hbPctV1a1WX1VWrCNkNOPgetUMQYALPgLylVdwu9eNNB3Iqq0aSSFFpztTuxLy3Mq99gLMhoKDRuGTGyGpBjdUr2TQjlLK/UHjoF0o/4p1OLqo+4wF3H1Vl/SnGJ014zqwMJH7hGGze9ohbuwvFnNtTQQ3p3zogaYlFCrRRoZGANpsQmrmVxv/Aq1YQgW97cf/zk9c2jJ/vF+pg5t4DT5RBZRTVniLSQtOUWp3jyUtDvWX8Aaw7NsJNqElm0iSzfc3HrPEO4J01Zs1CvEwkuuModnnYm1y1ieiNk0/zxtlX8kak8eXN8ZYl0sGrf7oHm9S4wB3YgTUD6aO2D7RZlj91mg5FM//YBW9Uf8wP70Dd+WEqQQn3Ao3ODFAiTA+0pfXMEDGZzGNy92B84ouRfiVffJs34/4/9dx7SDUJAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=e42c0233eb60c790eb98f82000d0cd25"/>
+    <sys_hub_sub_flow_instance_v2 action="delete_multiple" query="flow=e42cceffeb20c790eb98f82000d0cddb"/>
+    <sys_hub_flow_logic_instance_v2 action="delete_multiple" query="flow=e42cceffeb20c790eb98f82000d0cddb^sys_idNOT IN602c0233eb60c790eb98f82000d0cd21,642c0233eb60c790eb98f82000d0cd1e"/>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">942cceffeb20c790eb98f82000d0cd51</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Kepware WO Creation">e42cceffeb20c790eb98f82000d0cddb</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>3</order>
+        <outputs_assigned/>
+        <parent_ui_id>136aee01-0973-42f6-9a00-f9c831dee074</parent_ui_id>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-05-06 11:33:10</sys_created_on>
+        <sys_id>602c0233eb60c790eb98f82000d0cd21</sys_id>
+        <sys_mod_count>8</sys_mod_count>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-06-23 09:49:15</sys_updated_on>
+        <ui_id>cdac64be-8a91-460a-92c4-8098395f1705</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1VXW/aMBT9K5WfQ5QPoMDLVNFVqtSWaaBO01RFN7YD1pw4sx0oQ/z3XucD0Mq0Vd3j3vC5X+fc3CN2RFW2rKxZqCtjxLIgk29PHhGFw/D3jhSQczIhVBVMWKGKpAY8sgZZucCX2QXVHCxnHxBlwpQSto9ng3QlJNO8nVGCxk6WazLZ/RISDGuzALJwTEMaR8M4CoJo1A/TYZyGEYuBQ4wNJaRcYuq0I3dxVyPeb1nbbelwY7Uolu37ru0y70ClmWMVBh7hz5YXjCOfDKThHsmhYGCV3h4Q1MdmhTwCK1FYbEdc8rMRP3FgNBi4xIyjRMqb4OGZtEtr4OwaLCCVitpKt6l0pQTlplkO4xlU0k5PsSZhVjqpTYmFVHbVSlZ58dBshBwadN8IkcogCV46pY56qyObr9Tmc8fyRhT1VtqgVBTk4QUWd5dW1vHZES55jo2SHMoSN5qUWq1FXYxccn8p8eFnUm1wqLs5H6gj7uNiwb9B/LqGH0ELp+Ie22BxQzMFI2hS3ye2wzVxsveI2ZqpBGOOInG7yY/KUWwkt+KSZj+uhGpR2iucvOatjr33+txPLn23i0Yx66ejoHcZpdDrj0fQG40i6IV9iINLBlFMua85xQPa72/nD7PFx/tPi6+vffGeVm9z0RgG2SAMBudd1B+ec9EZ/7zROtEfrOO+2186JwiC/9Z5t3WESZqDb7XVw/+hc56cTZqZh11TYZDawmG33f+JC2zxuAQ9hTZKf3eijtj+BWgeGzeZBgAA</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">8b44c2b7ebec8790eb98f82000d0cd73</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Kepware WO Creation">e42cceffeb20c790eb98f82000d0cddb</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>1</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-05-06 11:33:10</sys_created_on>
+        <sys_id>642c0233eb60c790eb98f82000d0cd1e</sys_id>
+        <sys_mod_count>8</sys_mod_count>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-06-23 09:49:15</sys_updated_on>
+        <ui_id>136aee01-0973-42f6-9a00-f9c831dee074</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1VXW/aMBT9K8jPKEqgoJW3iq7SpG1Ia9c9rF104zhg1bEzfwAZyn/ftZMAGkis2l4m7S0+vvf6nOOTZEeUs5Wz5kHdGMOXksy+Pg8Jlx7D5x2RUDIyI1TJnFuuJBmSNQjnsd1urhlYlg+UHnyucv+YJhF1WjNpI6CWr1m6UfolVTpnummeXByP8wKEYd8udzsQaTira2Rt+4VGjauSy6ZBpjk3lYD68Z8hTFdc5Ii211CBRvct02S2+2WL56jnGibFJIkndDyajkdxPHpzlWTTcZaM8jGwqykOFJAxgaXzo/s7c6W2rjxkrOZy2a3fd633PRg8IbNRPCRsa5nMGZII3gxJCRJ1KV2TmdUOAVScL6So9xUrLi1OI752a/gP5ifFsa8sGOqirN3dL9Pu9lq4uAULSMWhzborpSvFKTOtIzkrwAk7P8bagkUVVIYWC5nou5VwpfzYmkH2A/qwIOIMkmCVV+q5d0KK+5XafOpZ3nEZXOk2haIg9iuw6F3mrOezI0ywEgelJVQVOppWWq15aEYuZbQUuIgKoTZ4qH8XQyCVjNBYiO4Qvw3wI2juVXzAMdiMWTCpoZpXvbZwOGmGxNRmLsCYg0Y0N/3uPMNWcactbe3xLWHQTXgTOhnN8PQrkAbg8CmYrxh9GbzdcmNR2eDL4vTlO1fyurgXMRTJNU3Oxx3G5+I+aFN8GvpewWuSn1xIfof8VvQnk//J/+Pke5oZGE7T8MfCcf7j8xej/+wj3h66N5tyg9wePPau/0/6jRoTxekx5P8kXtUBa34C79XJBXEHAAA=</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_pill_compound action="delete_multiple" query="attached_to=e42cceffeb20c790eb98f82000d0cddb"/>
+    <sys_hub_flow_variable action="delete_multiple" query="model=e42cceffeb20c790eb98f82000d0cddb"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_variable_e42cceffeb20c790eb98f82000d0cddb"/>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>changed_fields</element>
+        <help/>
+        <hint/>
+        <label>Changed Fields</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_e42cceffeb20c790eb98f82000d0cddb</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-05-06 11:33:10</sys_created_on>
+        <sys_id>a02c0233eb60c790eb98f82000d0cd07</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-05-06 11:33:10</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>table_name</element>
+        <help/>
+        <hint/>
+        <label>Table Name</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_e42cceffeb20c790eb98f82000d0cddb</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-05-06 11:33:10</sys_created_on>
+        <sys_id>e42c0233eb60c790eb98f82000d0cd12</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-05-06 11:33:10</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>current</element>
+        <help/>
+        <hint/>
+        <label>Record</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_e42cceffeb20c790eb98f82000d0cddb</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-05-06 11:33:10</sys_created_on>
+        <sys_id>e42cceffeb20c790eb98f82000d0cdfb</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-05-06 11:33:10</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_input_e42cceffeb20c790eb98f82000d0cddb"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_output_e42cceffeb20c790eb98f82000d0cddb"/>
+    <sys_hub_flow action="UPDATE">
+        <sys_id>16040e37ebec8790eb98f82000d0cd37</sys_id>
+        <latest_snapshot>e42cceffeb20c790eb98f82000d0cddb</latest_snapshot>
+        <compiler_build>glide-zurich-07-01-2025__patch10-hotfix4bw37-09-04-2026_09-08-2026_1754.zip</compiler_build>
+        <version_record/>
+    </sys_hub_flow>
+    <sys_flow_trigger_plan action="delete_multiple" query="plan_id=16040e37ebec8790eb98f82000d0cd37^sys_idNOT IN382c0233eb60c790eb98f82000d0cd45"/>
+    <sys_flow_trigger_plan action="INSERT_OR_UPDATE">
+        <binding_strategy>com.snc.process_flow.engine.binding.Every</binding_strategy>
+        <plan>{"type":"PlanProxy","persistor":{"@class":".ChunkingPlanPersistor","table":"sys_flow_trigger_plan","id":"382c0233eb60c790eb98f82000d0cd45","name":"plan","plan_signature":null}}</plan>
+        <plan_id>16040e37ebec8790eb98f82000d0cd37</plan_id>
+        <snapshot>be84ee2a3b5b0f108ff7ceb643e45aed</snapshot>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-05-06 11:33:11</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>382c0233eb60c790eb98f82000d0cd45</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_overrides/>
+        <sys_scope/>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-06-23 09:49:16</sys_updated_on>
+        <trigger display_value="">2ea08d132ba1cb508984f395f291bff5</trigger>
+    </sys_flow_trigger_plan>
+    <sys_flow_subflow_plan action="delete_multiple" query="plan_id=16040e37ebec8790eb98f82000d0cd37"/>
+</record_update>

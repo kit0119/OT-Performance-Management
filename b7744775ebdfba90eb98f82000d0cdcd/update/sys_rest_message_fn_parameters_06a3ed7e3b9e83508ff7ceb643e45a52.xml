@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_rest_message_fn_parameters">
+    <sys_rest_message_fn_parameters action="INSERT_OR_UPDATE">
+        <name>rest_url</name>
+        <rest_message_function display_value="Get TBM Details">df63ed3e3b9e83508ff7ceb643e45ac8</rest_message_function>
+        <sys_class_name>sys_rest_message_fn_parameters</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-07-29 05:52:34</sys_created_on>
+        <sys_id>06a3ed7e3b9e83508ff7ceb643e45a52</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>rest_url</sys_name>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name>sys_rest_message_fn_parameters_06a3ed7e3b9e83508ff7ceb643e45a52</sys_update_name>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-07-29 05:52:34</sys_updated_on>
+        <type>string</type>
+        <value>ids=MHEL_LE_ASSLY_D15_COMP_COVER.D15_COMP_COVER_MC.MACHINE_STATUS.FAULTY&amp;ids=MHEL_LE_ASSLY_D15_COMP_COVER.D15_COMP_COVER_MC.MACHINE_STATUS.HEART_BIT&amp;ids=MHEL_LE_ASSLY_D15_COMP_COVER.D15_COMP_COVER_MC.MACHINE_STATUS.IDLE&amp;ids=MHEL_LE_ASSLY_D15_COMP_COVER.D15_COMP_COVER_MC.MACHINE_STATUS.RUNNING&amp;ids=MHEL_LE_ASSLY_D15_COMP_COVER.D15_COMP_COVER_MC.TBM.CYCLE_COMPLETE&amp;ids=MHEL_LE_ASSLY_L1_CONVEYOR.LOOP1_CONVEYOR.MACHINE_STATUS.FAULTY&amp;ids=MHEL_LE_ASSLY_L1_CONVEYOR.LOOP1_CONVEYOR.MACHINE_STATUS.HEART_BIT&amp;ids=MHEL_LE_ASSLY_L1_CONVEYOR.LOOP1_CONVEYOR.MACHINE_STATUS.IDLE&amp;ids=MHEL_LE_ASSLY_L1_CONVEYOR.LOOP1_CONVEYOR.MACHINE_STATUS.RUNNING&amp;ids=MHEL_LE_ASSLY_L1_CONVEYOR.LOOP1_CONVEYOR.TBM.CYCLE_COMPLETE&amp;ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_1.COLD_TEST_MC.MACHINE_STATUS.FAULTY&amp;ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_1.COLD_TEST_MC.MACHINE_STATUS.HEART_BIT&amp;ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_1.COLD_TEST_MC.MACHINE_STATUS.IDLE&amp;ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_1.COLD_TEST_MC.MACHINE_STATUS.RUNNING&amp;ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_1.COLD_TEST_MC.TBM.CYCLE_COMPLETE&amp;ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_2.COLD_TEST_MC.MACHINE_STATUS.FAULTY&amp;ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_2.COLD_TEST_MC.MACHINE_STATUS.HEART_BIT&amp;ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_2.COLD_TEST_MC.MACHINE_STATUS.IDLE&amp;ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_2.COLD_TEST_MC.MACHINE_STATUS.RUNNING&amp;ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_2.COLD_TEST_MC.TBM.CYCLE_COMPLETE&amp;ids=MHEL_MC_LE_GHL_OP40_VSVG_PRESSING_MC.OP40_VSVG_PRESSING_MC.STATION_01.MACHINE_STATUS.FAULTY&amp;ids=MHEL_MC_LE_GHL_OP40_VSVG_PRESSING_MC.OP40_VSVG_PRESSING_MC.STATION_01.MACHINE_STATUS.HEART_BIT&amp;ids=MHEL_MC_LE_GHL_OP40_VSVG_PRESSING_MC.OP40_VSVG_PRESSING_MC.STATION_01.MACHINE_STATUS.IDLE&amp;ids=MHEL_MC_LE_GHL_OP40_VSVG_PRESSING_MC.OP40_VSVG_PRESSING_MC.STATION_01.MACHINE_STATUS.RUNNING&amp;ids=MHEL_MC_LE_GHL_OP40_VSVG_PRESSING_MC.OP40_VSVG_PRESSING_MC.STATION_01.TBM.Cycle_Complete</value>
+    </sys_rest_message_fn_parameters>
+</record_update>

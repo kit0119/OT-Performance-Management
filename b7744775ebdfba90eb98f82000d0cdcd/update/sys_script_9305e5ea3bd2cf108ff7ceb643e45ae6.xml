@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>true</action_insert>
+        <action_query>false</action_query>
+        <action_update>true</action_update>
+        <active>false</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>x_aenpl_ot_perfo_0_ot_oee_drill_down</collection>
+        <condition/>
+        <description/>
+        <execute_function>false</execute_function>
+        <filter_condition/>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>Update Time to Minutes</name>
+        <order>100</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[(function executeRule(current, previous /*null when async*/) {
+
+// var fields = [
+//         'breakdown_loss',
+//         'line_organization_loss',
+//         'machine_connectivity_loss',
+//         'management_loss',
+//         'shutdown_loss',
+//         'startup_loss',
+//         'tool_change_loss',
+//         'maintenance_call',
+//         'material_call',
+//         'minor_stoppage_loss',
+//         'production_call',
+//         'speed_loss',
+//         'qualitycall',
+//         'rework_loss'
+//     ];
+
+// 	for (var i = 0; i < fields.length; i++) {
+//         var field = fields[i];
+
+//         if (!current.isValidField(field))
+//             continue;
+
+//         var value = parseFloat(current.getValue(field));
+
+//         if (value != null && value > 0) {
+//             var min =  (value / 60).toFixed(2);
+// 			current.fieldName = min;
+// 			var testtt =current.fieldName;
+// 			gs.info("@@KK BR" + min);
+// 			gs.info("@@KK BR1 " + testtt);
+//         }
+//     }
+
+    var fields = [
+        'breakdown_loss',
+        'line_organization_loss',
+        'machine_connectivity_loss',
+        'management_loss',
+        'shutdown_loss',
+        'startup_loss',
+        'tool_change_loss',
+        'maintenance_call',
+        'material_call',
+        'minor_stoppage_loss',
+        'production_call',
+        'speed_loss',
+        'qualitycall',
+        'rework_loss'
+    ];
+
+    var gr = new GlideRecord(current.getTableName());
+
+    if (gr.get(current.getUniqueValue())) {
+
+        var updated = false;
+
+        for (var i = 0; i < fields.length; i++) {
+
+            var field = fields[i];
+
+            if (!gr.isValidField(field))
+                continue;
+
+            var value = parseFloat(gr.getValue(field));
+
+            if (!isNaN(value) && value > 0) {
+
+                var min = (value / 60).toFixed(2);
+
+                gr.field = min;
+
+                gs.info("@@KK BR " + field + " = " + min);
+
+                updated = true;
+            }
+        }
+
+        if (updated) {
+            gr.setWorkflow(false); // Prevent recursion
+            gr.update();
+        }
+    }
+
+})(current, previous);
+]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-07-28 11:22:24</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>9305e5ea3bd2cf108ff7ceb643e45ae6</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>Update Time to Minutes</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name>sys_script_9305e5ea3bd2cf108ff7ceb643e45ae6</sys_update_name>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-07-28 11:23:09</sys_updated_on>
+        <template/>
+        <when>before</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=9305e5ea3bd2cf108ff7ceb643e45ae6"/>
+</record_update>

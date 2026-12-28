@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller=function($scope) {
+  var c = this;
+  c.filter = 'all';
+  c.visibleCount = (c.data.machines || []).length;
+
+  c.statusFilter = function(item) {
+    return c.filter === 'all' || item.status === c.filter;
+  };
+
+  c.setFilter = function(filter) {
+    c.filter = filter;
+    c.visibleCount = (c.data.machines || []).filter(function(item) {
+      return filter === 'all' || item.status === filter;
+    }).length;
+    $scope.$applyAsync();
+  };
+}]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.sn-machine-widget{font-family:Inter,Arial,sans-serif;background:#f6f8fc;border:1px solid #e4eaf2;border-radius:16px;padding:14px}&#13;
+    .sn-widget-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}&#13;
+    .sn-widget-title{font-size:18px;font-weight:800;color:#152033}&#13;
+    .sn-widget-sub{font-size:12px;color:#6b7484;margin-top:3px}&#13;
+    .sn-pill-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}&#13;
+    .sn-pill{border:1px solid #dce3ee;background:#fff;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:700;color:#344054;cursor:pointer}&#13;
+    .sn-pill.is-active{background:#111827;color:#fff;border-color:#111827}&#13;
+    .sn-board{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}&#13;
+    .sn-tile{height:82px;border-radius:14px;padding:10px 12px;border:1px solid #e5ebf3;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;transition:.15s}&#13;
+    .sn-tile.Running{background:linear-gradient(135deg,#ecfbef,#ffffff);border-left:6px solid #28a745}&#13;
+    .sn-tile.Idle{background:linear-gradient(135deg,#fff8d9,#ffffff);border-left:6px solid #f1b900}&#13;
+    .sn-tile.Faulty{background:linear-gradient(135deg,#fff0f0,#ffffff);border-left:6px solid #ea5b5b}&#13;
+    .sn-tile.Disconnected{background:linear-gradient(135deg,#f3f6fb,#ffffff);border-left:6px solid #8a94a6}&#13;
+    .sn-name{font-size:9px;font-weight:800;line-height:1.2;color:#152033}&#13;
+    .sn-status{font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:#556070;margin-top:4px}&#13;
+    .sn-dot{position:absolute;right:12px;top:12px;width:10px;height:10px;border-radius:50%}&#13;
+    .Running .sn-dot{background:#28a745}.Idle .sn-dot{background:#f1b900}.Faulty .sn-dot{background:#ea5b5b}.Disconnected .sn-dot{background:#8a94a6}&#13;
+    .sn-hidden{display:none !important}&#13;
+&#13;
+.sn-name{&#13;
+  overflow-wrap: break-word;&#13;
+  word-break: break-word;&#13;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id/>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>machine status2</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  data.machines = [];
+
+  // Replace with your actual table and field names
+  var gr = new GlideRecord('cmdb_ci_oe');
+  gr.addActiveQuery();
+  gr.addQuery("u_connection","!=","NULL");
+  gr.query();
+  while (gr.next()) {
+    data.machines.push({
+      id: gr.getUniqueValue(),
+      name: gr.getValue('name'),
+      status: gr.getValue('u_status'),
+      status_label: gr.getDisplayValue('u_status')
+    });
+  }
+
+//   data.machines = [
+//     { id: '1', name: 'Machine A', status: 'running', status_label: 'Running' },
+//     { id: '2', name: 'Machine B', status: 'idle', status_label: 'Idle' },
+//     { id: '3', name: 'Machine C', status: 'faulty', status_label: 'Faulty' },
+//     { id: '4', name: 'Machine D', status: 'disconnected', status_label: 'Disconnected' }
+//   ];
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-07-28 12:45:57</sys_created_on>
+        <sys_id>b288b9e63b1acf108ff7ceb643e45aa3</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>machine status2</sys_name>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name>sp_widget_b288b9e63b1acf108ff7ceb643e45aa3</sys_update_name>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-08-07 11:12:14</sys_updated_on>
+        <template><![CDATA[<div class="sn-machine-widget">
+  <style>
+    
+  </style>
+
+  <div class="sn-widget-header">
+    <div>
+      <div class="sn-widget-title">Machine Status</div>
+      <div class="sn-widget-sub">Server-side machine name and status only</div>
+    </div>
+    <div class="sn-widget-sub">{{c.visibleCount}} visible</div>
+  </div>
+
+  <div class="sn-pill-row">
+    <button type="button" class="sn-pill" ng-class="{'is-active': c.filter==='all'}" ng-click="c.setFilter('all')">All</button>
+    <button type="button" class="sn-pill" ng-class="{'is-active': c.filter==='Running'}" ng-click="c.setFilter('Running')">Running</button>
+    <button type="button" class="sn-pill" ng-class="{'is-active': c.filter==='Idle'}" ng-click="c.setFilter('Idle')">Idle</button>
+    <button type="button" class="sn-pill" ng-class="{'is-active': c.filter==='Faulty'}" ng-click="c.setFilter('Faulty')">Faulty</button>
+    <button type="button" class="sn-pill" ng-class="{'is-active': c.filter==='Disconnected'}" ng-click="c.setFilter('Disconnected')">Disconnected</button>
+  </div>
+
+  <div class="sn-board">
+    <div ng-repeat="m in c.data.machines | filter:c.statusFilter track by m.id" class="sn-tile {{m.status}}">
+      <span class="sn-dot"></span>
+      <div class="sn-name">{{m.name}}</div>
+      <div class="sn-status">{{m.status_label}}</div>
+    </div>
+  </div>
+</div>]]></template>
+    </sp_widget>
+</record_update>

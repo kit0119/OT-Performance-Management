@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_aenpl_ot_perfo_0.EvtMgmtImpactManagerMediator</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Proxy to allow access to SNC.ImpactManager from scoped applications</description>
+        <mobile_callable>false</mobile_callable>
+        <name>EvtMgmtImpactManagerMediator</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var EvtMgmtImpactManagerMediator = Class.create();
+EvtMgmtImpactManagerMediator.prototype = {
+    initialize: function() {
+		this.impactManager = new SNC.ImpactManager();
+	},
+
+    setImpactRule: function(bsId, ciId, ruleJson) {
+        return this.impactManager.setImpactRule(bsId, ciId, ruleJson);
+    },
+
+    getImpactRule: function(bsId, ciId) {
+        // Temporary solution until getImpactRule(String bsId, String ciId) is exposed
+        var ruleJson = '{"ruleSysId":"","impactOn":"parent","influence":"","isPercentage":true,"severities":[1,2,3,4],"ciType":"cmdb_ci","ruleType":"CI","name":"Application Member","global":true}';
+        return ruleJson;
+    },
+
+    type: 'EvtMgmtImpactManagerMediator'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-07-28 12:12:38</sys_created_on>
+        <sys_id>afd0fd2a3b96cf108ff7ceb643e45abe</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>EvtMgmtImpactManagerMediator</sys_name>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name>sys_script_include_afd0fd2a3b96cf108ff7ceb643e45abe</sys_update_name>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-07-28 12:12:38</sys_updated_on>
+    </sys_script_include>
+</record_update>

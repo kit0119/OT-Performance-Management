@@ -1,0 +1,533 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller=function($scope, spUtil) {
+  var c = this;
+
+	c.setupWatch = function() {
+
+    spUtil.recordWatch(
+        $scope,
+        "x_aenpl_ot_perfo_0_cbm",
+        "machine_name=" + c.data.selectedMachine,
+        function(response) {
+
+            c.loadMachine();
+        }
+    );
+};
+  c.loadMachine = function() {
+    c.server.get({
+      action: 'load_machine',
+      machine_id: c.data.selectedMachine
+    }).then(function(response) {
+      c.data.selectedMachine = response.data.selectedMachine;
+      c.data.machineInfo = response.data.machineInfo || {};
+      c.data.cards = response.data.cards || [];
+			c.setupWatch();
+    });
+  };
+	
+
+   spUtil.recordWatch(
+    $scope,
+    "x_aenpl_ot_perfo_0_cbm",
+    "machine_name=" + c.data.selectedMachine,
+    function(response) {
+
+        console.log("Record Watch Triggered:", response);
+        if (
+            response.data.operation === "insert" ||
+            response.data.operation === "update" ||
+            response.data.operation === "delete"
+        ) {
+
+            c.server.get({
+                action: "load_machine",
+                machine_id: c.data.selectedMachine
+            }).then(function(r) {
+
+                c.data.machineInfo = r.data.machineInfo || {};
+                c.data.cards = r.data.cards || [];
+
+            });
+        }
+    }
+);;
+}]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.machine-dashboard {&#13;
+  padding: 20px;&#13;
+  background: linear-gradient(180deg, #eef4f8 0%, #f8fbfd 100%);&#13;
+  border-radius: 12px;&#13;
+}&#13;
+&#13;
+.machine-toolbar {&#13;
+  display: flex;&#13;
+  justify-content: space-between;&#13;
+  align-items: flex-end;&#13;
+  gap: 16px;&#13;
+  margin-bottom: 20px;&#13;
+  padding: 14px 18px;&#13;
+  background: #d9e2ef;&#13;
+  border: 1px solid #c5d0dd;&#13;
+  border-radius: 10px;&#13;
+}&#13;
+&#13;
+.machine-picker {&#13;
+  min-width: 280px;&#13;
+}&#13;
+&#13;
+.machine-picker label {&#13;
+  display: block;&#13;
+  font-weight: 700;&#13;
+  font-size: 13px;&#13;
+  color: #1f2937;&#13;
+  margin-bottom: 6px;&#13;
+}&#13;
+&#13;
+.machine-header {&#13;
+  text-align: right;&#13;
+}&#13;
+&#13;
+.machine-name {&#13;
+  font-size: 20px;&#13;
+  font-weight: 800;&#13;
+  color: #334155;&#13;
+}&#13;
+&#13;
+.machine-live-wrap {&#13;
+  margin-top: 4px;&#13;
+  font-size: 13px;&#13;
+  color: #334155;&#13;
+}&#13;
+&#13;
+.machine-live {&#13;
+  font-weight: 800;&#13;
+  margin-left: 6px;&#13;
+}&#13;
+&#13;
+.machine-live.is-live {&#13;
+  color: #10b981;&#13;
+}&#13;
+&#13;
+.machine-live.is-offline {&#13;
+  color: #ef4444;&#13;
+}&#13;
+&#13;
+.metric-grid {&#13;
+  display: grid;&#13;
+  grid-template-columns: repeat(3, minmax(0, 1fr));&#13;
+  gap: 18px;&#13;
+}&#13;
+&#13;
+.metric-grid-item {&#13;
+  min-width: 0;&#13;
+}&#13;
+&#13;
+.empty-state {&#13;
+  padding: 28px;&#13;
+  text-align: center;&#13;
+  background: #ffffff;&#13;
+  border: 1px dashed #cbd5e1;&#13;
+  border-radius: 12px;&#13;
+  color: #64748b;&#13;
+  font-weight: 600;&#13;
+}&#13;
+&#13;
+@media (max-width: 1200px) {&#13;
+  .metric-grid {&#13;
+    grid-template-columns: repeat(2, minmax(0, 1fr));&#13;
+  }&#13;
+}&#13;
+&#13;
+@media (max-width: 768px) {&#13;
+  .machine-toolbar {&#13;
+    flex-direction: column;&#13;
+    align-items: stretch;&#13;
+  }&#13;
+&#13;
+  .machine-header {&#13;
+    text-align: left;&#13;
+  }&#13;
+&#13;
+  .metric-grid {&#13;
+    grid-template-columns: 1fr;&#13;
+  }&#13;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>true</has_preview>
+        <id/>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>Copy of Machine Dashboard Parent</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+//   data.machines = [];
+//   data.cards = [];
+//   data.machineInfo = {};
+//   data.selectedMachine = 'machine_1';
+
+//   var CHILD_WIDGET_ID = 'machine_metric_card';
+
+//   var machineData = {
+//     machine_1: {
+//       name: 'ADVANCED_COLD_TEST_MACHINE_1',
+//       statusText: 'LIVE',
+//       statusClass: 'is-live',
+//       metrics: [
+//         {
+//           category: 'volatage',
+//           title: 'Main Drive DC Voltage',
+//           unit: 'Volt',
+//           actual: 585,
+//           min: 440,
+//           max: 600,
+//           threshold: 560,
+//           visualType: 'gauge',
+//           updatedOn: gs.nowDateTime()
+//         },
+//         {
+//           category: 'temprature',
+//           title: 'Main Drive Temperature',
+//           unit: '°C',
+//           actual: 68,
+//           min: 30,
+//           max: 70,
+//           threshold: 60,
+//           visualType: 'thermometer',
+//           updatedOn: gs.nowDateTime()
+//         },
+//         {
+//           category: 'speed',
+//           title: 'Spindle Drive Speed',
+//           unit: 'RPM',
+//           actual: 1000,
+//           min: 0,
+//           max: 1100,
+//           threshold: 900,
+//           visualType: 'big-number',
+//           updatedOn: gs.nowDateTime()
+//         },
+//         {
+//           category: 'torque',
+//           title: 'Main Drive Torque',
+//           unit: 'Nm',
+//           actual: 7,
+//           min: 0,
+//           max: 200,
+//           threshold: 150,
+//           visualType: 'gauge',
+//           updatedOn: gs.nowDateTime()
+//         },
+//         {
+//           category: 'pressure',
+//           title: 'Oil Pressure',
+//           unit: 'Bar',
+//           actual: 4.7,
+//           min: 0,
+//           max: 9,
+//           threshold: 6,
+//           visualType: 'gauge',
+//           updatedOn: gs.nowDateTime()
+//         },
+//         {
+//           category: 'current',
+//           title: 'Main Drive Motor Current',
+//           unit: 'Amp',
+//           actual: 45,
+//           min: 0,
+//           max: 130,
+//           threshold: 90,
+//           visualType: 'gauge',
+//           updatedOn: gs.nowDateTime()
+//         }
+//       ]
+//     },
+
+//     machine_2: {
+//       name: 'HIGH_SPEED_MACHINE_2',
+//       statusText: 'LIVE',
+//       statusClass: 'is-live',
+//       metrics: [
+//         {
+//           category: 'current',
+//           title: 'Main Motor Current',
+//           unit: 'Amp',
+//           actual: 72,
+//           min: 0,
+//           max: 120,
+//           threshold: 85,
+//           visualType: 'gauge',
+//           updatedOn: gs.nowDateTime()
+//         },
+//         {
+//           category: 'volatage',
+//           title: 'Input Voltage',
+//           unit: 'Volt',
+//           actual: 510,
+//           min: 420,
+//           max: 580,
+//           threshold: 540,
+//           visualType: 'gauge',
+//           updatedOn: gs.nowDateTime()
+//         }
+//       ]
+//     },
+
+//     machine_3: {
+//       name: 'VIBRATION_TEST_MACHINE_3',
+//       statusText: 'OFFLINE',
+//       statusClass: 'is-offline',
+//       metrics: [
+//         {
+//           category: 'vibration',
+//           title: 'Vibration',
+//           unit: 'Hz',
+//           actual: 21,
+//           min: 0,
+//           max: 40,
+//           threshold: 25,
+//           visualType: 'guage',
+//           updatedOn: gs.nowDateTime()
+//         },
+//         {
+//           category: 'speed',
+//           title: 'Spindle Speed',
+//           unit: 'RPM',
+//           actual: 340,
+//           min: 0,
+//           max: 1000,
+//           threshold: 850,
+//           visualType: 'big-number',
+//           updatedOn: gs.nowDateTime()
+//         },
+//         {
+//           category: 'torque',
+//           title: 'Torque',
+//           unit: 'Nm',
+//           actual: 170,
+//           min: 0,
+//           max: 180,
+//           threshold: 135,
+//           visualType: 'gauge',
+//           updatedOn: gs.nowDateTime()
+//         }
+//       ]
+//     }
+//   };
+
+//   Object.keys(machineData).forEach(function(key) {
+//     data.machines.push({
+//       id: key,
+//       name: machineData[key].name
+//     });
+//   });
+
+//   function loadMachine(machineId) {
+//     data.cards = [];
+//     var selected = machineData[machineId];
+//     if (!selected) return;
+
+//     data.machineInfo = {
+//       name: selected.name,
+//       statusText: selected.statusText,
+//       statusClass: selected.statusClass
+//     };
+
+//     selected.metrics.forEach(function(metric, index) {
+//       var uniqueId = machineId + '_' + metric.category + '_' + index + '_' + gs.generateGUID();
+
+//       var childOptions = {
+//         cardId: uniqueId,
+//         svgId: 'svg_' + uniqueId,
+//         category: String(metric.category || ''),
+//         title: String(metric.title || ''),
+//         unit: String(metric.unit || ''),
+//         actual: parseFloat(metric.actual || 0),
+//         min: parseFloat(metric.min || 0),
+//         max: parseFloat(metric.max || 0),
+//         threshold: parseFloat(metric.threshold || 0),
+//         visualType: String(metric.visualType || 'gauge'),
+//         updatedOn: String(metric.updatedOn || '')
+//       };
+
+//       data.cards.push({
+//         cardId: uniqueId,
+//         widget: $sp.getWidget(CHILD_WIDGET_ID, childOptions)
+//       });
+//     });
+//   }
+
+//   if (input && input.action === 'load_machine' && input.machine_id) {
+//     data.selectedMachine = input.machine_id;
+//     loadMachine(input.machine_id);
+//   } else {
+//     loadMachine(data.selectedMachine);
+//   }
+
+
+data.machines = [];
+data.cards = [];
+data.machineInfo = {};
+data.selectedMachine = input && input.machine_id ? input.machine_id : '';
+
+var CHILD_WIDGET_ID = 'machine_metric_card';
+
+var machineMap = {};
+var gr = new GlideRecord('x_aenpl_ot_perfo_0_cbm');
+gr.query();
+
+while (gr.next()) {
+    var machineId = gr.getValue('machine_name');
+    var machineDisplay = gr.getDisplayValue('machine_name');
+
+    if (!machineMap[machineId]) {
+        machineMap[machineId] = machineDisplay;
+
+        data.machines.push({
+            id: machineId,
+            name: machineDisplay
+        });
+    }
+}
+
+
+function getUnit(category) {
+    var map = {
+        current: 'Amp',
+        voltage: 'Volt',
+        torque: 'Nm',
+        vibration: 'Hz',
+        pressure: 'Bar',
+        temperature: '°C',
+        speed: 'RPM'
+    };
+
+    return map[(category || '').toLowerCase()] || '';
+}
+
+
+function loadMachine(machineId) {
+
+    data.cards = [];
+
+    if (!machineId)
+        return;
+
+    var grMetrics = new GlideRecord('x_aenpl_ot_perfo_0_cbm');
+    grMetrics.addQuery('machine_name', machineId);
+    grMetrics.query();
+
+    var machineName = '';
+
+    while (grMetrics.next()) {
+
+        machineName = grMetrics.getDisplayValue('machine_name');
+
+        var category = grMetrics.getValue('category');
+        var unit = getUnit(category);
+
+        var reportType = grMetrics.getValue('report_type');
+
+        var uniqueId = grMetrics.getUniqueValue();
+
+        var childOptions = {
+            cardId: uniqueId,
+            svgId: 'svg_' + uniqueId,
+
+            category: String(category || ''),
+            title: String(grMetrics.getDisplayValue('machine_parameter') || ''),
+
+            unit: unit,
+
+            actual: parseFloat(grMetrics.getValue('actual_value') || 0),
+            min: parseFloat(grMetrics.getValue('min_val') || 0),
+            max: parseFloat(grMetrics.getValue('max_val') || 0),
+            threshold: parseFloat(grMetrics.getValue('warning_min_val') || 0),
+
+          
+            visualType: String(reportType),
+
+            updatedOn: new GlideDateTime().getDisplayValue()
+        };
+
+        data.cards.push({
+            cardId: uniqueId,
+            widget: $sp.getWidget(CHILD_WIDGET_ID, childOptions)
+        });
+    }
+
+    data.machineInfo = {
+        name: machineName,
+        statusText: 'LIVE',
+        statusClass: 'is-live'
+    };
+}
+
+
+if (input && input.action === 'load_machine' && input.machine_id) {
+    loadMachine(input.machine_id);
+} else if (data.selectedMachine) {
+    loadMachine(data.selectedMachine);
+}
+
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>shikha.kushwaha</sys_created_by>
+        <sys_created_on>2026-06-03 13:12:28</sys_created_on>
+        <sys_id>5c6fa6bc2b9d0314f391fc58f291bfb3</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>Copy of Machine Dashboard Parent</sys_name>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name>sp_widget_5c6fa6bc2b9d0314f391fc58f291bfb3</sys_update_name>
+        <sys_updated_by>shikha.kushwaha</sys_updated_by>
+        <sys_updated_on>2026-06-03 13:32:12</sys_updated_on>
+        <template><![CDATA[<div class="machine-dashboard">
+  <div class="machine-toolbar">
+    <div class="machine-picker">
+      <label>Select machine</label>
+      <select class="form-control"
+              ng-model="c.data.selectedMachine"
+              ng-options="m.id as m.name for m in c.data.machines"
+              ng-change="c.loadMachine()">
+        <option value="">-- Select Machine --</option>
+      </select>
+    </div>
+
+    <div class="machine-header" ng-if="c.data.machineInfo.name">
+      <div class="machine-name">{{c.data.machineInfo.name}}</div>
+      <div class="machine-live-wrap">
+        <span>Machine Live Status :</span>
+        <span class="machine-live" ng-class="c.data.machineInfo.statusClass">
+          {{c.data.machineInfo.statusText}}
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="metric-grid" ng-if="c.data.cards.length">
+    <div class="metric-grid-item" ng-repeat="item in c.data.cards track by item.cardId">
+      <div id="{{::item.cardId}}">
+        <sp-widget widget="item.widget"></sp-widget>
+      </div>
+    </div>
+  </div>
+
+  <div class="empty-state" ng-if="!c.data.cards.length">
+    No metrics available for this machine.
+  </div>
+</div>]]></template>
+    </sp_widget>
+</record_update>

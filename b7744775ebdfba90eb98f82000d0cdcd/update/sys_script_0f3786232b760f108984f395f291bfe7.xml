@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>false</action_insert>
+        <action_query>false</action_query>
+        <action_update>true</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>x_aenpl_ot_perfo_0_robot_tip_trackers</collection>
+        <condition/>
+        <description/>
+        <execute_function>false</execute_function>
+        <filter_condition table="x_aenpl_ot_perfo_0_robot_tip_trackers">actual_valueGT_OR_EQUALS_FIELDred_min^x_aenpl_cbm_for_ot_notified=false^actual_valueVALCHANGES^EQ<item endquery="false" field="actual_value" goto="false" newquery="false" operator="GT_OR_EQUALS_FIELD" or="false" value="red_min"/>
+            <item endquery="false" field="x_aenpl_cbm_for_ot_notified" goto="false" newquery="false" operator="=" or="false" value="false"/>
+            <item endquery="false" field="actual_value" goto="false" newquery="false" operator="VALCHANGES" or="false" value=""/>
+            <item endquery="true" field="" goto="false" newquery="false" operator="=" or="false" value=""/>
+        </filter_condition>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>Notification when actual value exceed  2</name>
+        <order>100</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[(function executeRule(current, previous) {
+    gs.info("BR called");
+    try {
+        gs.info("BR called 111");
+
+        // ══════════════════════════════════
+        // GET ALL FIELD VALUES FROM FORM
+        // ══════════════════════════════════
+        var redMin = current.red_min.toString();
+        var actualValue = current.actual_value.toString();
+        var lineName = current.line_name.getDisplayValue();
+        var stationName = current.station_name.getDisplayValue();
+        var robotName = current.robot_name.toString();
+        var gunName = current.gun_name.toString();
+        var recentRefresh = current.recent_refresh.getDisplayValue();
+        var redMax = current.threshold_count.toString(); // Red Max = Threshold
+        var updatedAt = current.sys_updated_on.getDisplayValue();
+
+        // Status determination
+        var redNum = parseFloat(redMin);
+        var actualNum = parseFloat(actualValue);
+        var status = (actualNum < redNum) ? 'BREACH - Below Red Min' : 'Normal';
+        var statusIcon = (actualNum < redNum) ? ']]>🔴<![CDATA[' : ']]>🟢<![CDATA[';
+
+        // Work Order — fetch related WO if exists
+        var workOrder = 'No Active Work Order';
+        var woGr = new GlideRecord('wm_order');
+        woGr.addQuery('cmdb_ci', current.sys_id);
+        woGr.addQuery('state', '!=', '3'); // exclude closed
+        woGr.orderByDesc('sys_created_on');
+        woGr.setLimit(1);
+        woGr.query();
+        if (woGr.next()) {
+            workOrder = woGr.number.toString();
+        }
+
+        // ══════════════════════════════════
+        // 1. SEND WHATSAPP MESSAGE
+        // ══════════════════════════════════
+        var message =
+            '━━━━━━━━━━━━━━━━━━━━━━\n' +
+            ']]>🤖<![CDATA[ *ROBOT TIP TRACKER*\n' +
+            '━━━━━━━━━━━━━━━━━━━━━━\n\n' +
+
+            ']]>🏭<![CDATA[ *MACHINE DETAILS*\n' +
+            '─────────────────────\n' +
+            ']]>📋<![CDATA[ Line Name    : ' + lineName + '\n' +
+            ']]>📍<![CDATA[ Station      : ' + stationName + '\n' +
+            ']]>🦾<![CDATA[ Robot        : ' + robotName + '\n' +
+            ']]>🔫<![CDATA[ Gun          : ' + gunName + '\n\n' +
+
+            ']]>📊<![CDATA[ *THRESHOLD STATUS*\n' +
+            '─────────────────────\n' +
+            statusIcon + ' Status       : ' + status + '\n' +
+            ']]>🔴<![CDATA[ Red Min      : ' + redMin + '\n' +
+            ']]>📈<![CDATA[ Actual Value : ' + actualValue + '\n' +
+            ']]>🔺<![CDATA[ Red Max      : ' + redMax + '\n\n' +
+
+            ']]>📝<![CDATA[ *WORK ORDER*\n' +
+            '─────────────────────\n' +
+            ']]>🔧<![CDATA[ WO Number    : ' + workOrder + '\n\n' +
+
+            ']]>🕐<![CDATA[ *TIMESTAMP*\n' +
+            '─────────────────────\n' +
+            ']]>🔄<![CDATA[ Last Refresh : ' + recentRefresh + '\n' +
+            ']]>📅<![CDATA[ Triggered    : ' + updatedAt + '\n\n' +
+
+            '━━━━━━━━━━━━━━━━━━━━━━\n' +
+            '⚠️ *Immediate attention required*\n' +
+            '_ServiceNow Automated Alert_ ]]>🙏<![CDATA[';
+
+        var encodedMessage = encodeURIComponent(message);
+        var waBody = 'To=whatsapp%3A%2B918005679591' +
+            '&From=whatsapp%3A%2B14155238886' +
+            '&Body=' + encodedMessage;
+
+        var waRequest = new sn_ws.RESTMessageV2('Twilio WhatsApp', 'Send WhatsApp');
+        waRequest.setRequestBody(waBody);
+        var waResponse = waRequest.execute();
+        gs.info('WhatsApp Status: ' + waResponse.getStatusCode());
+        gs.info('WhatsApp Response: ' + waResponse.getBody());
+
+        // ══════════════════════════════════
+        // 2. TRIGGER VOICE CALL
+        // ══════════════════════════════════
+        var twilioNumber = '%2B13366525265';
+        var toNumber = '%2B918005679591';
+
+        var twiml = '<Response>' +
+            '<Say voice="Polly.Joanna" language="en-US">' +
+            'Attention! This is an automated alert from Service Now. ' +
+            'A threshold breach has been detected in the Robot Tip Tracker. ' +
+            'Line ' + lineName + ', ' +
+            'Station ' + stationName + ', ' +
+            'Robot ' + robotName + ', ' +
+            'Gun ' + gunName + '. ' +
+            'The Red Minimum value is ' + redMin + '. ' +
+            'The Actual value is ' + actualValue + '. ' +
+            'Immediate action is required. ' +
+            'Please login to Service Now to review and take action. ' +
+            'Thank you.' +
+            '</Say>' +
+            '</Response>';
+
+        var encodedTwiml = encodeURIComponent(twiml);
+        var callBody = 'To=' + toNumber +
+            '&From=' + twilioNumber +
+            '&Twiml=' + encodedTwiml;
+
+        var callRequest = new sn_ws.RESTMessageV2('Twilio Voice Call', 'Make Call');
+        callRequest.setRequestBody(callBody);
+        var callResponse = callRequest.execute();
+        gs.info('Call Status: ' + callResponse.getStatusCode());
+        gs.info('Call Response: ' + callResponse.getBody());
+
+        // ══════════════════════════════════
+        // 3. UPDATE RECORD — AFTER BOTH SENT
+        // ══════════════════════════════════
+        if (waResponse.getStatusCode() == 201 ||
+            callResponse.getStatusCode() == 201) {
+            current.x_aenpl_cbm_for_ot_notified = true;
+            current.setWorkflow(false);
+            current.update();
+            gs.info('Record updated - notified flag set');
+        }
+
+    } catch (ex) {
+        gs.error('Alert Error: ' + ex.getMessage());
+    }
+
+})(current, previous);]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-08-25 12:54:33</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>0f3786232b760f108984f395f291bfe7</sys_id>
+        <sys_mod_count>7</sys_mod_count>
+        <sys_name>Notification when actual value exceed  2</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name>sys_script_0f3786232b760f108984f395f291bfe7</sys_update_name>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-08-26 06:13:12</sys_updated_on>
+        <template/>
+        <when>async_always</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=0f3786232b760f108984f395f291bfe7"/>
+</record_update>

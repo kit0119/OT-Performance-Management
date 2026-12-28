@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="par_dashboard_widget">
+    <par_dashboard_widget action="INSERT_OR_UPDATE">
+        <canvas display_value="">6048bf352b57b2d0f391fc58f291bf3e</canvas>
+        <component display_value="Gauge">037bd8ea3013833fd049186779528b70</component>
+        <component_props>{"configVersion":"23.0.0-ci-SNAPSHOT","minValue":0,"maxValue":100,"innerRadius":0.7,"valueLabelSize":"md","gaugeArcAngle":"180","scoreLabel":"metric_label","showZero":true,"showLabelFirst":false,"showRangeLimit":true,"showRangeLabels":false,"showRegister":false,"registerPosition":"bottom","registerOrientation":"horizontal","legendHorizontalAlignment":"center","rangesConfig":{"type":"red_to_green","data":[{"label":"","order":0,"maxValue":"20"},{"label":"","order":1,"minValue":"20","maxValue":"40"},{"label":"","order":2,"minValue":"40","maxValue":"60"},{"order":3,"minValue":"60","maxValue":"80"},{"order":4,"minValue":"80"}]},"colorConfig":{},"newReporting":false,"enableAddZerosAtApi":true,"additionalGroupByConfig":[],"dataSources":[{"isDatabaseView":false,"allowRealTime":true,"label":"Quality","sourceType":"table","tableOrViewName":"x_aenpl_ot_perfo_0_quality","filterQuery":"","preferredVisualizations":["d24d53f60350de7a652caf3188a46ed2"],"id":"dGFibGV4X2FlbnBsX290X3BlcmZvXzBfcXVhbGl0eTE3NzI1Mzc0ODM2MTg=","dataCategories":["trend","group","simple"]}],"showHeader":true,"showTotalAggregate":false,"showSubAggregate":false,"showFirstGroupAggregate":false,"showSecondGroupAggregate":false,"hideMatrixAggregate":false,"wrapTitle":false,"showLoadingIndicator":false,"showHeaderSeparator":true,"contextMenuActions":[],"headerTitle":"Quality","headingLevel":2,"showBorder":true,"bareBorder":false,"telemetry":null,"showDataPassthrough":false,"showAdditionalGroupBySelector":false,"allowAdditionalGroupByPerMetric":false,"metrics":[{"dataSource":"dGFibGV4X2FlbnBsX290X3BlcmZvXzBfcXVhbGl0eTE3NzI1Mzc0ODM2MTg=","id":"ZEdGaWJHVjRYMkZsYm5Cc1gyOTBYM0JsY21adlh6QmZjWFZoYkdsMGVURTNOekkxTXpjME9ETTJNVGc9MTc3MjUzNzQ4NjQ4Ng==","aggregateFunction":"SUM","numberFormat":{"customFormat":false},"axisId":"primary","aggregateField":"quality"}],"groupBy":null,"filterPerMetric":[],"sortBy":"value","sortByOrder":"desc","trendBy":null,"showChange":false,"showChangePercentage":false,"showTarget":false,"showForecast":false,"showForecastRange":false,"showTrend":false,"showConfidenceBand":false,"showGapPercentage":false,"showSparkline":false,"showMetricLabel":false,"showThreshold":false,"showComment":false,"followFilters":true,"showFilterIcon":true,"enableRealTimeUpdate":false,"enableDrilldown":true,"enableClickAndStay":false,"showDataTable":false,"enableCustomEmptyState":false,"componentId":"1s6a0fll","emptyStateIllustration":"no-data","emptyStateHeading":"No data available.","emptyStateHeadingLevel":3,"emptyStateContent":"There are no scores available for the selected criteria. Contact your admin for more info.","emptyStateAlignment":"vertical-centered","refreshFrequency":null,"hideDevSettings":false,"configPropModifiers":{},"filterConfigurations":"@state.parFilters","showMaximumRange":false,"allowChangeDateRange":false,"showDateRangeByDefault":false,"applyDateRange":false,"numberOfPeriods":3,"showAbsolutePeriod":false,"scoreType":null,"showChangeFrom":"previous","useCurrentDateForEnd":false,"period":"M","useDataCache":false,"cacheExpirationTime":0,"showCacheTime":true,"dateFormat":"default","showRefresh":true,"showFilterAsSeparateSeries":false,"userInfo":"@context.session.user","sharedContext":{"datasourceConfigurations":{"table":{"timeZone":"SESSION","useSeriesLabels":false}},"paletteDetails":{"fe069951d7100200b96d45a3ce6103c9":[{"sysId":"32b3fd8dd7500200b96d45a3ce61034e","defaultColor":"222,45,38","cssCustomProperty":""},{"sysId":"4fa3fd8dd7500200b96d45a3ce61034a","defaultColor":"252,146,114","cssCustomProperty":""},{"sysId":"44a3fd8dd7500200b96d45a3ce610348","defaultColor":"254,224,210","cssCustomProperty":""}]}},"colors":{}}</component_props>
+        <h>14</h>
+        <name/>
+        <stored_component/>
+        <sys_class_name>par_dashboard_widget</sys_class_name>
+        <sys_created_by>Kunal.K</sys_created_by>
+        <sys_created_on>2026-03-03 11:42:15</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>fd7868532bd3f214f391fc58f291bfb8</sys_id>
+        <sys_mod_count>7</sys_mod_count>
+        <sys_name/>
+        <sys_overrides/>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name>par_dashboard_widget_fd7868532bd3f214f391fc58f291bfb8</sys_update_name>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-03-03 12:12:13</sys_updated_on>
+        <visualization/>
+        <w>26</w>
+        <widget_props/>
+        <x>0</x>
+        <y>4</y>
+    </par_dashboard_widget>
+</record_update>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_user_role">
+    <sys_user_role action="INSERT_OR_UPDATE">
+        <assignable_by/>
+        <can_delegate>true</can_delegate>
+        <description/>
+        <elevated_privilege>false</elevated_privilege>
+        <encryption_context/>
+        <federated_id>E0p7p37a14y84ahBIHM7YypDLW+N5BsOuEs/jxJTW4s=</federated_id>
+        <grantable>true</grantable>
+        <includes_roles/>
+        <name>x_aenpl_ot_perfo_0.associate_punch_in_out_user</name>
+        <scoped_admin>false</scoped_admin>
+        <suffix>associate_punch_in_out_user</suffix>
+        <sys_class_name>sys_user_role</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-07-15 12:15:36</sys_created_on>
+        <sys_id>fc25725a3b0a03d08ff7ceb643e45ae7</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_aenpl_ot_perfo_0.associate_punch_in_out_user</sys_name>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name>sys_user_role_fc25725a3b0a03d08ff7ceb643e45ae7</sys_update_name>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-07-15 12:15:36</sys_updated_on>
+    </sys_user_role>
+</record_update>

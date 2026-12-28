@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_page">
+    <sp_page action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <css/>
+        <draft>false</draft>
+        <dynamic_title_structure/>
+        <human_readable_url_structure/>
+        <id>asset_command_center</id>
+        <internal>false</internal>
+        <omit_watcher>false</omit_watcher>
+        <public>false</public>
+        <roles/>
+        <seo_script/>
+        <short_description/>
+        <sys_class_name>sp_page</sys_class_name>
+        <sys_created_by>sneha.j</sys_created_by>
+        <sys_created_on>2026-07-06 13:02:12</sys_created_on>
+        <sys_id>c96968a72bf50b108984f395f291bf90</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>asset_command_center</sys_name>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name>sp_page_c96968a72bf50b108984f395f291bf90</sys_update_name>
+        <sys_updated_by>sneha.j</sys_updated_by>
+        <sys_updated_on>2026-07-06 13:02:12</sys_updated_on>
+        <title>Asset Command Center</title>
+        <use_seo_script>false</use_seo_script>
+    </sp_page>
+    <sys_translated_text action="delete_multiple" query="documentkey=c96968a72bf50b108984f395f291bf90"/>
+</record_update>

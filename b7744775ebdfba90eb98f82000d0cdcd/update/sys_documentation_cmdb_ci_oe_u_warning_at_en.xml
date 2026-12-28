@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_documentation element="u_warning_at" label="Warning At" language="en" table="cmdb_ci_oe">
+        <sys_documentation action="INSERT_OR_UPDATE">
+            <element>u_warning_at</element>
+            <help/>
+            <hint/>
+            <label>Warning At</label>
+            <language>en</language>
+            <name>cmdb_ci_oe</name>
+            <plural>Warning Ats</plural>
+            <sys_class_name>sys_documentation</sys_class_name>
+            <sys_created_by>hiten.d</sys_created_by>
+            <sys_created_on>2026-04-24 07:41:39</sys_created_on>
+            <sys_id>58146333ebd40b90eb98f82000d0cd6f</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>Warning At</sys_name>
+            <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+            <sys_update_name>sys_documentation_cmdb_ci_oe_u_warning_at_en</sys_update_name>
+            <sys_updated_by>hiten.d</sys_updated_by>
+            <sys_updated_on>2026-04-24 07:41:39</sys_updated_on>
+            <url/>
+            <url_target/>
+        </sys_documentation>
+    </sys_documentation>
+</record_update>

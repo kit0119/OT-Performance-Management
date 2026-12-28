@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_user_role">
+    <sys_user_role action="INSERT_OR_UPDATE">
+        <assignable_by/>
+        <can_delegate>true</can_delegate>
+        <description/>
+        <elevated_privilege>false</elevated_privilege>
+        <encryption_context/>
+        <federated_id>fsEQ1B3MqTa9o9zXTrF4/ZqF4M2ItZaKjO9jvHf0bzs=</federated_id>
+        <grantable>true</grantable>
+        <includes_roles/>
+        <name>x_aenpl_ot_perfo_0.downtime_user</name>
+        <scoped_admin>false</scoped_admin>
+        <suffix>downtime_user</suffix>
+        <sys_class_name>sys_user_role</sys_class_name>
+        <sys_created_by>Kunal.K</sys_created_by>
+        <sys_created_on>2026-02-27 07:19:33</sys_created_on>
+        <sys_id>b2f5cb79ebdfba90eb98f82000d0cdce</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_aenpl_ot_perfo_0.downtime_user</sys_name>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name>sys_user_role_b2f5cb79ebdfba90eb98f82000d0cdce</sys_update_name>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-02-27 07:19:33</sys_updated_on>
+    </sys_user_role>
+</record_update>

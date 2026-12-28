@@ -1,0 +1,1818 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($scope) {
+
+    var c = this;
+
+
+    /*
+     * =========================================================
+     * LISTEN FOR PLANT / EQUIPMENT MODEL ENTITY CHANGE
+     * =========================================================
+     */
+
+    $scope.$on(
+        'ot.plant.changed',
+        function(event, data) {
+
+
+            /*
+             * =================================================
+             * NO PLANT SELECTED
+             * =================================================
+             */
+
+            if (
+                !data ||
+                !data.plantSysId
+            ) {
+
+                c.data.mostVulnerable =
+                    null;
+
+                c.data.mostIncidentEntity =
+                    null;
+
+                c.data.lifecycleRisk =
+                    null;
+
+                return;
+
+            }
+
+
+            console.log(
+                'PRIORITY QUEUE - Received Plant: ' +
+                data.plantSysId
+            );
+
+
+            /*
+             * =================================================
+             * CLEAR OLD DATA WHILE LOADING
+             * =================================================
+             */
+
+            c.data.mostVulnerable =
+                null;
+
+            c.data.mostIncidentEntity =
+                null;
+
+            c.data.lifecycleRisk =
+                null;
+
+
+            /*
+             * =================================================
+             * CALL SERVER
+             * =================================================
+             */
+
+            c.server.get({
+
+                action:
+                    'get_plant_data',
+
+                plantSysId:
+                    data.plantSysId
+
+            }).then(
+                function(response) {
+
+
+                    console.log(
+                        'PRIORITY QUEUE - Response:',
+                        response.data
+                    );
+
+
+                    if (
+                        !response.data
+                    ) {
+
+                        return;
+
+                    }
+
+
+                    /*
+                     * =================================================
+                     * VULNERABILITY RESULT
+                     * =================================================
+                     */
+
+                    c.data.mostVulnerable =
+                        response.data.mostVulnerable;
+
+
+                    /*
+                     * =================================================
+                     * INCIDENT RESULT
+                     * =================================================
+                     */
+
+                    c.data.mostIncidentEntity =
+                        response.data.mostIncidentEntity;
+
+
+                    /*
+                     * =================================================
+                     * LIFECYCLE RESULT
+                     * =================================================
+                     */
+
+                    c.data.lifecycleRisk =
+                        response.data.lifecycleRisk;
+
+
+                    console.log(
+                        'PRIORITY QUEUE - Top Incident Entity:',
+                        c.data.mostIncidentEntity
+                    );
+
+
+                    console.log(
+                        'PRIORITY QUEUE - Lifecycle Risk:',
+                        c.data.lifecycleRisk
+                    );
+
+                }
+            );
+
+        }
+    );
+
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>/* ========================================================= */&#13;
+/* ENTIRE WIDGET */&#13;
+/* ========================================================= */&#13;
+&#13;
+.priority-widget {&#13;
+&#13;
+    background: #fff;&#13;
+&#13;
+    border: 1px solid #E4E4E4;&#13;
+&#13;
+    border-radius: 18px;&#13;
+&#13;
+    padding: 22px;&#13;
+&#13;
+    width: 100%;&#13;
+&#13;
+    box-sizing: border-box;&#13;
+&#13;
+    box-shadow:&#13;
+        0 1px 2px rgba(0,0,0,.03);&#13;
+&#13;
+}&#13;
+&#13;
+&#13;
+/* ========================================================= */&#13;
+/* HEADER */&#13;
+/* ========================================================= */&#13;
+&#13;
+.priority-header {&#13;
+&#13;
+    margin-bottom: 20px;&#13;
+&#13;
+}&#13;
+&#13;
+&#13;
+.section-title {&#13;
+&#13;
+    font-size: 13px;&#13;
+&#13;
+    letter-spacing: 2px;&#13;
+&#13;
+    color: #005D72;&#13;
+&#13;
+    font-weight: 600;&#13;
+&#13;
+    text-transform: uppercase;&#13;
+&#13;
+    margin-bottom: 8px;&#13;
+&#13;
+}&#13;
+&#13;
+&#13;
+.priority-header h2 {&#13;
+&#13;
+    margin: 0;&#13;
+&#13;
+    font-size: 18px;&#13;
+&#13;
+    font-weight: 700;&#13;
+&#13;
+    color: #1A1A1A;&#13;
+&#13;
+    line-height: 1.4;&#13;
+&#13;
+}&#13;
+&#13;
+&#13;
+/* ========================================================= */&#13;
+/* CARDS */&#13;
+/* ========================================================= */&#13;
+&#13;
+.decision-list {&#13;
+&#13;
+    display: flex;&#13;
+&#13;
+    flex-direction: column;&#13;
+&#13;
+    gap: 14px;&#13;
+&#13;
+}&#13;
+&#13;
+&#13;
+.decision-card {&#13;
+&#13;
+    border: 1px solid #E5E5E5;&#13;
+&#13;
+    border-radius: 12px;&#13;
+&#13;
+    padding: 16px;&#13;
+&#13;
+    background: #fff;&#13;
+&#13;
+    transition: .25s;&#13;
+&#13;
+    cursor: pointer;&#13;
+&#13;
+}&#13;
+&#13;
+&#13;
+.decision-card:hover {&#13;
+&#13;
+    transform:&#13;
+        translateY(-2px);&#13;
+&#13;
+    box-shadow:&#13;
+        0 5px 15px rgba(0,0,0,.08);&#13;
+&#13;
+}&#13;
+&#13;
+&#13;
+/* ========================================================= */&#13;
+/* CARD TITLE */&#13;
+/* ========================================================= */&#13;
+&#13;
+.decision-title {&#13;
+&#13;
+    font-size: 16px;&#13;
+&#13;
+    font-weight: 700;&#13;
+&#13;
+    color: #1B1B1B;&#13;
+&#13;
+    margin-bottom: 6px;&#13;
+&#13;
+    line-height: 1.4;&#13;
+&#13;
+    word-break: break-word;&#13;
+&#13;
+}&#13;
+&#13;
+&#13;
+/* ========================================================= */&#13;
+/* CARD TEXT */&#13;
+/* ========================================================= */&#13;
+&#13;
+.decision-text {&#13;
+&#13;
+    font-size: 14px;&#13;
+&#13;
+    color: #555;&#13;
+&#13;
+    line-height: 1.6;&#13;
+&#13;
+    word-break: break-word;&#13;
+&#13;
+}&#13;
+&#13;
+&#13;
+/* ========================================================= */&#13;
+/* LIFECYCLE RISK */&#13;
+/* ========================================================= */&#13;
+&#13;
+.lifecycle-highlight {&#13;
+&#13;
+    display: block;&#13;
+&#13;
+    font-size: 16px;&#13;
+&#13;
+    font-weight: 700;&#13;
+&#13;
+    color: #1B1B1B;&#13;
+&#13;
+    margin-bottom: 6px;&#13;
+&#13;
+    line-height: 1.4;&#13;
+&#13;
+}&#13;
+&#13;
+&#13;
+/* ========================================================= */&#13;
+/* LARGE TABLETS */&#13;
+/* ========================================================= */&#13;
+&#13;
+@media (max-width: 1024px) {&#13;
+&#13;
+    .priority-widget {&#13;
+&#13;
+        padding: 20px;&#13;
+&#13;
+    }&#13;
+&#13;
+}&#13;
+&#13;
+&#13;
+/* ========================================================= */&#13;
+/* TABLETS */&#13;
+/* ========================================================= */&#13;
+&#13;
+@media (max-width: 768px) {&#13;
+&#13;
+    .priority-widget {&#13;
+&#13;
+        padding: 18px;&#13;
+&#13;
+        border-radius: 16px;&#13;
+&#13;
+    }&#13;
+&#13;
+&#13;
+    .priority-header {&#13;
+&#13;
+        margin-bottom: 18px;&#13;
+&#13;
+    }&#13;
+&#13;
+&#13;
+    .priority-header h2 {&#13;
+&#13;
+        font-size: 17px;&#13;
+&#13;
+    }&#13;
+&#13;
+&#13;
+    .decision-card {&#13;
+&#13;
+        padding: 15px;&#13;
+&#13;
+    }&#13;
+&#13;
+&#13;
+    .decision-title {&#13;
+&#13;
+        font-size: 15px;&#13;
+&#13;
+    }&#13;
+&#13;
+&#13;
+    .decision-text {&#13;
+&#13;
+        font-size: 13px;&#13;
+&#13;
+    }&#13;
+&#13;
+}&#13;
+&#13;
+&#13;
+/* ========================================================= */&#13;
+/* MOBILE */&#13;
+/* ========================================================= */&#13;
+&#13;
+@media (max-width: 480px) {&#13;
+&#13;
+    .priority-widget {&#13;
+&#13;
+        padding: 15px;&#13;
+&#13;
+        border-radius: 14px;&#13;
+&#13;
+    }&#13;
+&#13;
+&#13;
+    .section-title {&#13;
+&#13;
+        font-size: 12px;&#13;
+&#13;
+        letter-spacing: 1.5px;&#13;
+&#13;
+    }&#13;
+&#13;
+&#13;
+    .priority-header h2 {&#13;
+&#13;
+        font-size: 16px;&#13;
+&#13;
+    }&#13;
+&#13;
+&#13;
+    .decision-list {&#13;
+&#13;
+        gap: 12px;&#13;
+&#13;
+    }&#13;
+&#13;
+&#13;
+    .decision-card {&#13;
+&#13;
+        padding: 14px;&#13;
+&#13;
+    }&#13;
+&#13;
+&#13;
+    .decision-title {&#13;
+&#13;
+        font-size: 14px;&#13;
+&#13;
+        margin-bottom: 5px;&#13;
+&#13;
+    }&#13;
+&#13;
+&#13;
+    .decision-text {&#13;
+&#13;
+        font-size: 13px;&#13;
+&#13;
+        line-height: 1.5;&#13;
+&#13;
+    }&#13;
+&#13;
+&#13;
+    .lifecycle-highlight {&#13;
+&#13;
+        font-size: 15px;&#13;
+&#13;
+    }&#13;
+&#13;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>priority_queue</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>Priority Queue Widget</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+
+    /*
+     * =========================================================
+     * INITIAL DATA
+     * =========================================================
+     */
+
+    data.mostVulnerable = null;
+
+    data.mostIncidentEntity = null;
+
+    data.lifecycleRisk = null;
+
+
+    /*
+     * =========================================================
+     * ONLY EXECUTE WHEN PLANT IS SELECTED
+     * =========================================================
+     */
+
+    if (
+        !input ||
+        input.action != 'get_plant_data'
+    ) {
+
+        return;
+
+    }
+
+
+    var plantSysId =
+        input.plantSysId;
+
+
+    if (!plantSysId) {
+
+        gs.info(
+            'PRIORITY QUEUE - No plant received'
+        );
+
+        return;
+
+    }
+
+
+    gs.info(
+        'PRIORITY QUEUE - Selected Plant Sys ID: ' +
+        plantSysId
+    );
+
+
+    /*
+     * =========================================================
+     * STEP 1
+     * GET SELECTED EQUIPMENT MODEL ENTITY / PLANT
+     * =========================================================
+     */
+
+    var plantGR =
+        new GlideRecord(
+            'cmdb_ci_ot_isa_entity'
+        );
+
+
+    if (
+        !plantGR.get(
+            plantSysId
+        )
+    ) {
+
+        gs.info(
+            'PRIORITY QUEUE - Plant not found: ' +
+            plantSysId
+        );
+
+        return;
+
+    }
+
+
+    var plantName =
+        plantGR.getDisplayValue(
+            'name'
+        );
+
+
+    /*
+     * =========================================================
+     * STEP 2
+     * GET SITE
+     *
+     * cmdb_ci_ot_isa_entity
+     *      |
+     *      | isa_entity_site
+     *      v
+     *    Site
+     * =========================================================
+     */
+
+    var siteSysId =
+        plantGR.getValue(
+            'isa_entity_site'
+        );
+
+
+    var siteName =
+        plantGR.getDisplayValue(
+            'isa_entity_site'
+        );
+
+
+    gs.info(
+        'PRIORITY QUEUE - Plant: ' +
+        plantName +
+        ' | Site: ' +
+        siteName +
+        ' | Site Sys ID: ' +
+        siteSysId
+    );
+
+
+    if (!siteSysId) {
+
+        gs.info(
+            'PRIORITY QUEUE - No site associated with plant'
+        );
+
+        return;
+
+    }
+
+
+    /*
+     * =========================================================
+     * STEP 3
+     * FIND CHILD ISA ENTITIES FOR THIS SITE
+     *
+     * cmdb_ci_ot_isa_entity.isa_entity_site
+     * =========================================================
+     */
+
+    var entityGR =
+        new GlideRecord(
+            'cmdb_ci_ot_isa_entity'
+        );
+
+
+    entityGR.addQuery(
+        'isa_entity_site',
+        siteSysId
+    );
+
+
+    entityGR.query();
+
+
+    var entityCount = 0;
+
+
+    while (
+        entityGR.next()
+    ) {
+
+        entityCount++;
+
+
+        var entitySysId =
+            entityGR.getUniqueValue();
+
+
+        var entityName =
+            entityGR.getDisplayValue(
+                'name'
+            );
+
+
+        gs.info(
+            'PRIORITY QUEUE - Child Entity: ' +
+            entityName +
+            ' | Sys ID: ' +
+            entitySysId
+        );
+
+
+        /*
+         * =====================================================
+         * STEP 4
+         * COUNT OT INCIDENTS FOR CHILD ENTITY
+         *
+         * IMPORTANT:
+         *
+         * sn_ot_incident.business_service
+         *      ->
+         * cmdb_ci_ot_isa_entity
+         * =====================================================
+         */
+
+        var incidentGA =
+            new GlideAggregate(
+                'sn_ot_incident'
+            );
+
+
+        incidentGA.addQuery(
+            'business_service',
+            entitySysId
+        );
+
+
+        incidentGA.addAggregate(
+            'COUNT'
+        );
+
+
+        incidentGA.query();
+
+
+        var incidentCount = 0;
+
+
+        if (
+            incidentGA.next()
+        ) {
+
+            incidentCount =
+                parseInt(
+                    incidentGA.getAggregate(
+                        'COUNT'
+                    ),
+                    10
+                ) || 0;
+
+        }
+
+
+        gs.info(
+            'PRIORITY QUEUE - ' +
+            entityName +
+            ' | Incident Count: ' +
+            incidentCount
+        );
+
+
+        /*
+         * =====================================================
+         * STEP 5
+         * KEEP ENTITY WITH HIGHEST INCIDENT COUNT
+         * =====================================================
+         */
+
+        if (
+            !data.mostIncidentEntity ||
+            incidentCount >
+            data.mostIncidentEntity.incidentCount
+        ) {
+
+            data.mostIncidentEntity = {
+
+                sys_id:
+                    entitySysId,
+
+                name:
+                    entityName,
+
+                incidentCount:
+                    incidentCount
+
+            };
+
+        }
+
+    }
+
+
+    /*
+     * =========================================================
+     * STEP 6
+     * NO CHILD ENTITIES
+     * =========================================================
+     */
+
+    if (
+        entityCount == 0
+    ) {
+
+        gs.info(
+            'PRIORITY QUEUE - No child entities found for site: ' +
+            siteSysId
+        );
+
+        data.mostIncidentEntity = null;
+
+    }
+
+
+    /*
+     * =========================================================
+     * STEP 7
+     * GET ACTUAL OT CI RECORDS
+     *
+     * Relationship:
+     *
+     * cmdb_ot_entity
+     *      |
+     *      | ot_asset
+     *      v
+     * Actual CI
+     * =========================================================
+     */
+
+    var otGR =
+        new GlideRecord(
+            'cmdb_ot_entity'
+        );
+
+
+    otGR.addQuery(
+        'isa_entity_site',
+        siteSysId
+    );
+
+
+    otGR.addNotNullQuery(
+        'ot_asset'
+    );
+
+
+    otGR.query();
+
+
+    var ciSysIds = [];
+
+    var ciMap = {};
+
+
+    while (
+        otGR.next()
+    ) {
+
+        var ciSysId =
+            otGR.getValue(
+                'ot_asset'
+            );
+
+
+        if (
+            ciSysId &&
+            !ciMap[ciSysId]
+        ) {
+
+            ciMap[ciSysId] = true;
+
+            ciSysIds.push(
+                ciSysId
+            );
+
+        }
+
+    }
+
+
+    gs.info(
+        'PRIORITY QUEUE - OT devices found: ' +
+        ciSysIds.length
+    );
+
+
+    /*
+     * =========================================================
+     * STEP 8
+     * VULNERABILITY COUNT
+     *
+     * Existing functionality:
+     *
+     * Selected Site
+     *      ->
+     * cmdb_ot_entity.ot_asset
+     *      ->
+     * CI
+     *      ->
+     * sn_vul_vulnerable_item.cmdb_ci
+     *
+     * Only vulnerabilities created in last 7 days.
+     * =========================================================
+     */
+
+    var vulnerabilityCount = 0;
+
+
+    if (
+        ciSysIds.length > 0
+    ) {
+
+        var last7Days =
+            new GlideDateTime();
+
+
+        last7Days.addDaysUTC(
+            -7
+        );
+
+
+        var vulnGR =
+            new GlideRecord(
+                'sn_vul_vulnerable_item'
+            );
+
+
+        vulnGR.addQuery(
+            'cmdb_ci',
+            'IN',
+            ciSysIds.join(',')
+        );
+
+
+        vulnGR.addQuery(
+            'sys_created_on',
+            '>=',
+            last7Days
+        );
+
+
+        vulnGR.query();
+
+
+        while (
+            vulnGR.next()
+        ) {
+
+            vulnerabilityCount++;
+
+        }
+
+    }
+
+
+    /*
+     * =========================================================
+     * STEP 9
+     * RETURN VULNERABILITY RESULT
+     * =========================================================
+     */
+
+    data.mostVulnerable = {
+
+        name:
+            plantName,
+
+        vulnerabilityCount:
+            vulnerabilityCount
+
+    };
+
+
+    /*
+     * =========================================================
+     * STEP 10
+     * LIFECYCLE RISK
+     *
+     * Logic:
+     *
+     * Selected Plant
+     *       |
+     *       | isa_entity_site
+     *       v
+     * Site
+     *       |
+     *       v
+     * cmdb_ot_entity
+     *       |
+     *       | ot_asset
+     *       v
+     * OT CI
+     *       |
+     *       | model_id
+     *       v
+     * Hardware Model
+     *       |
+     *       v
+     * cmdb_hardware_model_lifecycle
+     *
+     *
+     * Lifecycle:
+     *
+     * End of Support
+     *
+     * Date:
+     *
+     * Next TWO CALENDAR QUARTERS
+     *
+     * Example:
+     *
+     * Today = September 2026
+     *
+     * Current Quarter = Q3 2026
+     *
+     * Next Two:
+     *
+     * Q4 2026
+     * Q1 2027
+     *
+     * =========================================================
+     */
+
+    data.lifecycleRisk = {
+
+        count:
+            0,
+
+        manufacturer:
+            '',
+
+        deviceType:
+            'controllers'
+
+    };
+
+
+    /*
+     * =========================================================
+     * STEP 11
+     * CALCULATE NEXT TWO CALENDAR QUARTERS
+     * =========================================================
+     */
+
+    var lifecycleNow =
+        new GlideDateTime();
+
+
+    var lifecycleYear =
+        parseInt(
+            lifecycleNow.getYearLocalTime(),
+            10
+        );
+
+
+    var lifecycleMonth =
+        parseInt(
+            lifecycleNow.getMonthLocalTime(),
+            10
+        );
+
+
+    /*
+     * Current quarter:
+     *
+     * Jan-Mar = Q1
+     * Apr-Jun = Q2
+     * Jul-Sep = Q3
+     * Oct-Dec = Q4
+     */
+
+    var currentQuarter =
+        Math.floor(
+            (lifecycleMonth - 1) / 3
+        ) + 1;
+
+
+    /*
+     * =========================================================
+     * STEP 12
+     * START OF NEXT QUARTER
+     * =========================================================
+     */
+
+    var nextQuarterStart =
+        new GlideDateTime();
+
+
+    if (
+        currentQuarter == 1
+    ) {
+
+        nextQuarterStart.setValue(
+            lifecycleYear +
+            '-04-01 00:00:00'
+        );
+
+    } else if (
+        currentQuarter == 2
+    ) {
+
+        nextQuarterStart.setValue(
+            lifecycleYear +
+            '-07-01 00:00:00'
+        );
+
+    } else if (
+        currentQuarter == 3
+    ) {
+
+        nextQuarterStart.setValue(
+            lifecycleYear +
+            '-10-01 00:00:00'
+        );
+
+    } else {
+
+        nextQuarterStart.setValue(
+            (lifecycleYear + 1) +
+            '-01-01 00:00:00'
+        );
+
+    }
+
+
+    /*
+     * =========================================================
+     * STEP 13
+     * END OF SECOND NEXT QUARTER
+     *
+     * Add 6 months to next quarter start.
+     *
+     * Example:
+     *
+     * 01-Oct-2026
+     * +
+     * 6 months
+     * =
+     * 01-Apr-2027
+     *
+     * Query:
+     *
+     * >= 01-Oct-2026
+     * <
+     * 01-Apr-2027
+     * =========================================================
+     */
+
+    var secondQuarterEnd =
+        new GlideDateTime();
+
+
+    secondQuarterEnd.setValue(
+        nextQuarterStart.getValue()
+    );
+
+
+    secondQuarterEnd.addMonthsLocalTime(
+        6
+    );
+
+
+    gs.info(
+        'PRIORITY QUEUE - Lifecycle Window: ' +
+        nextQuarterStart.getValue() +
+        ' -> ' +
+        secondQuarterEnd.getValue()
+    );
+
+
+    /*
+     * =========================================================
+     * STEP 14
+     * GET MODELS USED BY SELECTED SITE OT DEVICES
+     * =========================================================
+     */
+
+    var modelMap = {};
+
+
+    if (
+        ciSysIds.length > 0
+    ) {
+
+        var ciGR =
+            new GlideRecord(
+                'cmdb_ci_ot'
+            );
+
+
+        ciGR.addQuery(
+            'sys_id',
+            'IN',
+            ciSysIds.join(',')
+        );
+
+
+        ciGR.query();
+
+
+        while (
+            ciGR.next()
+        ) {
+
+            var modelSysId =
+                ciGR.getValue(
+                    'model_id'
+                );
+
+
+            if (
+                modelSysId
+            ) {
+
+                modelMap[
+                    modelSysId
+                ] = true;
+
+            }
+
+        }
+
+    }
+
+
+    /*
+     * =========================================================
+     * STEP 15
+     * CONVERT MODEL MAP TO ARRAY
+     * =========================================================
+     */
+
+    var modelSysIds = [];
+
+
+    for (
+        var modelId in modelMap
+    ) {
+
+        modelSysIds.push(
+            modelId
+        );
+
+    }
+
+
+    gs.info(
+        'PRIORITY QUEUE - Hardware models found: ' +
+        modelSysIds.length
+    );
+
+
+    /*
+     * =========================================================
+     * STEP 16
+     * FIND MODELS WITH END OF SUPPORT
+     * IN NEXT TWO QUARTERS
+     *
+     * IMPORTANT:
+     *
+     * Hardware Model Lifecycle table:
+     *
+     * cmdb_hardware_model_lifecycle
+     *
+     * Database field for Phase Start Date:
+     *
+     * start_date
+     * =========================================================
+     */
+
+    var modelsWithUpcomingEOS = {};
+
+
+    if (
+        modelSysIds.length > 0
+    ) {
+
+        var lifecycleGR =
+            new GlideRecord(
+                'cmdb_hardware_model_lifecycle'
+            );
+
+
+        lifecycleGR.addQuery(
+            'model',
+            'IN',
+            modelSysIds.join(',')
+        );
+
+
+        /*
+         * End of Support lifecycle phase.
+         */
+
+        lifecycleGR.addQuery(
+            'lifecycle_phase',
+            'End of Support'
+        );
+
+
+        /*
+         * Only active lifecycle records.
+         */
+
+        lifecycleGR.addQuery(
+            'active',
+            true
+        );
+
+
+        /*
+         * Next two calendar quarters.
+         *
+         * START DATE:
+         * >= beginning of next quarter
+         */
+
+        lifecycleGR.addQuery(
+            'start_date',
+            '>=',
+            nextQuarterStart
+        );
+
+
+        /*
+         * END DATE:
+         * < beginning of quarter after
+         * the second next quarter.
+         */
+
+        lifecycleGR.addQuery(
+            'start_date',
+            '<',
+            secondQuarterEnd
+        );
+
+
+        lifecycleGR.query();
+
+
+        while (
+            lifecycleGR.next()
+        ) {
+
+            var lifecycleModelId =
+                lifecycleGR.getValue(
+                    'model'
+                );
+
+
+            if (
+                lifecycleModelId
+            ) {
+
+                modelsWithUpcomingEOS[
+                    lifecycleModelId
+                ] = true;
+
+            }
+
+        }
+
+    }
+
+
+    gs.info(
+        'PRIORITY QUEUE - Models with upcoming End of Support: ' +
+        Object.keys(
+            modelsWithUpcomingEOS
+        ).length
+    );
+
+
+    /*
+     * =========================================================
+     * STEP 17
+     * COUNT ACTUAL OT DEVICES
+     * WHOSE MODEL HAS UPCOMING END OF SUPPORT
+     * =========================================================
+     */
+
+    var manufacturerCounts = {};
+
+
+    if (
+        ciSysIds.length > 0
+    ) {
+
+        var riskCIGR =
+            new GlideRecord(
+                'cmdb_ci_ot'
+            );
+
+
+        riskCIGR.addQuery(
+            'sys_id',
+            'IN',
+            ciSysIds.join(',')
+        );
+
+
+        riskCIGR.query();
+
+
+        while (
+            riskCIGR.next()
+        ) {
+
+            var riskModelId =
+                riskCIGR.getValue(
+                    'model_id'
+                );
+
+
+            /*
+             * This device's model does not have
+             * an End of Support date in the
+             * next two quarters.
+             */
+
+            if (
+                !riskModelId ||
+                !modelsWithUpcomingEOS[
+                    riskModelId
+                ]
+            ) {
+
+                continue;
+
+            }
+
+
+            /*
+             * Get the hardware model.
+             *
+             * Use cmdb_model so the reference
+             * works with the model hierarchy.
+             */
+
+            var modelGR =
+                new GlideRecord(
+                    'cmdb_model'
+                );
+
+
+            var manufacturerName =
+                'Unknown';
+
+
+            if (
+                modelGR.get(
+                    riskModelId
+                )
+            ) {
+
+                manufacturerName =
+                    modelGR.getDisplayValue(
+                        'manufacturer'
+                    );
+
+
+                if (
+                    !manufacturerName
+                ) {
+
+                    manufacturerName =
+                        'Unknown';
+
+                }
+
+            }
+
+
+            /*
+             * Count devices by manufacturer.
+             */
+
+            if (
+                !manufacturerCounts[
+                    manufacturerName
+                ]
+            ) {
+
+                manufacturerCounts[
+                    manufacturerName
+                ] = 0;
+
+            }
+
+
+            manufacturerCounts[
+                manufacturerName
+            ]++;
+
+        }
+
+    }
+
+
+    /*
+     * =========================================================
+     * STEP 18
+     * FIND MANUFACTURER WITH HIGHEST COUNT
+     * =========================================================
+     */
+
+    var topManufacturer =
+        '';
+
+    var topManufacturerCount =
+        0;
+
+
+    for (
+        var manufacturer in manufacturerCounts
+    ) {
+
+        if (
+            manufacturerCounts[
+                manufacturer
+            ] > topManufacturerCount
+        ) {
+
+            topManufacturerCount =
+                manufacturerCounts[
+                    manufacturer
+                ];
+
+            topManufacturer =
+                manufacturer;
+
+        }
+
+    }
+
+
+    /*
+     * =========================================================
+     * STEP 19
+     * FINAL LIFECYCLE RESULT
+     * =========================================================
+     *
+     * Example:
+     *
+     * count = 22
+     * manufacturer = Siemens
+     * deviceType = controllers
+     *
+     * HTML:
+     *
+     * 22 Siemens controllers
+     *
+     * reach End of Support within the next
+     * 2 quarters.
+     * =========================================================
+     */
+
+    data.lifecycleRisk = {
+
+        count:
+            topManufacturerCount,
+
+        manufacturer:
+            topManufacturer,
+
+        /*
+         * Keeping "controllers" because that is
+         * the OT business terminology in your
+         * existing hardcoded example.
+         */
+        deviceType:
+            'controllers'
+
+    };
+
+
+    /*
+     * =========================================================
+     * FINAL DEBUG
+     * =========================================================
+     */
+
+    gs.info(
+        '============================================'
+    );
+
+
+    gs.info(
+        'PRIORITY QUEUE FINAL RESULT'
+    );
+
+
+    gs.info(
+        'Plant: ' +
+        plantName
+    );
+
+
+    gs.info(
+        'Site: ' +
+        siteName
+    );
+
+
+    gs.info(
+        'OT Devices: ' +
+        ciSysIds.length
+    );
+
+
+    gs.info(
+        'Vulnerabilities Last 7 Days: ' +
+        vulnerabilityCount
+    );
+
+
+    if (
+        data.mostIncidentEntity
+    ) {
+
+        gs.info(
+            'Top Incident Entity: ' +
+            data.mostIncidentEntity.name
+        );
+
+
+        gs.info(
+            'Incident Count: ' +
+            data.mostIncidentEntity.incidentCount
+        );
+
+    } else {
+
+        gs.info(
+            'Top Incident Entity: NONE'
+        );
+
+    }
+
+
+    gs.info(
+        'Lifecycle Risk Count: ' +
+        topManufacturerCount
+    );
+
+
+    gs.info(
+        'Lifecycle Manufacturer: ' +
+        topManufacturer
+    );
+
+
+    gs.info(
+        'Lifecycle Device Type: controllers'
+    );
+
+
+    gs.info(
+        'Lifecycle Window Start: ' +
+        nextQuarterStart.getValue()
+    );
+
+
+    gs.info(
+        'Lifecycle Window End: ' +
+        secondQuarterEnd.getValue()
+    );
+
+
+    gs.info(
+        '============================================'
+    );
+
+
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>sneha.j</sys_created_by>
+        <sys_created_on>2026-07-06 12:21:36</sys_created_on>
+        <sys_id>82ef50272b750b108984f395f291bf2b</sys_id>
+        <sys_mod_count>17</sys_mod_count>
+        <sys_name>Priority Queue Widget</sys_name>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name>sp_widget_82ef50272b750b108984f395f291bf2b</sys_update_name>
+        <sys_updated_by>kirti.k</sys_updated_by>
+        <sys_updated_on>2026-09-07 05:18:29</sys_updated_on>
+        <template><![CDATA[<div class="priority-widget">
+
+    <div class="priority-header">
+
+        <div class="section-title">
+            PRIORITY QUEUE
+        </div>
+
+        <h2>
+            Decision support
+        </h2>
+
+    </div>
+
+
+    <div class="decision-list">
+
+
+        <!-- ================================================= -->
+        <!-- VULNERABILITY CARD -->
+        <!-- ================================================= -->
+
+        <div
+            class="decision-card"
+            ng-if="c.data.mostVulnerable"
+        >
+
+            <div class="decision-title">
+                {{c.data.mostVulnerable.name}}
+            </div>
+
+            <div class="decision-text">
+
+                Most vulnerable site this week, with
+                {{c.data.mostVulnerable.vulnerabilityCount}}
+                vulnerabilities identified in the last 7 days.
+
+            </div>
+
+        </div>
+
+
+        <!-- VULNERABILITY - NO PLANT -->
+
+        <div
+            class="decision-card"
+            ng-if="!c.data.mostVulnerable"
+        >
+
+            <div class="decision-title">
+                Vulnerability Analysis
+            </div>
+
+            <div class="decision-text">
+
+                Select a plant to view vulnerability information
+                for the associated OT devices.
+
+            </div>
+
+        </div>
+
+
+        <!-- ================================================= -->
+        <!-- INCIDENT CARD -->
+        <!-- ================================================= -->
+
+        <div
+            class="decision-card"
+            ng-if="c.data.mostIncidentEntity"
+        >
+
+            <div class="decision-title">
+                {{c.data.mostIncidentEntity.name}}
+            </div>
+
+            <div class="decision-text">
+
+                Highest incident concentration, with
+                {{c.data.mostIncidentEntity.incidentCount}}
+                incidents associated with this entity.
+
+            </div>
+
+        </div>
+
+
+        <!-- INCIDENT - NO PLANT -->
+
+        <div
+            class="decision-card"
+            ng-if="!c.data.mostIncidentEntity"
+        >
+
+            <div class="decision-title">
+                Incident Analysis
+            </div>
+
+            <div class="decision-text">
+
+                Select a plant to view the child entity with
+                the highest number of associated incidents.
+
+            </div>
+
+        </div>
+
+
+        <!-- ================================================= -->
+        <!-- LIFECYCLE RISK CARD -->
+        <!-- ================================================= -->
+
+        <div
+            class="decision-card"
+            ng-if="c.data.lifecycleRisk"
+        >
+
+            <div class="decision-title">
+                Lifecycle risk
+            </div>
+
+            <div
+                class="decision-text"
+                ng-if="c.data.lifecycleRisk.count > 0"
+            >
+
+                <strong class="lifecycle-highlight">
+
+                    {{c.data.lifecycleRisk.count}}
+                    {{c.data.lifecycleRisk.manufacturer}}
+                    {{c.data.lifecycleRisk.deviceType}}
+
+                </strong>
+
+                reach End of Support within the next
+                2 quarters.
+
+            </div>
+
+
+            <div
+                class="decision-text"
+                ng-if="c.data.lifecycleRisk.count == 0"
+            >
+
+                No OT devices are reaching End of Support
+                within the next 2 quarters.
+
+            </div>
+
+        </div>
+
+
+        <!-- LIFECYCLE - NO PLANT -->
+
+        <div
+            class="decision-card"
+            ng-if="!c.data.lifecycleRisk"
+        >
+
+            <div class="decision-title">
+                Lifecycle risk
+            </div>
+
+            <div class="decision-text">
+
+                Select a plant to view OT devices approaching
+                End of Support within the next 2 quarters.
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</div>]]></template>
+    </sp_widget>
+</record_update>

@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller=function($scope) {
+  var c = this;
+  c.filters = angular.copy(c.data.filters || {});
+  c.options = c.data.options || {shifts:[], shops:[]};
+
+  c.apply = function() {
+    c.server.update({filters: c.filters}).then(function(resp) {
+      c.data = resp.data;
+      c.options = c.data.options || c.options;
+    });
+  };
+
+  c.reset = function() {
+    c.filters = {date:'', shift:'', shop:''};
+    c.apply();
+  };
+}
+
+
+// api.controller = function($scope) {
+//     var c = this;
+//     c.filters = angular.copy(c.data.filters || {});
+//     c.options = c.data.options || {
+//         shifts: [],
+//         shops: []
+//     };
+
+//     c.apply = function() {
+//         c.server.update({
+//             filters: c.filters
+//         }).then(function(resp) {
+//             c.data = resp.data;
+//             c.options = c.data.options || c.options;
+//         });
+//     };
+
+//     c.reset = function() {
+//         c.filters = {
+//             date: '',
+//             shift: '',
+//             shop: ''
+//         };
+//         c.apply();
+//     };
+// };]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.sn-widget{font-family:Arial,sans-serif;padding:16px;background:#faf9f6}&#13;
+.filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:12px;align-items:end;margin-bottom:16px}&#13;
+.field label{display:block;font-size:12px;font-weight:700;color:#666;margin-bottom:6px}&#13;
+.field input,.field select{width:100%;height:40px;border:1px solid #d9d3c8;border-radius:10px;padding:0 10px;background:#fff}&#13;
+.actions{display:flex;gap:10px;justify-content:flex-end}.btn{height:40px;padding:0 14px;border-radius:10px;border:1px solid #d9d3c8;font-weight:700;background:#fff}.btn-primary{background:#0f7a83;color:#fff;border-color:#0f7a83}&#13;
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.kpi{background:#fff;border:1px solid #e4ddd3;border-radius:16px;padding:14px;box-shadow:0 6px 18px rgba(0,0,0,.06)}.label{font-size:12px;font-weight:800;color:#777;letter-spacing:.06em}.value{font-size:36px;font-weight:800;margin-top:6px;color:#222}&#13;
+.table-card{background:#fff;border:1px solid #e4ddd3;border-radius:16px;padding:14px;box-shadow:0 6px 18px rgba(0,0,0,.06)}.title-row{margin-bottom:10px}.table{width:100%;border-collapse:collapse}.table th,.table td{padding:10px;border-bottom:1px solid #eee;text-align:left;white-space:nowrap}.table th{font-size:12px;color:#777;text-transform:uppercase;letter-spacing:.06em}&#13;
+@media(max-width:900px){.filters,.kpis{grid-template-columns:1fr}.actions{justify-content:stretch}.btn{width:100%}}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id/>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>Resources</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  data.filters = input && input.filters ? input.filters : {date:'', shift:'', shop:''};
+  data.options = {shifts: [], shops: []};
+  data.rows = [];
+  data.summary = {expected:0, present:0, rate:'0.0', count:0};
+
+  function addEq(arr, field, value) {
+    if (value)
+      arr.push(field + '=' + value);
+  }
+
+  var gr = new GlideRecord('x_aenpl_ot_perfo_0_resource_allocation');
+  var qc = [];
+  addEq(qc, 'entry_date', data.filters.date);
+  addEq(qc, 'shift_name', data.filters.shift);
+  addEq(qc, 'shop_name', data.filters.shop);
+  if (qc.length)
+    gr.addEncodedQuery(qc.join('^'));
+  gr.query();
+
+  while (gr.next()) {
+    var expected = parseInt(gr.getValue('expected_associates'), 10) || 0;
+    var present = parseInt(gr.getValue('present_associates'), 10) || 0;
+    data.rows.push({
+      date: gr.getDisplayValue('entry_date'),
+      shift: gr.getDisplayValue('shift_name'),
+      shop: gr.getDisplayValue('shop_name'),
+      expected: expected,
+      present: present
+    });
+    data.summary.expected += expected;
+    data.summary.present += present;
+  }
+
+  data.summary.count = data.rows.length;
+  data.summary.rate = data.summary.expected ? ((data.summary.present / data.summary.expected) * 100).toFixed(1) : '0.0';
+
+  var s = new GlideRecord('x_aenpl_ot_perfo_0_resource_allocation');
+  s.addNotNullQuery('shift_name');
+  s.orderBy('shift_name');
+  s.query();
+  var seenShift = {};
+  while (s.next()) {
+    var sv = s.getValue('shift_name');
+    if (sv && !seenShift[sv]) {
+      seenShift[sv] = true;
+      data.options.shifts.push({value: sv, label: s.getDisplayValue('shift_name')});
+    }
+  }
+
+  var sh = new GlideRecord('x_aenpl_ot_perfo_0_resource_allocation');
+  sh.addNotNullQuery('shop_name');
+  sh.orderBy('shop_name');
+  sh.query();
+  var seenShop = {};
+  while (sh.next()) {
+    var shopv = sh.getValue('shop_name');
+    if (shopv && !seenShop[shopv]) {
+      seenShop[shopv] = true;
+      data.options.shops.push({value: shopv, label: sh.getDisplayValue('shop_name')});
+    }
+  }
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-07-28 13:07:44</sys_created_on>
+        <sys_id>a28db1aa3b5acf108ff7ceb643e45a6b</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>Resources</sys_name>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name>sp_widget_a28db1aa3b5acf108ff7ceb643e45a6b</sys_update_name>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-09-18 05:29:51</sys_updated_on>
+        <template><![CDATA[<div>
+<div class="sn-widget">
+  <div class="filters">
+    <div class="field">
+      <label>Date</label>
+      <input type="date" ng-model="c.filters.date" />
+    </div>
+    <div class="field">
+      <label>Shift</label>
+      <select ng-model="c.filters.shift" ng-options="s.value as s.label for s in c.options.shifts">
+        <option value="">All shifts</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Shop</label>
+      <select ng-model="c.filters.shop" ng-options="s.value as s.label for s in c.options.shops">
+        <option value="">All shops</option>
+      </select>
+    </div>
+    <div class="actions">
+      <button class="btn btn-default" ng-click="c.reset()">Reset</button>
+      <button class="btn btn-primary" ng-click="c.apply()">Apply filters</button>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="label">Expected Associates</div><div class="value">{{c.data.summary.expected || 0}}</div></div>
+    <div class="kpi"><div class="label">Present Associates</div><div class="value">{{c.data.summary.present || 0}}</div></div>
+    <div class="kpi"><div class="label">Attendance Rate</div><div class="value">{{c.data.summary.rate || '0.0'}}%</div></div>
+    <div class="kpi"><div class="label">Records</div><div class="value">{{c.data.summary.count || 0}}</div></div>
+  </div>
+
+  <div class="table-card">
+    <div class="title-row"><h4>Details</h4></div>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Date</th><th>Shift</th><th>Shop</th><th>Expected</th><th>Present</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="row in c.data.rows">
+          <td>{{row.date}}</td><td>{{row.shift}}</td><td>{{row.shop}}</td><td>{{row.expected}}</td><td>{{row.present}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</div>]]></template>
+    </sp_widget>
+</record_update>

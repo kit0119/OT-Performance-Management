@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_data_source">
+    <sys_data_source action="INSERT_OR_UPDATE">
+        <batch_size>1000</batch_size>
+        <category/>
+        <connection_alias/>
+        <connection_override_last_success_time/>
+        <connection_timeout>0</connection_timeout>
+        <connection_url>jdbc:sqlserver://10.192.68.129:1433;selectMethod=cursor;databaseName=MHEL_OLE</connection_url>
+        <connection_url_parameters/>
+        <csv_delimiter/>
+        <data_in_single_column>false</data_in_single_column>
+        <data_loader><![CDATA[(function loadData(import_set_table, data_source, import_log, last_success_import_time, partition_info) {
+
+ // Add your code here to insert data to import_set_table 
+
+})(import_set_table, data_source, import_log, last_success_import_time, partition_info);]]></data_loader>
+        <data_stream_action/>
+        <data_stream_action_inputs/>
+        <data_stream_connection_alias/>
+        <database_name>MHEL_OLE</database_name>
+        <database_port>1433</database_port>
+        <discard_arrays>true</discard_arrays>
+        <enable_parallel_loading>false</enable_parallel_loading>
+        <expand_node_children>false</expand_node_children>
+        <file_path/>
+        <file_retrieval_method>Attachment</file_retrieval_method>
+        <format>com.microsoft.sqlserver.jdbc.SQLServerDriver</format>
+        <glide_keystore>false</glide_keystore>
+        <header_row>0</header_row>
+        <import_set_table_label>OT Downtime</import_set_table_label>
+        <import_set_table_name>x_aenpl_ot_perfo_0_ot_downtime</import_set_table_name>
+        <instance_name/>
+        <jdbc_password>﷞﷟﷒4850e9b4ebc33210eb98f82000d0cd1c﷬﷔1﷬﷭Jyjtre2i-rzLRKxgLsxdiA==9Eglv1zdxT3jevzFWVhA1aoaeeKcCzRW﷮﷯</jdbc_password>
+        <jdbc_server>10.192.68.129</jdbc_server>
+        <jdbc_user_name>aiuser</jdbc_user_name>
+        <jdbcprobe_result_set_rows/>
+        <jpath_root_node/>
+        <last_run_database_field/>
+        <last_run_datetime/>
+        <last_success_import_time/>
+        <ldap_target/>
+        <ldapprobe_result_set_rows>200</ldapprobe_result_set_rows>
+        <limit/>
+        <maximum_rows/>
+        <mid_server/>
+        <name>OT OEE Drill Down</name>
+        <offset>0</offset>
+        <oracle_port>1521</oracle_port>
+        <oracle_sid>orcl</oracle_sid>
+        <parallel_loading_script><![CDATA[(function loadTasks(parallel_job_loader, data_source, import_log, last_success_import_time) {
+
+	// Invoke third party API, create partitions and insert partitions info in parallel job table
+
+})(parallel_job_loader, data_source, import_log, last_success_import_time);]]></parallel_loading_script>
+        <parsing_script><![CDATA[// The input value can be accessed through the variables named "line", "lineNumber" and "result"
+// The function uses result variable to return parse result back. 
+(function(line,lineNumber,result) {
+	// add code here
+})(line,lineNumber,result);]]></parsing_script>
+        <properties/>
+        <query>Specific SQL</query>
+        <query_timeout>0</query_timeout>
+        <request_action/>
+        <scp_authentication>Username and Password</scp_authentication>
+        <scp_password/>
+        <scp_port/>
+        <scp_server/>
+        <scp_user_name/>
+        <sheet_name>1</sheet_name>
+        <sheet_number>1</sheet_number>
+        <sql_statement>SELECT &#13;
+       [RowID]&#13;
+      ,[RowInserttime]&#13;
+      ,[SID]&#13;
+      ,[LineID]&#13;
+      ,[Shift]&#13;
+      ,[MachineName]&#13;
+      ,[MachineID]&#13;
+      ,[ActualProduction]&#13;
+      ,[TaktTime]&#13;
+      ,[Target]&#13;
+      ,[MACHINE_CONNECTIVITY_LOSS]&#13;
+      ,[BREAKDOWN_LOSS]&#13;
+      ,[TOOL_CHANGE_LOSS]&#13;
+      ,[STARTUP_LOSS]&#13;
+      ,[MINOR_STOPPAGE_LOSS]&#13;
+      ,[SPEED_LOSS]&#13;
+      ,[REWORK_LOSS]&#13;
+      ,[SHUTDOWN_LOSS]&#13;
+      ,[MANAGEMENT_LOSS]&#13;
+      ,[OPERATING_LOSS]&#13;
+      ,[MAINTENANCE_DOWNTIME]&#13;
+      ,[PRODUCTION_DOWNTIME]&#13;
+      ,[QUALITY_DOWNTIME]&#13;
+      ,[MATERIAL_DOWNTIME]&#13;
+      ,[MAINTENANCE_ANDON]&#13;
+      ,[PRODUCTION_ANDON]&#13;
+      ,[QUALITY_ANDON]&#13;
+      ,[SCM_ANDON]&#13;
+      ,[OperatingTime]&#13;
+      ,[TotalLoss]&#13;
+FROM (&#13;
+    SELECT *,&#13;
+           ROW_NUMBER() OVER (&#13;
+               PARTITION BY [MachineName] &#13;
+               ORDER BY [RowInserttime] DESC    -- Latest record per machine&#13;
+           ) AS RN&#13;
+    FROM [MHEL_OLE].[dbo].[VW_AL_Downtime_Logging]&#13;
+    WHERE [MachineName] IN (&#13;
+'DBL_OP010_NUMBER_MARKING',&#13;
+'DBL_OP020_MAG_HMC_2',&#13;
+'DBL_OP035_TORQUE_PLATE_ASSEMBLY',&#13;
+'DBL_OP040_HONING_MACHINE',&#13;
+'DBL_OP050_FINAL_WASHING',&#13;
+'DBL_OP090_GRADING_MACHINE',&#13;
+'DHL_OP020_MAKINO_A61NX_1',&#13;
+'DHL_OP030_IM_WASHING',&#13;
+'DHL_OP040_VSVG_PRESSING_TCMPFI',&#13;
+'DHL_OP070_MAKINO_A51_NX_2',&#13;
+'DHL_OP100_MAKINO_A61_NX_2',&#13;
+'DHL_OP130_WATER_JACKET_LEAK_TEST_1',&#13;
+'GBL_OP040_HELLER_HMC_1',&#13;
+'GBL_OP050_HELLER_HMC_1',&#13;
+'GBL_OP060_TORQUE_PLATE_NR',&#13;
+'GBL_OP070_HONING_MACHINE',&#13;
+'GBL_OP090_FINAL_WASHING',&#13;
+'GBL_OP110_FINAL_LEAK_TEST',&#13;
+'GBL_OP120_GRADING_MACHINE',&#13;
+'GBL_OP130_BEARING_PRESSING',&#13;
+'GHL_OP020_MAKINO_A61_NX',&#13;
+'GHL_OP040_VSVG_PRESSING_1_D12',&#13;
+'GHL_OP060_VALVE_LEAK_TEST_01',&#13;
+'GHL_OP070_MAKINO_A51_NX_02',&#13;
+'GHL_OP110_FINAL_WASHING_CES',&#13;
+'GHL_OP130_WATER_JACKET_LEAK_TEST',&#13;
+'MFALCON_LOOP1',&#13;
+'MF_LOOP2_OP270_EOL_LT'&#13;
+&#13;
+        -- Add more machine names here as needed&#13;
+    )&#13;
+) ranked&#13;
+WHERE RN = 1&#13;
+ORDER BY [MachineName]</sql_statement>
+        <ssh_keyfile_path/>
+        <support_pagination>false</support_pagination>
+        <sys_class_name>sys_data_source</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-07-16 07:27:26</sys_created_on>
+        <sys_id>2c9c7ee23b0607d08ff7ceb643e45a3f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>OT OEE Drill Down</sys_name>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name>sys_data_source_2c9c7ee23b0607d08ff7ceb643e45a3f</sys_update_name>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-07-16 07:27:26</sys_updated_on>
+        <table_name/>
+        <type>JDBC</type>
+        <use_batch_import>false</use_batch_import>
+        <use_integrated_authentication>false</use_integrated_authentication>
+        <use_last_run_datetime>false</use_last_run_datetime>
+        <xpath_root_node/>
+        <zipped>false</zipped>
+    </sys_data_source>
+    <sys_variable_value action="delete_multiple" query="document_key=2c9c7ee23b0607d08ff7ceb643e45a3f"/>
+</record_update>

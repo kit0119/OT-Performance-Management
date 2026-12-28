@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_documentation element="actual_production_1" label="Actual Production 1" language="en" table="x_aenpl_ot_perfo_0_ot_oee_drill_down">
+        <sys_documentation action="INSERT_OR_UPDATE">
+            <element>actual_production_1</element>
+            <help/>
+            <hint/>
+            <label>Actual Production 1</label>
+            <language>en</language>
+            <name>x_aenpl_ot_perfo_0_ot_oee_drill_down</name>
+            <plural>Actual Production 1s</plural>
+            <sys_class_name>sys_documentation</sys_class_name>
+            <sys_created_by>hiten.d</sys_created_by>
+            <sys_created_on>2026-06-26 06:14:16</sys_created_on>
+            <sys_id>ae3cef483b310f108ff7ceb643e45a53</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>Actual Production 1</sys_name>
+            <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+            <sys_update_name>sys_documentation_x_aenpl_ot_perfo_0_ot_oee_drill_down_actual_production_1_en</sys_update_name>
+            <sys_updated_by>hiten.d</sys_updated_by>
+            <sys_updated_on>2026-06-26 06:14:16</sys_updated_on>
+            <url/>
+            <url_target/>
+        </sys_documentation>
+    </sys_documentation>
+</record_update>

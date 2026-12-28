@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_page">
+    <sp_page action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <css/>
+        <draft>false</draft>
+        <dynamic_title_structure/>
+        <human_readable_url_structure/>
+        <id>ot</id>
+        <internal>false</internal>
+        <omit_watcher>false</omit_watcher>
+        <public>true</public>
+        <roles/>
+        <seo_script/>
+        <short_description/>
+        <sys_class_name>sp_page</sys_class_name>
+        <sys_created_by>kamlesh.k</sys_created_by>
+        <sys_created_on>2026-04-17 10:50:37</sys_created_on>
+        <sys_id>062cc83deb94cf10eb98f82000d0cdee</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>ot</sys_name>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name>sp_page_062cc83deb94cf10eb98f82000d0cdee</sys_update_name>
+        <sys_updated_by>kamlesh.k</sys_updated_by>
+        <sys_updated_on>2026-04-17 17:10:47</sys_updated_on>
+        <title>OT</title>
+        <use_seo_script>false</use_seo_script>
+    </sp_page>
+    <sys_translated_text action="delete_multiple" query="documentkey=062cc83deb94cf10eb98f82000d0cdee"/>
+</record_update>

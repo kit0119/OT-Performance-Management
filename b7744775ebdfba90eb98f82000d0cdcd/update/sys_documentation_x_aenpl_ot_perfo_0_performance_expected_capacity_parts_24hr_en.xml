@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_documentation element="expected_capacity_parts_24hr" label="Expected Capacity (Parts/24hr)" language="en" table="x_aenpl_ot_perfo_0_performance">
+        <sys_documentation action="INSERT_OR_UPDATE">
+            <element>expected_capacity_parts_24hr</element>
+            <help/>
+            <hint/>
+            <label>Expected Capacity (Parts/24hr)</label>
+            <language>en</language>
+            <name>x_aenpl_ot_perfo_0_performance</name>
+            <plural>Expected Capacity (Parts/24hr)</plural>
+            <sys_class_name>sys_documentation</sys_class_name>
+            <sys_created_by>Kunal.K</sys_created_by>
+            <sys_created_on>2026-03-03 12:22:55</sys_created_on>
+            <sys_id>adc1b0532b57f214f391fc58f291bf72</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>Expected Capacity (Parts/24hr)</sys_name>
+            <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+            <sys_update_name>sys_documentation_x_aenpl_ot_perfo_0_performance_expected_capacity_parts_24hr_en</sys_update_name>
+            <sys_updated_by>Kunal.K</sys_updated_by>
+            <sys_updated_on>2026-03-03 12:22:55</sys_updated_on>
+            <url/>
+            <url_target/>
+        </sys_documentation>
+    </sys_documentation>
+</record_update>

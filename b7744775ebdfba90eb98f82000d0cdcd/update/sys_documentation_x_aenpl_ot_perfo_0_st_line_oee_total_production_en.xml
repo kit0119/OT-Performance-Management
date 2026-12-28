@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_documentation element="total_production" label="Total Production" language="en" table="x_aenpl_ot_perfo_0_st_line_oee">
+        <sys_documentation action="INSERT_OR_UPDATE">
+            <element>total_production</element>
+            <help/>
+            <hint/>
+            <label>Total Production</label>
+            <language>en</language>
+            <name>x_aenpl_ot_perfo_0_st_line_oee</name>
+            <plural>Total Productions</plural>
+            <sys_class_name>sys_documentation</sys_class_name>
+            <sys_created_by>kamlesh.k</sys_created_by>
+            <sys_created_on>2026-04-17 14:44:17</sys_created_on>
+            <sys_id>0fa189b1eb100350eb98f82000d0cd43</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>Total Production</sys_name>
+            <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+            <sys_update_name>sys_documentation_x_aenpl_ot_perfo_0_st_line_oee_total_production_en</sys_update_name>
+            <sys_updated_by>kamlesh.k</sys_updated_by>
+            <sys_updated_on>2026-04-17 14:44:17</sys_updated_on>
+            <url/>
+            <url_target/>
+        </sys_documentation>
+    </sys_documentation>
+</record_update>

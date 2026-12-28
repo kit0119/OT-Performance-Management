@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_documentation element="report_type" label="Report Type" language="en" table="x_aenpl_ot_perfo_0_cbm">
+        <sys_documentation action="INSERT_OR_UPDATE">
+            <element>report_type</element>
+            <help/>
+            <hint/>
+            <label>Report Type</label>
+            <language>en</language>
+            <name>x_aenpl_ot_perfo_0_cbm</name>
+            <plural>Report Types</plural>
+            <sys_class_name>sys_documentation</sys_class_name>
+            <sys_created_by>Kunal.K</sys_created_by>
+            <sys_created_on>2026-06-03 10:07:56</sys_created_on>
+            <sys_id>45258e78eb118314eb98f82000d0cdd3</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>Report Type</sys_name>
+            <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+            <sys_update_name>sys_documentation_x_aenpl_ot_perfo_0_cbm_report_type_en</sys_update_name>
+            <sys_updated_by>Kunal.K</sys_updated_by>
+            <sys_updated_on>2026-06-03 10:07:56</sys_updated_on>
+            <url/>
+            <url_target/>
+        </sys_documentation>
+    </sys_documentation>
+</record_update>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_documentation element="machine_parameter" label="Machine Parameter" language="en" table="x_aenpl_ot_perfo_0_cbm">
+        <sys_documentation action="INSERT_OR_UPDATE">
+            <element>machine_parameter</element>
+            <help/>
+            <hint/>
+            <label>Machine Parameter</label>
+            <language>en</language>
+            <name>x_aenpl_ot_perfo_0_cbm</name>
+            <plural>Machine Parameters</plural>
+            <sys_class_name>sys_documentation</sys_class_name>
+            <sys_created_by>hiten.d</sys_created_by>
+            <sys_created_on>2026-04-22 11:32:47</sys_created_on>
+            <sys_id>f6c5461feb584390eb98f82000d0cdbc</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>Machine Parameter</sys_name>
+            <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+            <sys_update_name>sys_documentation_x_aenpl_ot_perfo_0_cbm_machine_parameter_en</sys_update_name>
+            <sys_updated_by>hiten.d</sys_updated_by>
+            <sys_updated_on>2026-04-22 11:32:47</sys_updated_on>
+            <url/>
+            <url_target/>
+        </sys_documentation>
+    </sys_documentation>
+</record_update>

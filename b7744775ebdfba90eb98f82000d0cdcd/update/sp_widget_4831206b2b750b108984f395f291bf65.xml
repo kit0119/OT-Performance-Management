@@ -1,0 +1,444 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($scope, $window) {
+
+    var c = this;
+
+    c.assets = c.data.assets;
+    c.offset = 5;
+    c.noMore = false;
+
+    // Open Asset Record
+    c.openAsset = function(asset) {
+
+    if (!asset || !asset.sys_id)
+        return;
+
+    $window.open(
+        "?id=form&table=cmdb_ci_ot&sys_id=" + asset.sys_id,
+        "_blank"
+    );
+
+};
+
+    // Load More Records
+    c.loadMore = function() {
+
+        c.server.get({
+
+            action: "loadMore",
+            offset: c.offset
+
+        }).then(function(response) {
+
+            if (response.data.assets.length === 0) {
+
+                c.noMore = true;
+                return;
+
+            }
+
+            Array.prototype.push.apply(c.assets, response.data.assets);
+
+            c.offset += response.data.assets.length;
+
+        });
+
+    };
+
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.asset-link{
+
+    color:#333;
+    font-weight:600;
+    text-decoration:none;
+    cursor:pointer;
+    transition:0.2s;
+
+}
+
+.asset-link:hover{
+
+    color:#0d6efd;
+    text-decoration:underline;
+
+}
+
+.asset-card{
+
+    background:#fff;
+    border-radius:12px;
+    padding:25px;
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
+
+}
+
+.header{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+
+}
+
+.small-title{
+
+    font-size:12px;
+    letter-spacing:2px;
+    color:#777;
+    margin-bottom:8px;
+
+}
+
+.header h2{
+
+    margin:0;
+    font-size:30px;
+    font-weight:700;
+
+}
+
+.drill-btn{
+
+    border:none;
+    background:#dfe8dd;
+    color:#555;
+    border-radius:20px;
+    padding:10px 18px;
+
+}
+
+.table-responsive{
+
+    overflow-x:auto;
+
+}
+
+.asset-table{
+
+    width:100%;
+    border-collapse:collapse;
+    min-width:900px;
+
+}
+
+.asset-table th{
+
+    text-transform:uppercase;
+    color:#666;
+    font-size:13px;
+    letter-spacing:1px;
+    padding:14px 10px;
+    border-bottom:1px solid #eee;
+    text-align:left;
+
+}
+
+.asset-table td{
+
+    padding:18px 10px;
+    border-bottom:1px solid #f2f2f2;
+
+}
+
+.asset-name{
+
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+}
+
+.status-dot{
+
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    display:inline-block;
+
+}
+
+.green{
+
+    background:#58a73b;
+
+}
+
+.red{
+
+    background:#d9534f;
+
+}
+
+.orange{
+
+    background:#d58a30;
+
+}
+
+.blue{
+
+    background:#2d9cdb;
+
+}
+
+.badge{
+
+    padding:5px 12px;
+    border-radius:15px;
+    color:#fff;
+    font-size:12px;
+
+}
+
+.badge.operational{
+
+    background:#5cb85c;
+
+}
+
+.badge.degraded{
+
+    background:#d9534f;
+
+}
+
+.load-more{
+
+    text-align:center;
+    margin-top:25px;
+
+}
+
+.load-more button{
+
+    background:#0d6efd;
+    color:#fff;
+    border:none;
+    padding:12px 24px;
+    border-radius:8px;
+
+}
+
+@media(max-width:768px){
+
+.header{
+
+flex-direction:column;
+align-items:flex-start;
+gap:15px;
+
+}
+
+.header h2{
+
+font-size:22px;
+
+}
+
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>true</has_preview>
+        <id>asset_fleet</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>Asset Fleet Widget</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+
+    data.assets = [];
+
+    var limit = 5;
+    var offset = 0;
+
+    if(input){
+
+        if(input.action == "loadMore"){
+
+            offset = parseInt(input.offset);
+
+        }
+
+    }
+
+    var gr = new GlideRecord('cmdb_ci_ot');
+
+    gr.orderBy('name');
+
+    gr.chooseWindow(offset, offset + limit);
+
+    gr.query();
+
+    while(gr.next()){
+
+        var obj = {};
+
+        obj.sys_id = gr.getUniqueValue();
+
+        obj.asset = gr.getDisplayValue('name');
+
+        obj.site = gr.getDisplayValue('location');
+
+        obj.manufacturer = gr.getDisplayValue('manufacturer');
+
+        obj.status = gr.getDisplayValue('install_status');
+
+        obj.eol = gr.getDisplayValue('end_of_life');
+
+        obj.maintenance = gr.getDisplayValue('next_maintenance');
+
+        var inc = gr.getValue('u_incidents') || 0;
+        var chg = gr.getValue('u_changes') || 0;
+        var vul = gr.getValue('u_vulnerabilities') || 0;
+
+        obj.issues = inc + " INC · " + chg + " CHG · " + vul + " VULN";
+
+        if(obj.status == "Operational"){
+
+            obj.statusClass = "operational";
+            obj.color = "green";
+
+        }
+        else{
+
+            obj.statusClass = "degraded";
+            obj.color = "red";
+
+        }
+
+        data.assets.push(obj);
+
+    }
+
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>sneha.j</sys_created_by>
+        <sys_created_on>2026-07-06 12:27:25</sys_created_on>
+        <sys_id>4831206b2b750b108984f395f291bf65</sys_id>
+        <sys_mod_count>9</sys_mod_count>
+        <sys_name>Asset Fleet Widget</sys_name>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name>sp_widget_4831206b2b750b108984f395f291bf65</sys_update_name>
+        <sys_updated_by>kirti.k</sys_updated_by>
+        <sys_updated_on>2026-07-13 11:42:58</sys_updated_on>
+        <template><![CDATA[<div class="asset-card">
+
+    <div class="header">
+        <div>
+            <div class="small-title">ASSET FLEET</div>
+            <h2>Select an asset to open detail view</h2>
+        </div>
+
+        <button class="drill-btn">
+            Drill-down interaction
+        </button>
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="asset-table">
+
+            <thead>
+                <tr>
+                    <th>Asset</th>
+                    <th>Site</th>
+                    <th>Manufacturer</th>
+                    <th>Status</th>
+                    <th>EOL</th>
+                    <th>Open Issues</th>
+                    <th>Next Maintenance</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr ng-repeat="asset in c.assets">
+
+                   <!-- <td>
+
+                        <div class="asset-name">
+
+                            <span class="status-dot"
+                                  ng-class="asset.color">
+                            </span>
+
+                            <strong>{{asset.asset}}</strong>
+
+                        </div>
+
+                    </td>
+-->
+                  <td>
+
+    <div class="asset-name">
+
+        <span class="status-dot"
+              ng-class="asset.color">
+        </span>
+
+        <a href="javascript:void(0)"
+           ng-click="c.openAsset(asset)"
+           class="asset-link">
+            {{asset.asset}}
+        </a>
+
+    </div>
+
+</td>
+                  <!-- -->
+
+                    <td>{{asset.site}}</td>
+
+                    <td>{{asset.manufacturer}}</td>
+
+                    <td>
+
+                        <span class="badge"
+                              ng-class="asset.statusClass">
+
+                            {{asset.status}}
+
+                        </span>
+
+                    </td>
+
+                    <td>{{asset.eol}}</td>
+
+                    <td>{{asset.issues}}</td>
+
+                    <td>{{asset.maintenance}}</td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="load-more" ng-if="!c.noMore">
+
+        <button ng-click="c.loadMore()">
+            Load More
+        </button>
+
+    </div>
+
+</div>]]></template>
+    </sp_widget>
+</record_update>

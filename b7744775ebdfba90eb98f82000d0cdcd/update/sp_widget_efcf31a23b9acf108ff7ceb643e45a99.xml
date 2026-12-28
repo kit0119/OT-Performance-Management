@@ -1,0 +1,456 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller=function($scope, $timeout) {
+  function renderCharts() {
+    if (!window.d3 || !$scope.data || !$scope.data.blocks)
+      return;
+
+    $scope.data.blocks.forEach(function(block, index) {
+      var host = d3.select('#donut_' + index);
+      host.selectAll('*').remove();
+
+      var size = 120;
+      var radius = 40;
+      var thickness = 13;
+      var pct = Number(block.ole || 0);
+      var colors = d3.scaleLinear()
+        .domain([0, 50, 75, 100])
+        .range(['#ff4d4d', '#ffb02e', '#ffd81a', '#27e83c'])
+        .clamp(true);
+
+      var svg = host.append('svg')
+        .attr('width', size)
+        .attr('height', size)
+        .attr('viewBox', '0 0 120 120');
+
+      var g = svg.append('g').attr('transform', 'translate(60,60)');
+
+      var bgArc = d3.arc()
+        .innerRadius(radius - thickness)
+        .outerRadius(radius)
+        .startAngle(0)
+        .endAngle(2 * Math.PI);
+
+      var valArc = d3.arc()
+        .innerRadius(radius - thickness)
+        .outerRadius(radius)
+        .startAngle(0)
+        .endAngle(2 * Math.PI * (pct / 100));
+
+      g.append('path').attr('d', bgArc()).attr('fill', '#dadada');
+      g.append('path').attr('d', valArc()).attr('fill', colors(pct));
+      g.append('circle').attr('r', radius - thickness - 5).attr('fill', '#0b0b0b');
+
+      g.append('text')
+        .attr('text-anchor', 'middle')
+        .attr('dominant-baseline', 'middle')
+        .attr('fill', '#ffffff')
+        .style('font-size', '22px')
+        .style('font-weight', '700')
+        .text(pct + '%');
+    });
+  }
+
+  function loadD3() {
+    if (window.d3) {
+      $timeout(renderCharts, 0);
+      return;
+    }
+    var s = document.createElement('script');
+    s.src = 'https://d3js.org/d3.v7.min.js';
+    s.onload = function() { $timeout(renderCharts, 0); };
+    document.head.appendChild(s);
+  }
+
+  $scope.$watchCollection('data.blocks', function() {
+    $timeout(loadD3, 0);
+  });
+
+  loadD3();
+}]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.lep-widget {&#13;
+  background: #000;&#13;
+  padding: 10px;&#13;
+  color: #fff;&#13;
+  font-family: Arial, Helvetica, sans-serif;&#13;
+}&#13;
+&#13;
+.lep-grid {&#13;
+  display: grid;&#13;
+  grid-template-columns: repeat(4, minmax(260px, 1fr));&#13;
+  gap: 12px;&#13;
+}&#13;
+&#13;
+.lep-panel {&#13;
+  border: 2px solid #5e5e5e;&#13;
+  background: #050505;&#13;
+  padding: 8px;&#13;
+}&#13;
+&#13;
+.lep-panel-header {&#13;
+  text-align: center;&#13;
+  font-weight: 700;&#13;
+  color: #fffb5c;&#13;
+  border: 1px solid #5e5e5e;&#13;
+  margin-bottom: 8px;&#13;
+  padding: 4px 6px;&#13;
+  background: linear-gradient(180deg, #111 0%, #000 100%);&#13;
+}&#13;
+&#13;
+.lep-top-row {&#13;
+  display: grid;&#13;
+  grid-template-columns: 1fr 1.35fr;&#13;
+  gap: 10px;&#13;
+  align-items: stretch;&#13;
+}&#13;
+&#13;
+.lep-card {&#13;
+  background: #111;&#13;
+  border: 1px solid #4c4c4c;&#13;
+  padding: 8px;&#13;
+  min-height: 215px;&#13;
+}&#13;
+&#13;
+.lep-donut-card { display: flex; flex-direction: column; align-items: center; }&#13;
+.lep-badge {&#13;
+  width: 100%;&#13;
+  text-align: center;&#13;
+  background: #fff300;&#13;
+  color: #000;&#13;
+  font-weight: 800;&#13;
+  padding: 2px 6px;&#13;
+  margin-bottom: 10px;&#13;
+}&#13;
+&#13;
+.lep-donut-host { width: 120px; height: 120px; margin-top: 4px; }&#13;
+.lep-summary-title { text-align: center; color: #2de24d; font-weight: 700; margin-bottom: 2px; }&#13;
+.lep-summary-subtitle { text-align: center; color: #2de24d; font-weight: 700; margin-bottom: 8px; }&#13;
+&#13;
+.lep-metric { margin-bottom: 10px; }&#13;
+.lep-metric-row {&#13;
+  display: flex; justify-content: space-between; gap: 8px;&#13;
+  font-size: 12px; font-weight: 700; margin-bottom: 4px;&#13;
+}&#13;
+.lep-bar {&#13;
+  height: 16px; background: #ececec; border-radius: 2px; overflow: hidden; border: 1px solid #999;&#13;
+}&#13;
+.lep-bar span { display: block; height: 100%; }&#13;
+&#13;
+.lep-table-wrap { margin-top: 8px; overflow-x: auto; }&#13;
+.lep-table {&#13;
+  width: 100%; border-collapse: collapse; font-size: 10px; table-layout: fixed;&#13;
+}&#13;
+.lep-table th, .lep-table td {&#13;
+  border: 1px solid #6a6a6a; padding: 4px 3px; text-align: center; white-space: nowrap;&#13;
+}&#13;
+.lep-table th {&#13;
+  background: #111; color: #fff; font-weight: 700;&#13;
+}&#13;
+.lep-table td {&#13;
+  background: #000; color: #fff; font-weight: 700;&#13;
+}&#13;
+&#13;
+@media (max-width: 1600px) {&#13;
+  .lep-grid { grid-template-columns: repeat(2, minmax(260px, 1fr)); }&#13;
+}&#13;
+&#13;
+@media (max-width: 900px) {&#13;
+  .lep-grid, .lep-top-row { grid-template-columns: 1fr; }&#13;
+}&#13;
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id/>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>OEE Dashboard</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  data.blocks = [
+    {
+      title: 'LEPU Gasoline Block Line',
+      oleLabel: 'OLE: 49%',
+      ole: 49,
+      ringColor: '#ffb02e',
+      metrics: [
+        { name: 'Availability', value: 85, color: '#27e83c' },
+        { name: 'Performance', value: 43, color: '#ff6b4a' },
+        { name: 'Quality', value: 99, color: '#27e83c' }
+      ],
+      table: {
+        headers: ['TARGET', 'SETUP', 'CUM. OUTPUT', 'ACTUAL OUTPUT', 'PROD. LOSS', 'OEE LOSS'],
+        rows: [
+          ['154', '182', '176', '160', '16', '17']
+        ]
+      }
+    },
+    {
+      title: 'LEPU Diesel Block Line',
+      oleLabel: 'OLE: 49%',
+      ole: 49,
+      ringColor: '#ff6b4a',
+      metrics: [
+        { name: 'Availability', value: 95, color: '#27e83c' },
+        { name: 'Performance', value: 78, color: '#ffd400' },
+        { name: 'Quality', value: 100, color: '#27e83c' }
+      ],
+      table: {
+        headers: ['TARGET', 'SETUP', 'CUM. OUTPUT', 'ACTUAL OUTPUT', 'PROD. LOSS', 'OEE LOSS'],
+        rows: [
+          ['195', '144', '143', '106', '37', '148']
+        ]
+      }
+    },
+    {
+      title: 'LEPU Gasoline Head Line',
+      oleLabel: 'OLE: 74%',
+      ole: 74,
+      ringColor: '#ffd81a',
+      metrics: [
+        { name: 'Availability', value: 95, color: '#27e83c' },
+        { name: 'Performance', value: 80, color: '#ffd400' },
+        { name: 'Quality', value: 98, color: '#27e83c' }
+      ],
+      table: {
+        headers: ['TARGET', 'SETUP', 'CUM. OUTPUT', 'ACTUAL OUTPUT', 'PROD. LOSS', 'OEE LOSS'],
+        rows: [
+          ['174', '142', '161', '115', '46', '12']
+        ]
+      }
+    },
+    {
+      title: 'LEPU Multi-model Head Line',
+      oleLabel: 'OLE: 78%',
+      ole: 78,
+      ringColor: '#ffd81a',
+      metrics: [
+        { name: 'Availability', value: 95, color: '#27e83c' },
+        { name: 'Performance', value: 91, color: '#27e83c' },
+        { name: 'Quality', value: 99, color: '#27e83c' }
+      ],
+      table: {
+        headers: ['TARGET', 'SETUP', 'CUM. OUTPUT', 'ACTUAL OUTPUT', 'PROD. LOSS', 'OEE LOSS'],
+        rows: [
+          ['183', '154', '153', '121', '32', '103']
+        ]
+      }
+    },
+    {
+      title: 'GBL : SHIFT A',
+      oleLabel: 'OLE: 9%',
+      ole: 9,
+      ringColor: '#ff6b4a',
+      metrics: [
+        { name: 'Availability', value: 94, color: '#27e83c' },
+        { name: 'Performance', value: 10, color: '#ff6b4a' },
+        { name: 'Quality', value: 100, color: '#27e83c' }
+      ],
+      table: {
+        headers: ['TARGET', 'SETUP', 'CUM. OUTPUT', 'ACTUAL OUTPUT', 'PROD. LOSS', 'OEE LOSS'],
+        rows: [
+          ['154', '182', '176', '16', '160', '173']
+        ]
+      }
+    },
+    {
+      title: 'DBL : SHIFT A',
+      oleLabel: 'OLE: 74%',
+      ole: 74,
+      ringColor: '#ffd400',
+      metrics: [
+        { name: 'Availability', value: 95, color: '#27e83c' },
+        { name: 'Performance', value: 78, color: '#ffd400' },
+        { name: 'Quality', value: 100, color: '#27e83c' }
+      ],
+      table: {
+        headers: ['TARGET', 'SETUP', 'CUM. OUTPUT', 'ACTUAL OUTPUT', 'PROD. LOSS', 'OEE LOSS'],
+        rows: [
+          ['195', '144', '143', '106', '37', '144']
+        ]
+      }
+    },
+    {
+      title: 'GHL : SHIFT A',
+      oleLabel: 'OLE: 70%',
+      ole: 70,
+      ringColor: '#ffd400',
+      metrics: [
+        { name: 'Availability', value: 96, color: '#27e83c' },
+        { name: 'Performance', value: 75, color: '#ffd400' },
+        { name: 'Quality', value: 97, color: '#27e83c' }
+      ],
+      table: {
+        headers: ['TARGET', 'SETUP', 'CUM. OUTPUT', 'ACTUAL OUTPUT', 'PROD. LOSS', 'OEE LOSS'],
+        rows: [
+          ['174', '142', '161', '115', '46', '120']
+        ]
+      }
+    },
+    {
+      title: 'MMHL : SHIFT A',
+      oleLabel: 'OLE: 77%',
+      ole: 77,
+      ringColor: '#ffd400',
+      metrics: [
+        { name: 'Availability', value: 95, color: '#27e83c' },
+        { name: 'Performance', value: 82, color: '#ffd400' },
+        { name: 'Quality', value: 98, color: '#27e83c' }
+      ],
+      table: {
+        headers: ['TARGET', 'SETUP', 'CUM. OUTPUT', 'ACTUAL OUTPUT', 'PROD. LOSS', 'OEE LOSS'],
+        rows: [
+          ['181', '154', '153', '121', '32', '106']
+        ]
+      }
+    },
+    {
+      title: 'GBL : SHIFT B',
+      oleLabel: 'OLE: 56%',
+      ole: 56,
+      ringColor: '#ffd400',
+      metrics: [
+        { name: 'Availability', value: 76, color: '#ffd400' },
+        { name: 'Performance', value: 75, color: '#ffd400' },
+        { name: 'Quality', value: 98, color: '#27e83c' }
+      ],
+      table: {
+        headers: ['TARGET', 'SETUP', 'CUM. OUTPUT', 'ACTUAL OUTPUT', 'PROD. LOSS', 'OEE LOSS'],
+        rows: [
+          ['154', '162', '155', '111', '44', '112']
+        ]
+      }
+    },
+    {
+      title: 'DBL : SHIFT B',
+      oleLabel: 'OLE: 72%',
+      ole: 72,
+      ringColor: '#ffd400',
+      metrics: [
+        { name: 'Availability', value: 95, color: '#27e83c' },
+        { name: 'Performance', value: 77, color: '#ffd400' },
+        { name: 'Quality', value: 99, color: '#27e83c' }
+      ],
+      table: {
+        headers: ['TARGET', 'SETUP', 'CUM. OUTPUT', 'ACTUAL OUTPUT', 'PROD. LOSS', 'OEE LOSS'],
+        rows: [
+          ['195', '144', '143', '106', '37', '122']
+        ]
+      }
+    },
+    {
+      title: 'GHL : SHIFT B',
+      oleLabel: 'OLE: 79%',
+      ole: 79,
+      ringColor: '#ffd400',
+      metrics: [
+        { name: 'Availability', value: 94, color: '#27e83c' },
+        { name: 'Performance', value: 85, color: '#27e83c' },
+        { name: 'Quality', value: 99, color: '#27e83c' }
+      ],
+      table: {
+        headers: ['TARGET', 'SETUP', 'CUM. OUTPUT', 'ACTUAL OUTPUT', 'PROD. LOSS', 'OEE LOSS'],
+        rows: [
+          ['174', '162', '161', '115', '46', '110']
+        ]
+      }
+    },
+    {
+      title: 'MMHL : SHIFT B',
+      oleLabel: 'OLE: 93%',
+      ole: 93,
+      ringColor: '#27e83c',
+      metrics: [
+        { name: 'Availability', value: 94, color: '#27e83c' },
+        { name: 'Performance', value: 100, color: '#27e83c' },
+        { name: 'Quality', value: 99, color: '#27e83c' }
+      ],
+      table: {
+        headers: ['TARGET', 'SETUP', 'CUM. OUTPUT', 'ACTUAL OUTPUT', 'PROD. LOSS', 'OEE LOSS'],
+        rows: [
+          ['181', '154', '153', '121', '32', '83']
+        ]
+      }
+    },
+	{
+      title: 'MMHL : SHIFT c',
+      oleLabel: 'OLE: 93%',
+      ole: 93,
+      ringColor: '#27e83c',
+      metrics: [
+        { name: 'Availability', value: 94, color: '#27e83c' },
+        { name: 'Performance', value: 100, color: '#27e83c' },
+        { name: 'Quality', value: 99, color: '#27e83c' }
+      ],
+      table: {
+        headers: ['TARGET', 'SETUP', 'CUM. OUTPUT', 'ACTUAL OUTPUT', 'PROD. LOSS', 'OEE LOSS'],
+        rows: [
+          ['181', '154', '153', '121', '32', '83']
+        ]
+      }
+    }
+  ];
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-07-28 13:17:38</sys_created_on>
+        <sys_id>efcf31a23b9acf108ff7ceb643e45a99</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>OEE Dashboard</sys_name>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name>sp_widget_efcf31a23b9acf108ff7ceb643e45a99</sys_update_name>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-07-28 13:17:38</sys_updated_on>
+        <template><![CDATA[<div class="lep-widget">
+  <div class="lep-grid">
+    <div class="lep-panel" ng-repeat="block in data.blocks track by $index">
+      <div class="lep-panel-header">{{::block.title}}</div>
+      <div class="lep-top-row">
+        <div class="lep-card lep-donut-card">
+          <div class="lep-badge">{{::block.oleLabel}}</div>
+          <div class="lep-donut-host" id="donut_{{$index}}"></div>
+        </div>
+        <div class="lep-card lep-summary-card">
+          <div class="lep-summary-title">Average Daywise</div>
+          <div class="lep-summary-subtitle">{{::block.title}} OLE</div>
+          <div class="lep-metrics">
+            <div class="lep-metric" ng-repeat="m in block.metrics track by $index">
+              <div class="lep-metric-row">
+                <span>{{::m.name}}</span><span>{{::m.value}}%</span>
+              </div>
+              <div class="lep-bar"><span ng-style="{'width': m.value + '%', 'background': m.color}"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="lep-table-wrap">
+        <table class="lep-table">
+          <thead>
+            <tr>
+              <th ng-repeat="h in block.table.headers track by $index">{{::h}}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="row in block.table.rows track by $index">
+              <td ng-repeat="cell in row track by $index">{{::cell}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>]]></template>
+    </sp_widget>
+</record_update>

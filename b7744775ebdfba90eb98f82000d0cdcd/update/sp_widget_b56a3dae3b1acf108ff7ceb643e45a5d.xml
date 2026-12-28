@@ -1,0 +1,547 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller=function($scope, $element) {
+  var c = this;
+  
+  c.goBack = function() {
+    window.history.back();
+  };
+}]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.dashboard-wrapper {&#13;
+  background-color: #0b0f19;&#13;
+  min-height: 100vh;&#13;
+  padding: 20px;&#13;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;&#13;
+  color: #e2e8f0;&#13;
+}&#13;
+&#13;
+.header-bar {&#13;
+  display: flex;&#13;
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);&#13;
+  color: #ffffff;&#13;
+  border: 1px solid #334155;&#13;
+  height: 60px;&#13;
+  align-items: center;&#13;
+  border-radius: 6px;&#13;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);&#13;
+}&#13;
+&#13;
+.title-box {&#13;
+  width: 70%;&#13;
+  text-align: left;&#13;
+  font-weight: 600;&#13;
+  font-size: 18px;&#13;
+  letter-spacing: 0.5px;&#13;
+  padding-left: 20px;&#13;
+  color: #f8fafc;&#13;
+}&#13;
+&#13;
+.date-box {&#13;
+  width: 30%;&#13;
+  border-left: 1px solid #334155;&#13;
+  font-size: 12px;&#13;
+  padding-left: 20px;&#13;
+  color: #cbd5e1;&#13;
+}&#13;
+&#13;
+.date-lbl {&#13;
+  color: #64748b;&#13;
+  font-weight: 600;&#13;
+}&#13;
+&#13;
+.action-bar {&#13;
+  margin: 20px 0;&#13;
+}&#13;
+&#13;
+.btn-back {&#13;
+  background-color: #d97706; &#13;
+  color: #ffffff;&#13;
+  border: none;&#13;
+  font-weight: 600;&#13;
+  padding: 8px 24px;&#13;
+  font-size: 13px;&#13;
+  cursor: pointer;&#13;
+  border-radius: 4px;&#13;
+  transition: all 0.2s ease;&#13;
+  box-shadow: 0 2px 8px rgba(217, 119, 6, 0.3);&#13;
+}&#13;
+&#13;
+.btn-back:hover {&#13;
+  background-color: #b45309;&#13;
+  transform: translateY(-1px);&#13;
+  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.4);&#13;
+}&#13;
+&#13;
+.graph-panel {&#13;
+  border: 1px solid #1e293b;&#13;
+  border-radius: 8px;&#13;
+  padding: 30px 25px 150px 25px; &#13;
+  background: linear-gradient(180deg, #111827 0%, #030712 100%);&#13;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);&#13;
+  position: relative;&#13;
+}&#13;
+&#13;
+.machine-title {&#13;
+  text-align: center;&#13;
+  font-weight: 500;&#13;
+  font-size: 15px;&#13;
+  margin-bottom: 50px;&#13;
+  color: #94a3b8;&#13;
+}&#13;
+&#13;
+.panel-tag {&#13;
+  background-color: #1e293b;&#13;
+  color: #38bdf8;&#13;
+  padding: 2px 8px;&#13;
+  font-size: 11px;&#13;
+  font-weight: 600;&#13;
+  border-radius: 3px;&#13;
+  margin-right: 10px;&#13;
+}&#13;
+&#13;
+.highlight-text {&#13;
+  color: #ffffff;&#13;
+  font-weight: 600;&#13;
+}&#13;
+&#13;
+.chart-viewport {&#13;
+  display: flex;&#13;
+  height: 350px; &#13;
+  position: relative;&#13;
+}&#13;
+&#13;
+.y-axis-container {&#13;
+  display: flex;&#13;
+  width: 80px;&#13;
+}&#13;
+&#13;
+.y-axis-title {&#13;
+  writing-mode: vertical-rl;&#13;
+  transform: rotate(180deg);&#13;
+  font-weight: 600;&#13;
+  font-size: 12px;&#13;
+  text-align: center;&#13;
+  margin-right: 15px;&#13;
+  color: #64748b;&#13;
+  letter-spacing: 1px;&#13;
+}&#13;
+&#13;
+.y-axis-ticks {&#13;
+  display: flex;&#13;
+  flex-direction: column;&#13;
+  justify-content: space-between;&#13;
+  align-items: flex-end;&#13;
+  padding-right: 15px;&#13;
+  border-right: 1px solid #334155; &#13;
+  font-weight: 600;&#13;
+  font-size: 13px;&#13;
+  color: #64748b;&#13;
+}&#13;
+&#13;
+.chart-bars-area {&#13;
+  display: flex;&#13;
+  flex: 1;&#13;
+  justify-content: space-around;&#13;
+  align-items: flex-end;&#13;
+  border-bottom: 2px solid #475569; &#13;
+  position: relative;&#13;
+  padding-left: 20px;&#13;
+  perspective: 800px;&#13;
+}&#13;
+&#13;
+.grid-line {&#13;
+  position: absolute;&#13;
+  left: 0;&#13;
+  right: 0;&#13;
+  border-top: 1px dashed rgba(71, 85, 105, 0.3);&#13;
+  z-index: 1;&#13;
+  pointer-events: none;&#13;
+}&#13;
+.line-20 { top: 0%; }&#13;
+.line-15 { top: 25%; }&#13;
+.line-10 { top: 50%; }&#13;
+.line-5  { top: 75%; }&#13;
+&#13;
+.bar-column {&#13;
+  display: flex;&#13;
+  flex-direction: column;&#13;
+  align-items: center;&#13;
+  width: 100%;&#13;
+  height: 100%;&#13;
+  position: relative;&#13;
+  justify-content: flex-end;&#13;
+  z-index: 2;&#13;
+}&#13;
+&#13;
+.bar-track {&#13;
+  width: 40px; &#13;
+  height: 100%;&#13;
+  display: flex;&#13;
+  flex-direction: column;&#13;
+  justify-content: flex-end;&#13;
+  position: relative;&#13;
+}&#13;
+&#13;
+&#13;
+.bar-3d-box {&#13;
+  position: relative;&#13;
+  width: 24px;&#13;
+  transform-style: preserve-3d;&#13;
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);&#13;
+  margin: 0 auto;&#13;
+}&#13;
+&#13;
+.cube-face {&#13;
+  position: absolute;&#13;
+  bottom: 0;&#13;
+  left: 0;&#13;
+  height: 100%;&#13;
+  width: 100%;&#13;
+}&#13;
+&#13;
+&#13;
+.face-front {&#13;
+  background: linear-gradient(to top, #1d4ed8, #3b82f6);&#13;
+  transform: translateZ(6px);&#13;
+  border-radius: 2px 2px 0 0;&#13;
+}&#13;
+&#13;
+&#13;
+.face-side {&#13;
+  width: 12px;&#13;
+  background: linear-gradient(to top, #1e40af, #1d4ed8);&#13;
+  transform: rotateY(90deg) translateZ(18px);&#13;
+  transform-origin: right center;&#13;
+}&#13;
+&#13;
+.face-top {&#13;
+  height: 12px;&#13;
+  width: 24px;&#13;
+  background: #60a5fa;&#13;
+  top: -12px;&#13;
+  transform: rotateX(90deg) translateZ(6px);&#13;
+  transform-origin: center bottom;&#13;
+}&#13;
+&#13;
+.bar-3d-box:hover {&#13;
+  transform: translateZ(10px) scale(1.05);&#13;
+  filter: brightness(1.15);&#13;
+}&#13;
+&#13;
+.bar-value-label {&#13;
+  position: absolute;&#13;
+  top: -32px; &#13;
+  left: 50%;&#13;
+  transform: translateX(-50%) translateZ(10px);&#13;
+  color: #ffffff;&#13;
+  font-weight: 700;&#13;
+  font-size: 13px;&#13;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.8);&#13;
+}&#13;
+&#13;
+&#13;
+.drilldown-card {&#13;
+  position: absolute;&#13;
+  left: 42px; &#13;
+  bottom: 10px;&#13;
+  width: 220px;&#13;
+  background: rgba(15, 23, 42, 0.95); &#13;
+  border: 1px solid #334155;&#13;
+  border-radius: 6px;&#13;
+  padding: 12px;&#13;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);&#13;
+  z-index: 999;&#13;
+  text-align: left;&#13;
+  pointer-events: none;&#13;
+  transform: translateX(10px) translateZ(20px);&#13;
+  &#13;
+  opacity: 0;&#13;
+  visibility: hidden;&#13;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;&#13;
+}&#13;
+&#13;
+.bar-3d-box:hover .drilldown-card {&#13;
+  opacity: 1;&#13;
+  visibility: visible;&#13;
+  transform: translateX(0) translateZ(20px);&#13;
+}&#13;
+&#13;
+.tooltip-arrow {&#13;
+  position: absolute;&#13;
+  left: -6px;&#13;
+  top: 45%;&#13;
+  width: 0;&#13;
+  height: 0;&#13;
+  border-top: 6px solid transparent;&#13;
+  border-bottom: 6px solid transparent;&#13;
+  border-right: 6px solid #334155;&#13;
+}&#13;
+&#13;
+.micro-chart-box {&#13;
+  display: flex;&#13;
+  height: 40px;&#13;
+  background: rgba(0, 0, 0, 0.3);&#13;
+  border: 1px solid #1e293b;&#13;
+  border-radius: 4px;&#13;
+  margin-bottom: 10px;&#13;
+  align-items: flex-end;&#13;
+  justify-content: space-around;&#13;
+  padding: 4px;&#13;
+}&#13;
+&#13;
+.micro-bar {&#13;
+  width: 14%;&#13;
+  background: #334155;&#13;
+  border-radius: 1px 1px 0 0;&#13;
+}&#13;
+&#13;
+.micro-bar.active {&#13;
+  background: #38bdf8;&#13;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.6);&#13;
+}&#13;
+&#13;
+.meta-row {&#13;
+  font-size: 11px;&#13;
+  line-height: 1.6;&#13;
+  margin-bottom: 3px;&#13;
+}&#13;
+&#13;
+.meta-lbl {&#13;
+  color: #64748b;&#13;
+  font-weight: 600;&#13;
+}&#13;
+&#13;
+.meta-txt {&#13;
+  color: #f1f5f9;&#13;
+  font-weight: 600;&#13;
+  margin-left: 4px;&#13;
+}&#13;
+&#13;
+.highlight-blue {&#13;
+  color: #38bdf8;&#13;
+}&#13;
+&#13;
+.text-teal {&#13;
+  color: #2dd4bf;&#13;
+}&#13;
+&#13;
+.x-axis-label-wrapper {&#13;
+  position: absolute;&#13;
+  bottom: -15px;      &#13;
+  left: 50%;        &#13;
+  transform: rotate(-45deg); &#13;
+  transform-origin: right top; &#13;
+  width: 140px;&#13;
+  white-space: nowrap;&#13;
+  text-align: right;   &#13;
+  margin-left: -145px; &#13;
+}&#13;
+&#13;
+.x-axis-text {&#13;
+  font-size: 10px;&#13;
+  font-weight: 500;&#13;
+  color: #94a3b8;&#13;
+  display: inline-block;&#13;
+  padding-right: 8px; &#13;
+  transition: color 0.2s;&#13;
+}&#13;
+&#13;
+.bar-column:hover .x-axis-text {&#13;
+  color: #ffffff;&#13;
+}&#13;
+&#13;
+.no-data {&#13;
+  text-align: center;&#13;
+  padding: 60px;&#13;
+}&#13;
+&#13;
+.no-data-msg {&#13;
+  color: #64748b;&#13;
+  font-style: italic;&#13;
+  font-size: 14px;&#13;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>true</has_preview>
+        <id/>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>Drill Down</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+    var targetTable = 'x_aenpl_ot_perfo_0_ot_oee_drill_down'; 
+    var machineName = 'DHL_OP030_IM_WASHING'; 
+	var shift = 'A';
+    
+    data.fromDate = "07/15/2026 06:30 AM"; 
+    data.toDate = "07/16/2026 06:30 AM";
+    
+    data.chartData = [];
+    data.yAxisTicks = [];
+    data.hasData = false;
+
+    var gr = new GlideRecord(targetTable);
+    gr.addQuery('machine_name.name', machineName); 
+	gr.addQuery('shift', shift);
+    gr.query();
+
+    if (gr.next()) {
+        data.hasData = true;
+        data.machineName = gr.getDisplayValue('machine_name') || machineName;
+        
+        var fieldsToChart = [
+            'speed_loss', 'rework_loss', 'minor_stoppage_loss', 
+            'management_loss', "tool_change_loss", "total_loss","machine_connectivity_loss","shutdown_loss","operating_loss", "breakdown_loss", "startup_loss"
+
+        ]; 
+
+        var maxVal = 0;
+        var rawValues = [];
+        
+        fieldsToChart.forEach(function(fieldName) {
+            var val = parseFloat(gr.getValue(fieldName)) || 0;
+            rawValues.push(val);
+            if (val > maxVal) {
+                maxVal = val; 
+            }
+        });
+
+        var dataCeiling = Math.max(maxVal, 20);
+        
+        var roundingFactor = 5;
+        if (dataCeiling > 1000) {
+            roundingFactor = 100;
+        } else if (dataCeiling > 100) {
+            roundingFactor = 25;
+        }
+        
+        data.maxScaleValue = Math.ceil(dataCeiling / roundingFactor) * roundingFactor; 
+
+        var step = data.maxScaleValue / 4;
+        for (var i = 4; i >= 0; i--) {
+            data.yAxisTicks.push(Math.round(step * i));
+        }
+
+        fieldsToChart.forEach(function(fieldName, idx) {
+            var rawLabel = gr.getElement(fieldName).getLabel().toUpperCase();
+            var fieldValue = rawValues[idx]; 
+            
+            var heightPercentage = (fieldValue / data.maxScaleValue) * 100;
+
+            var minRange = (fieldValue > 0) ? (fieldValue - 0.2).toFixed(1) : "0.0";
+            var maxRange = (fieldValue > 0) ? (fieldValue + 0.2).toFixed(1) : "0.0";
+
+            data.chartData.push({
+                label: rawLabel,
+                value: fieldValue,
+                height: heightPercentage + '%',
+                durationRange: minRange + ' - ' + maxRange + ' Mins'
+            });
+        });
+    }
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-07-28 12:54:59</sys_created_on>
+        <sys_id>b56a3dae3b1acf108ff7ceb643e45a5d</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>Drill Down</sys_name>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name>sp_widget_b56a3dae3b1acf108ff7ceb643e45a5d</sys_update_name>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-08-06 09:45:21</sys_updated_on>
+        <template><![CDATA[<div class="dashboard-wrapper">
+  
+  <div class="header-bar">
+    <div class="title-box">
+      LOSS CATEGORY VS LOSS TIME (MINS)
+    </div>
+    <div class="date-box">
+      <div><span class="date-lbl">From :</span> {{data.fromDate}}</div>
+      <div><span class="date-lbl">To :</span> {{data.toDate}}</div>
+    </div>
+  </div>
+
+  <div class="action-bar">
+    <button class="btn-back" ng-click="c.goBack()">
+      <span class="glyphicon glyphicon-arrow-left"></span> BACK
+    </button>
+  </div>
+
+  <div class="graph-panel" ng-if="data.hasData">
+    <div class="machine-title">
+      <span class="panel-tag"></span> MACHINE/LINE NAME : <span class="highlight-text">{{data.machineName}}</span>
+    </div>
+    
+    <div class="chart-viewport">
+      
+      <div class="y-axis-container">
+        <div class="y-axis-title">LOSSES (MINS)</div>
+        <div class="y-axis-ticks">
+          <span ng-repeat="tick in data.yAxisTicks">{{tick}}</span>
+        </div>
+      </div>
+      
+      <div class="chart-bars-area">
+        
+        <div class="grid-line" style="top: 0%;"></div>
+        <div class="grid-line" style="top: 25%;"></div>
+        <div class="grid-line" style="top: 50%;"></div>
+        <div class="grid-line" style="top: 75%;"></div>
+        
+        <div class="bar-column" ng-repeat="item in data.chartData" style="position: relative; display: flex; flex-direction: column; align-items: center;">
+          <div class="bar-track">
+            
+            <div class="bar-3d-box" ng-style="{'height': item.height}">
+              <span class="bar-value-label">{{item.value}}</span>
+              
+              <div class="cube-face face-front"></div>
+              <div class="cube-face face-side"></div>
+              <div class="cube-face face-top"></div>
+              
+              <div class="drilldown-card">
+                <div class="tooltip-arrow"></div>
+                
+                <div class="micro-chart-box">
+                  <div class="micro-bar" style="height: 25%;"></div>
+                  <div class="micro-bar active" ng-style="{'height': item.height}"></div>
+                  <div class="micro-bar" style="height: 45%;"></div>
+                </div>
+                
+                <div class="meta-row"><span class="meta-lbl">CATEGORY:</span> <span class="meta-txt">{{item.label}}</span></div>
+                <div class="meta-row"><span class="meta-lbl">VALUE:</span> <span class="meta-txt highlight-blue">{{item.value}} Mins</span></div>
+                <div class="meta-row"><span class="meta-lbl">DURATION:</span> <span class="meta-txt text-teal">{{item.durationRange}}</span></div>
+              </div>
+              
+            </div>
+          </div>
+          
+          <div class="x-axis-label-wrapper">
+            <span class="x-axis-text">{{item.label}}</span>
+          </div>
+        </div>
+        
+      </div>
+      
+    </div>
+  </div>
+  
+  <div class="graph-panel no-data" ng-if="!data.hasData">
+    <div class="no-data-msg">No machine loss historical records found.</div>
+  </div>
+
+</div>]]></template>
+    </sp_widget>
+</record_update>

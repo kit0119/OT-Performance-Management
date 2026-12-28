@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sysauto_script">
+    <sysauto_script action="INSERT_OR_UPDATE">
+        <active>false</active>
+        <advanced>true</advanced>
+        <business_calendar/>
+        <condition/>
+        <conditional>false</conditional>
+        <entered_run_end/>
+        <entered_run_start/>
+        <entered_time>1970-01-01 00:00:00</entered_time>
+        <max_drift/>
+        <name>Populate Random Actual Value On Robot Tip Tracker</name>
+        <offset/>
+        <offset_type>0</offset_type>
+        <repeat_every/>
+        <run_as display_value="Kunal Kumar">8a518f1deb0ff210eb98f82000d0cd2b</run_as>
+        <run_as_tz/>
+        <run_dayofmonth>1</run_dayofmonth>
+        <run_dayofweek>1</run_dayofweek>
+        <run_daysofweek/>
+        <run_end/>
+        <run_month>1</run_month>
+        <run_period>1970-01-01 00:01:00</run_period>
+        <run_start>2026-05-05 12:47:41</run_start>
+        <run_time>1970-01-01 08:01:00</run_time>
+        <run_type>periodically</run_type>
+        <run_weekinmonth>1</run_weekinmonth>
+        <script><![CDATA[var gr = new GlideRecord('x_aenpl_ot_perfo_0_robot_tip_trackers');
+gr.query();
+
+while (gr.next()) {
+	var redMax = parseInt(gr.getValue('threshold_count'));
+	if (redMax) { 
+	var randomValue = Math.floor(Math.random() * (redMax + 1));
+
+	gr.setValue('actual_value', randomValue);
+	gr.update();
+	}
+}
+]]></script>
+        <sys_class_name>sysauto_script</sys_class_name>
+        <sys_created_by>Kunal.K</sys_created_by>
+        <sys_created_on>2026-05-05 13:11:11</sys_created_on>
+        <sys_id>e2939defeb24c390eb98f82000d0cd45</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_name>Populate Random Actual Value On Robot Tip Tracker</sys_name>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name>sysauto_script_e2939defeb24c390eb98f82000d0cd45</sys_update_name>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-05-06 07:02:11</sys_updated_on>
+        <time_zone/>
+        <upgrade_safe>false</upgrade_safe>
+    </sysauto_script>
+</record_update>

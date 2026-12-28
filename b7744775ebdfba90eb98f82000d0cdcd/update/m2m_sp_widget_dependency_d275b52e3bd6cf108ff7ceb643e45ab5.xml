@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="m2m_sp_widget_dependency">
+    <m2m_sp_widget_dependency action="INSERT_OR_UPDATE">
+        <sp_dependency display_value="js">df65392e3bd6cf108ff7ceb643e45a60</sp_dependency>
+        <sp_widget display_value="production">f22575ea3bd6cf108ff7ceb643e45a58</sp_widget>
+        <sys_class_name>m2m_sp_widget_dependency</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-07-28 12:31:37</sys_created_on>
+        <sys_id>d275b52e3bd6cf108ff7ceb643e45ab5</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>js.production</sys_name>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name>m2m_sp_widget_dependency_d275b52e3bd6cf108ff7ceb643e45ab5</sys_update_name>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-07-28 12:31:37</sys_updated_on>
+    </m2m_sp_widget_dependency>
+</record_update>

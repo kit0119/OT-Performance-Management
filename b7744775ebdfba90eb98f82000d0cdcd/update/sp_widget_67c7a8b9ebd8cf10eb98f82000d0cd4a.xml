@@ -1,0 +1,354 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller=function($scope) {
+  var c = this;
+
+  c.menu = {};
+  c.view = "oee";
+
+  c.toggle = function(type){
+    c.menu[type] = !c.menu[type];
+  };
+
+  c.setFilter = function(val){
+    c.filter = val;
+    c.menu.filter = false;
+  };
+
+  c.changeView = function(v){
+    c.view = v;
+    drawChart();
+  };
+
+  c.ack = function(alert){
+    alert.ack = true;
+  };
+
+  function drawChart(){
+
+    var data = c.view == 'oee' ? c.data.oee :
+               c.view == 'downtime' ? c.data.downtime :
+               c.data.performance;
+
+    d3.select("#chart").html("");
+
+    var svg = d3.select("#chart")
+      .append("svg")
+      .attr("width", "100%")
+      .attr("height", 250);
+
+    var width = 500;
+    var height = 200;
+
+    var x = d3.scaleBand()
+      .domain(data.map(d => d.label))
+      .range([0, width])
+      .padding(0.3);
+
+    var y = d3.scaleLinear()
+      .domain([0, 100])
+      .range([height, 0]);
+
+    // Gradient
+    var defs = svg.append("defs");
+    var gradient = defs.append("linearGradient")
+      .attr("id", "grad");
+
+    gradient.append("stop").attr("offset", "0%").attr("stop-color", "#00f5a0");
+    gradient.append("stop").attr("offset", "100%").attr("stop-color", "#00d9f5");
+
+    svg.append("g")
+      .selectAll("rect")
+      .data(data)
+      .enter()
+      .append("rect")
+      .attr("x", d => x(d.label))
+      .attr("y", d => y(d.value))
+      .attr("width", x.bandwidth())
+      .attr("height", d => height - y(d.value))
+      .attr("fill", "url(#grad)")
+      .attr("rx", 6);
+
+  }
+
+  drawChart();
+}]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.dashboard {&#13;
+  background:#0b0f1a;&#13;
+  color:#fff;&#13;
+  padding:20px;&#13;
+}&#13;
+&#13;
+.kpi-container {&#13;
+  display:flex;&#13;
+  gap:15px;&#13;
+}&#13;
+&#13;
+.kpi {&#13;
+  background:#111827;&#13;
+  padding:15px;&#13;
+  border-radius:10px;&#13;
+  flex:1;&#13;
+}&#13;
+&#13;
+.kpi.error {&#13;
+  border:1px solid red;&#13;
+}&#13;
+&#13;
+.tabs span {&#13;
+  margin-right:20px;&#13;
+  cursor:pointer;&#13;
+  opacity:0.6;&#13;
+}&#13;
+&#13;
+.tabs .active {&#13;
+  opacity:1;&#13;
+  border-bottom:2px solid #00f5a0;&#13;
+}&#13;
+&#13;
+.main {&#13;
+  display:flex;&#13;
+  gap:20px;&#13;
+}&#13;
+&#13;
+.left { flex:3; }&#13;
+.right { flex:1; }&#13;
+&#13;
+.card {&#13;
+  background:#111827;&#13;
+  padding:15px;&#13;
+  border-radius:10px;&#13;
+  margin-bottom:15px;&#13;
+}&#13;
+&#13;
+.grid {&#13;
+  display:grid;&#13;
+  grid-template-columns:repeat(3,1fr);&#13;
+  gap:10px;&#13;
+}&#13;
+&#13;
+.asset {&#13;
+  padding:10px;&#13;
+  border-radius:10px;&#13;
+  border:1px solid #374151;&#13;
+}&#13;
+&#13;
+.asset.error { border-color:red; }&#13;
+.asset.good { border-color:#00f5a0; }&#13;
+&#13;
+.alert {&#13;
+  padding:10px;&#13;
+  border-radius:8px;&#13;
+  margin-bottom:10px;&#13;
+}&#13;
+&#13;
+.alert.error { background:#3b0d0d; }&#13;
+.alert.warn { background:#3b2f0d; }&#13;
+&#13;
+.bar {&#13;
+  background:#1f2937;&#13;
+  height:6px;&#13;
+  border-radius:4px;&#13;
+}&#13;
+&#13;
+.fill {&#13;
+  background:#00f5a0;&#13;
+  height:6px;&#13;
+  border-radius:4px;&#13;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id/>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>otc</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+
+  data.breadcrumb = "Plant 1 / Sub Assembly / Line 2";
+
+  /* KPI */
+  data.kpis = [
+    {label:"OEE", value:"85%", type:""},
+    {label:"Errors", value:"1", type:"error"},
+    {label:"Uptime", value:"96%", type:""},
+    {label:"Production", value:"1247", type:""}
+  ];
+
+  /*
+  var gr = new GlideRecord('x_machine_kpi');
+  gr.query();
+  while(gr.next()){
+    data.kpis.push({
+      label: gr.name,
+      value: gr.value
+    });
+  }
+  */
+
+  /* MINI KPIs */
+  data.miniKpis = [
+    {label:"Rate", value:"127/hr"},
+    {label:"Quality", value:"96.8%"},
+    {label:"Reject", value:"3.2%"},
+    {label:"Machines", value:"14/16"}
+  ];
+
+  /* CHART DATA */
+  data.oee = [
+    {label:"00", value:60},
+    {label:"01", value:80},
+    {label:"02", value:50},
+    {label:"03", value:90}
+  ];
+
+  data.downtime = [
+    {label:"MC1", value:20},
+    {label:"MC2", value:40},
+    {label:"MC3", value:15}
+  ];
+
+  data.performance = [
+    {label:"Shift1", value:88},
+    {label:"Shift2", value:95}
+  ];
+
+  /*
+  var gr = new GlideRecord('x_oee_table');
+  gr.query();
+  while(gr.next()){
+    data.oee.push({
+      label: gr.hour,
+      value: gr.oee
+    });
+  }
+  */
+
+  /* ASSETS */
+  data.assets = [
+    {name:"Laser MC1", status:"error", duration:"1.8h", qty:55, oee:"75%"},
+    {name:"Milling MC1", status:"good", duration:"4.5h", qty:55, oee:"77%"},
+    {name:"Lathe MC2", status:"good", duration:"1.3h", qty:0, oee:"0%"}
+  ];
+
+  /*
+  var gr = new GlideRecord('cmdb_ci');
+  gr.query();
+  while(gr.next()){
+    data.assets.push({
+      name: gr.name,
+      status: gr.install_status
+    });
+  }
+  */
+
+  /* ALERTS */
+  data.alerts = [
+    {title:"Laser MC1", msg:"Vibration high", type:"error"},
+    {title:"Grinding MC2", msg:"Temp high", type:"warn"}
+  ];
+
+  /* SHIFT */
+  data.shift = [
+    {name:"Current", value:88},
+    {name:"Previous", value:95}
+  ];
+
+  /* QUALITY */
+  data.quality = {
+    passRate: 96.8
+  };
+
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>kamlesh.k</sys_created_by>
+        <sys_created_on>2026-04-17 12:52:52</sys_created_on>
+        <sys_id>67c7a8b9ebd8cf10eb98f82000d0cd4a</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>otc</sys_name>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name>sp_widget_67c7a8b9ebd8cf10eb98f82000d0cd4a</sys_update_name>
+        <sys_updated_by>kamlesh.k</sys_updated_by>
+        <sys_updated_on>2026-04-17 13:01:03</sys_updated_on>
+        <template><![CDATA[<div class="oee-wrapper">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="breadcrumb" ng-bind="c.data.breadcrumb"></div>
+
+    <div class="actions">
+      <button ng-click="c.toggle('date')">Today</button>
+      <div class="dropdown" ng-if="c.menu.date">
+        <div ng-click="c.setDate('Today')">Today</div>
+        <div ng-click="c.setDate('Yesterday')">Yesterday</div>
+        <div ng-click="c.setDate('Week')">Last 7 Days</div>
+      </div>
+
+      <button ng-click="c.toggle('export')">Export</button>
+      <div class="dropdown" ng-if="c.menu.export">
+        <div>PDF</div>
+        <div>Excel</div>
+        <div>CSV</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TITLE -->
+  <h1 class="title">Line OEE</h1>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <span ng-class="{active:c.view=='oee'}" ng-click="c.changeView('oee')">Line OEE</span>
+    <span ng-class="{active:c.view=='downtime'}" ng-click="c.changeView('downtime')">Downtime Analysis</span>
+    <span ng-class="{active:c.view=='performance'}" ng-click="c.changeView('performance')">Performance & OEE</span>
+  </div>
+
+  <!-- MAIN GRID -->
+  <div class="layout">
+
+    <!-- LEFT -->
+    <div class="left">
+
+      <div class="card big">
+        <h3>Production Trend</h3>
+        <div id="chart"></div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT -->
+    <div class="right">
+
+      <div class="card">
+        <h3>Alerts</h3>
+      </div>
+
+      <div class="card">
+        <h3>Shift Performance</h3>
+      </div>
+
+      <div class="card">
+        <h3>Quality</h3>
+        <div class="big-number">{{c.data.quality.passRate}}%</div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>]]></template>
+    </sp_widget>
+</record_update>

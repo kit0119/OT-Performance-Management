@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl_role">
+    <sys_security_acl_role action="INSERT_OR_UPDATE">
+        <sys_class_name>sys_security_acl_role</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-04-22 13:16:06</sys_created_on>
+        <sys_id>407d9a93eb9c4390eb98f82000d0cd54</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_aenpl_ot_perfo_0_ot_oee_shift.x_aenpl_ot_perfo_0.ot_oee_shift_user</sys_name>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_security_acl display_value="x_aenpl_ot_perfo_0_ot_oee_shift">087d9a93eb9c4390eb98f82000d0cd47</sys_security_acl>
+        <sys_update_name>sys_security_acl_role_407d9a93eb9c4390eb98f82000d0cd54</sys_update_name>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-04-22 13:16:06</sys_updated_on>
+        <sys_user_role display_value="x_aenpl_ot_perfo_0.ot_oee_shift_user" name="x_aenpl_ot_perfo_0.ot_oee_shift_user">b76d5a93eb9c4390eb98f82000d0cd15</sys_user_role>
+    </sys_security_acl_role>
+</record_update>

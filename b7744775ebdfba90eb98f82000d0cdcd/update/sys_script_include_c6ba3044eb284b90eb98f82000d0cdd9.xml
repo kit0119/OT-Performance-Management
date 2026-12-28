@@ -1,0 +1,428 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_aenpl_ot_perfo_0.OTDeviceImportUtil</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>OTDeviceImportUtil</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var OTDeviceImportUtil = Class.create();
+OTDeviceImportUtil.prototype = {
+	initialize: function () {
+	},
+
+	////gte the tags configured in kep
+	browseTheTags: function () {
+		try {
+
+			responseBody = '{"browseResults":[{"id":"D1RobotData.UBLine.UB20.R01.Gun1.ActualValue"},{"id":"D1RobotData.UBLine.UB20.R01.Gun1.ChangeIndex"},{"id":"D1RobotData.UBLine.UB20.R01.Gun1.ChangeWarning"},{"id":"D1RobotData.UBLine.UB20.R01.Gun1.GreenMaxValue"},{"id":"D1RobotData.UBLine.UB20.R01.Gun1.GreenMinValue"},{"id":"D1RobotData.UBLine.UB20.R01.Gun1.PrvTIPLife"},{"id":"D1RobotData.UBLine.UB20.R01.Gun1.RedMaxValue"},{"id":"D1RobotData.UBLine.UB20.R01.Gun1.RedMinValue"},{"id":"D1RobotData.UBLine.UB20.R01.Gun1.YellowMaxValue"},{"id":"D1RobotData.UBLine.UB20.R01.Gun1.YellowMinValue"},{"id":"D1RobotData.UBLine.UB20.R02.Gun1.ActualValue"},{"id":"D1RobotData.UBLine.UB20.R02.Gun1.ChangeIndex"},{"id":"D1RobotData.UBLine.UB20.R02.Gun1.ChangeWarning"},{"id":"D1RobotData.UBLine.UB20.R02.Gun1.GreenMaxValue"},{"id":"D1RobotData.UBLine.UB20.R02.Gun1.GreenMinValue"},{"id":"D1RobotData.UBLine.UB20.R02.Gun1.PrvTIPLife"},{"id":"D1RobotData.UBLine.UB20.R02.Gun1.RedMaxValue"},{"id":"D1RobotData.UBLine.UB20.R02.Gun1.RedMinValue"},{"id":"D1RobotData.UBLine.UB20.R02.Gun1.YellowMaxValue"},{"id":"D1RobotData.UBLine.UB20.R02.Gun1.YellowMinValue"},{"id":"D1RobotData.UBLine.UB20.R03.Gun1.ActualValue"},{"id":"D1RobotData.UBLine.UB20.R03.Gun1.ChangeIndex"},{"id":"D1RobotData.UBLine.UB20.R03.Gun1.ChangeWarning"},{"id":"D1RobotData.UBLine.UB20.R03.Gun1.GreenMaxValue"},{"id":"D1RobotData.UBLine.UB20.R03.Gun1.GreenMinValue"},{"id":"D1RobotData.UBLine.UB20.R03.Gun1.PrvTIPLife"},{"id":"D1RobotData.UBLine.UB20.R03.Gun1.RedMaxValue"},{"id":"D1RobotData.UBLine.UB20.R03.Gun1.RedMinValue"},{"id":"D1RobotData.UBLine.UB20.R03.Gun1.YellowMaxValue"},{"id":"D1RobotData.UBLine.UB20.R03.Gun1.YellowMinValue"},{"id":"D1RobotData.UBLine.UB20.R04.Gun1.ActualValue"},{"id":"D1RobotData.UBLine.UB20.R04.Gun1.ChangeIndex"},{"id":"D1RobotData.UBLine.UB20.R04.Gun1.ChangeWarning"},{"id":"D1RobotData.UBLine.UB20.R04.Gun1.GreenMaxValue"},{"id":"D1RobotData.UBLine.UB20.R04.Gun1.GreenMinValue"},{"id":"D1RobotData.UBLine.UB20.R04.Gun1.PrvTIPLife"},{"id":"D1RobotData.UBLine.UB20.R04.Gun1.RedMaxValue"},{"id":"D1RobotData.UBLine.UB20.R04.Gun1.RedMinValue"},{"id":"D1RobotData.UBLine.UB20.R04.Gun1.YellowMaxValue"},{"id":"D1RobotData.UBLine.UB20.R04.Gun1.YellowMinValue"},{"id":"D1RobotData.UBLine.UB30.R01.Gun1.ActualValue"},{"id":"D1RobotData.UBLine.UB30.R01.Gun1.ChangeIndex"},{"id":"D1RobotData.UBLine.UB30.R01.Gun1.ChangeWarning"},{"id":"D1RobotData.UBLine.UB30.R01.Gun1.GreenMaxValue"},{"id":"D1RobotData.UBLine.UB30.R01.Gun1.GreenMinValue"},{"id":"D1RobotData.UBLine.UB30.R01.Gun1.PrvTIPLife"},{"id":"D1RobotData.UBLine.UB30.R01.Gun1.RedMaxValue"},{"id":"D1RobotData.UBLine.UB30.R01.Gun1.RedMinValue"},{"id":"D1RobotData.UBLine.UB30.R01.Gun1.YellowMaxValue"},{"id":"D1RobotData.UBLine.UB30.R01.Gun1.YellowMinValue"},{"id":"D1RobotData.UBLine.UB30.R02.Gun1.ActualValue"},{"id":"D1RobotData.UBLine.UB30.R02.Gun1.ChangeIndex"},{"id":"D1RobotData.UBLine.UB30.R02.Gun1.ChangeWarning"},{"id":"D1RobotData.UBLine.UB30.R02.Gun1.GreenMaxValue"},{"id":"D1RobotData.UBLine.UB30.R02.Gun1.GreenMinValue"},{"id":"D1RobotData.UBLine.UB30.R02.Gun1.PrvTIPLife"},{"id":"D1RobotData.UBLine.UB30.R02.Gun1.RedMaxValue"},{"id":"D1RobotData.UBLine.UB30.R02.Gun1.RedMinValue"},{"id":"D1RobotData.UBLine.UB30.R02.Gun1.YellowMaxValue"},{"id":"D1RobotData.UBLine.UB30.R02.Gun1.YellowMinValue"},{"id":"D1RobotData.UBLine.UB30.R03.Gun1.ActualValue"},{"id":"D1RobotData.UBLine.UB30.R03.Gun1.ChangeIndex"},{"id":"D1RobotData.UBLine.UB30.R03.Gun1.ChangeWarning"},{"id":"D1RobotData.UBLine.UB30.R03.Gun1.GreenMaxValue"},{"id":"D1RobotData.UBLine.UB30.R03.Gun1.GreenMinValue"},{"id":"D1RobotData.UBLine.UB30.R03.Gun1.PrvTIPLife"},{"id":"D1RobotData.UBLine.UB30.R03.Gun1.RedMaxValue"},{"id":"D1RobotData.UBLine.UB30.R03.Gun1.RedMinValue"},{"id":"D1RobotData.UBLine.UB30.R03.Gun1.YellowMaxValue"},{"id":"D1RobotData.UBLine.UB30.R03.Gun1.YellowMinValue"},{"id":"D1RobotData.UBLine.UB30.R04.Gun1.ActualValue"},{"id":"D1RobotData.UBLine.UB30.R04.Gun1.ChangeIndex"},{"id":"D1RobotData.UBLine.UB30.R04.Gun1.ChangeWarning"},{"id":"D1RobotData.UBLine.UB30.R04.Gun1.GreenMaxValue"},{"id":"D1RobotData.UBLine.UB30.R04.Gun1.GreenMinValue"},{"id":"D1RobotData.UBLine.UB30.R04.Gun1.PrvTIPLife"},{"id":"D1RobotData.UBLine.UB30.R04.Gun1.RedMaxValue"},{"id":"D1RobotData.UBLine.UB30.R04.Gun1.RedMinValue"},{"id":"D1RobotData.UBLine.UB30.R04.Gun1.YellowMaxValue"},{"id":"D1RobotData.UBLine.UB30.R04.Gun1.YellowMinValue"},{"id":"D1RobotData.UBLine.UB40.R01.Gun1.ActualValue"},{"id":"D1RobotData.UBLine.UB40.R01.Gun1.ChangeIndex"},{"id":"D1RobotData.UBLine.UB40.R01.Gun1.ChangeWarning"},{"id":"D1RobotData.UBLine.UB40.R01.Gun1.GreenMaxValue"},{"id":"D1RobotData.UBLine.UB40.R01.Gun1.GreenMinValue"},{"id":"D1RobotData.UBLine.UB40.R01.Gun1.PrvTIPLife"},{"id":"D1RobotData.UBLine.UB40.R01.Gun1.RedMaxValue"},{"id":"D1RobotData.UBLine.UB40.R01.Gun1.RedMinValue"},{"id":"D1RobotData.UBLine.UB40.R01.Gun1.YellowMaxValue"},{"id":"D1RobotData.UBLine.UB40.R01.Gun1.YellowMinValue"},{"id":"D1RobotData.UBLine.UB40.R02.Gun1.ActualValue"},{"id":"D1RobotData.UBLine.UB40.R02.Gun1.ChangeIndex"},{"id":"D1RobotData.UBLine.UB40.R02.Gun1.ChangeWarning"},{"id":"D1RobotData.UBLine.UB40.R02.Gun1.GreenMaxValue"},{"id":"D1RobotData.UBLine.UB40.R02.Gun1.GreenMinValue"},{"id":"D1RobotData.UBLine.UB40.R02.Gun1.PrvTIPLife"},{"id":"D1RobotData.UBLine.UB40.R02.Gun1.RedMaxValue"},{"id":"D1RobotData.UBLine.UB40.R02.Gun1.RedMinValue"},{"id":"D1RobotData.UBLine.UB40.R02.Gun1.YellowMaxValue"},{"id":"D1RobotData.UBLine.UB40.R02.Gun1.YellowMinValue"},{"id":"D1RobotData.UBLine.UB40.R03.Gun1.ActualValue"},{"id":"D1RobotData.UBLine.UB40.R03.Gun1.ChangeIndex"},{"id":"D1RobotData.UBLine.UB40.R03.Gun1.ChangeWarning"},{"id":"D1RobotData.UBLine.UB40.R03.Gun1.GreenMaxValue"},{"id":"D1RobotData.UBLine.UB40.R03.Gun1.GreenMinValue"},{"id":"D1RobotData.UBLine.UB40.R03.Gun1.PrvTIPLife"},{"id":"D1RobotData.UBLine.UB40.R03.Gun1.RedMaxValue"},{"id":"D1RobotData.UBLine.UB40.R03.Gun1.RedMinValue"},{"id":"D1RobotData.UBLine.UB40.R03.Gun1.YellowMaxValue"},{"id":"D1RobotData.UBLine.UB40.R03.Gun1.YellowMinValue"},{"id":"D1RobotData.UBLine.UB40.R04.Gun1.ActualValue"},{"id":"D1RobotData.UBLine.UB40.R04.Gun1.ChangeIndex"},{"id":"D1RobotData.UBLine.UB40.R04.Gun1.ChangeWarning"},{"id":"D1RobotData.UBLine.UB40.R04.Gun1.GreenMaxValue"},{"id":"D1RobotData.UBLine.UB40.R04.Gun1.GreenMinValue"},{"id":"D1RobotData.UBLine.UB40.R04.Gun1.PrvTIPLife"},{"id":"D1RobotData.UBLine.UB40.R04.Gun1.RedMaxValue"},{"id":"D1RobotData.UBLine.UB40.R04.Gun1.RedMinValue"},{"id":"D1RobotData.UBLine.UB40.R04.Gun1.YellowMaxValue"},{"id":"D1RobotData.UBLine.UB40.R04.Gun1.YellowMinValue"},{"id":"D1RobotData.UBLine.UB50.R01.Gun1.ActualValue"},{"id":"D1RobotData.UBLine.UB50.R01.Gun1.ChangeIndex"},{"id":"D1RobotData.UBLine.UB50.R01.Gun1.ChangeWarning"},{"id":"D1RobotData.UBLine.UB50.R01.Gun1.GreenMaxValue"},{"id":"D1RobotData.UBLine.UB50.R01.Gun1.GreenMinValue"},{"id":"D1RobotData.UBLine.UB50.R01.Gun1.PrvTIPLife"},{"id":"D1RobotData.UBLine.UB50.R01.Gun1.RedMaxValue"},{"id":"D1RobotData.UBLine.UB50.R01.Gun1.RedMinValue"},{"id":"D1RobotData.UBLine.UB50.R01.Gun1.YellowMaxValue"},{"id":"D1RobotData.UBLine.UB50.R01.Gun1.YellowMinValue"},{"id":"D1RobotData.UBLine.UB50.R02.Gun1.ActualValue"},{"id":"D1RobotData.UBLine.UB50.R02.Gun1.ChangeIndex"},{"id":"D1RobotData.UBLine.UB50.R02.Gun1.ChangeWarning"},{"id":"D1RobotData.UBLine.UB50.R02.Gun1.GreenMaxValue"},{"id":"D1RobotData.UBLine.UB50.R02.Gun1.GreenMinValue"},{"id":"D1RobotData.UBLine.UB50.R02.Gun1.PrvTIPLife"},{"id":"D1RobotData.UBLine.UB50.R02.Gun1.RedMaxValue"},{"id":"D1RobotData.UBLine.UB50.R02.Gun1.RedMinValue"},{"id":"D1RobotData.UBLine.UB50.R02.Gun1.YellowMaxValue"},{"id":"D1RobotData.UBLine.UB50.R02.Gun1.YellowMinValue"},{"id":"D1RobotData.UBLine.UB50.R03.Gun1.ActualValue"},{"id":"D1RobotData.UBLine.UB50.R03.Gun1.ChangeIndex"},{"id":"D1RobotData.UBLine.UB50.R03.Gun1.ChangeWarning"},{"id":"D1RobotData.UBLine.UB50.R03.Gun1.GreenMaxValue"},{"id":"D1RobotData.UBLine.UB50.R03.Gun1.GreenMinValue"},{"id":"D1RobotData.UBLine.UB50.R03.Gun1.PrvTIPLife"},{"id":"D1RobotData.UBLine.UB50.R03.Gun1.RedMaxValue"},{"id":"D1RobotData.UBLine.UB50.R03.Gun1.RedMinValue"},{"id":"D1RobotData.UBLine.UB50.R03.Gun1.YellowMaxValue"},{"id":"D1RobotData.UBLine.UB50.R03.Gun1.YellowMinValue"},{"id":"D1RobotData.UBLine.UB50.R04.Gun1.ActualValue"},{"id":"D1RobotData.UBLine.UB50.R04.Gun1.ChangeIndex"},{"id":"D1RobotData.UBLine.UB50.R04.Gun1.ChangeWarning"},{"id":"D1RobotData.UBLine.UB50.R04.Gun1.GreenMaxValue"},{"id":"D1RobotData.UBLine.UB50.R04.Gun1.GreenMinValue"},{"id":"D1RobotData.UBLine.UB50.R04.Gun1.PrvTIPLife"},{"id":"D1RobotData.UBLine.UB50.R04.Gun1.RedMaxValue"},{"id":"D1RobotData.UBLine.UB50.R04.Gun1.RedMinValue"},{"id":"D1RobotData.UBLine.UB50.R04.Gun1.YellowMaxValue"},{"id":"D1RobotData.UBLine.UB50.R04.Gun1.YellowMinValue"},{"id":"D1RobotData.UBLine.UB60.R01.Gun1.ActualValue"},{"id":"D1RobotData.UBLine.UB60.R01.Gun1.ChangeIndex"},{"id":"D1RobotData.UBLine.UB60.R01.Gun1.ChangeWarning"},{"id":"D1RobotData.UBLine.UB60.R01.Gun1.GreenMaxValue"},{"id":"D1RobotData.UBLine.UB60.R01.Gun1.GreenMinValue"},{"id":"D1RobotData.UBLine.UB60.R01.Gun1.PrvTIPLife"},{"id":"D1RobotData.UBLine.UB60.R01.Gun1.RedMaxValue"},{"id":"D1RobotData.UBLine.UB60.R01.Gun1.RedMinValue"},{"id":"D1RobotData.UBLine.UB60.R01.Gun1.YellowMaxValue"},{"id":"D1RobotData.UBLine.UB60.R01.Gun1.YellowMinValue"},{"id":"D1RobotData.UBLine.UB60.R02.Gun1.ActualValue"},{"id":"D1RobotData.UBLine.UB60.R02.Gun1.ChangeIndex"},{"id":"D1RobotData.UBLine.UB60.R02.Gun1.ChangeWarning"},{"id":"D1RobotData.UBLine.UB60.R02.Gun1.GreenMaxValue"},{"id":"D1RobotData.UBLine.UB60.R02.Gun1.GreenMinValue"},{"id":"D1RobotData.UBLine.UB60.R02.Gun1.PrvTIPLife"},{"id":"D1RobotData.UBLine.UB60.R02.Gun1.RedMaxValue"},{"id":"D1RobotData.UBLine.UB60.R02.Gun1.RedMinValue"},{"id":"D1RobotData.UBLine.UB60.R02.Gun1.YellowMaxValue"},{"id":"D1RobotData.UBLine.UB60.R02.Gun1.YellowMinValue"},{"id":"D1RobotData.UBLine.UB60.R03.Gun1.ActualValue"},{"id":"D1RobotData.UBLine.UB60.R03.Gun1.ChangeIndex"},{"id":"D1RobotData.UBLine.UB60.R03.Gun1.ChangeWarning"},{"id":"D1RobotData.UBLine.UB60.R03.Gun1.GreenMaxValue"},{"id":"D1RobotData.UBLine.UB60.R03.Gun1.GreenMinValue"},{"id":"D1RobotData.UBLine.UB60.R03.Gun1.PrvTIPLife"},{"id":"D1RobotData.UBLine.UB60.R03.Gun1.RedMaxValue"},{"id":"D1RobotData.UBLine.UB60.R03.Gun1.RedMinValue"},{"id":"D1RobotData.UBLine.UB60.R03.Gun1.YellowMaxValue"},{"id":"D1RobotData.UBLine.UB60.R03.Gun1.YellowMinValue"},{"id":"D1RobotData.UBLine.UB60.R04.Gun1.ActualValue"},{"id":"D1RobotData.UBLine.UB60.R04.Gun1.ChangeIndex"},{"id":"D1RobotData.UBLine.UB60.R04.Gun1.ChangeWarning"},{"id":"D1RobotData.UBLine.UB60.R04.Gun1.GreenMaxValue"},{"id":"D1RobotData.UBLine.UB60.R04.Gun1.GreenMinValue"},{"id":"D1RobotData.UBLine.UB60.R04.Gun1.PrvTIPLife"},{"id":"D1RobotData.UBLine.UB60.R04.Gun1.RedMaxValue"},{"id":"D1RobotData.UBLine.UB60.R04.Gun1.RedMinValue"},{"id":"D1RobotData.UBLine.UB60.R04.Gun1.YellowMaxValue"},{"id":"D1RobotData.UBLine.UB60.R04.Gun1.YellowMinValue"}],"succeeded":true,"reason":""}';
+
+			var parsed = JSON.parse(responseBody);
+
+			var idsArray = [];
+
+			parsed.browseResults.forEach(function (item) {
+				if (item.id) {
+					idsArray.push("ids=" + item.id);
+					return;
+				}
+			});
+
+			var finalUrl = idsArray.join("&");
+			//gs.info('@@KK finalUrl:' + finalUrl);
+			return finalUrl;
+		}
+		catch (ex) {
+			gs.error("@@KK browseTheTags Failed: " + ex.message);
+		}
+	},
+
+	splitTheFinalUBQuery: function () {
+		try {
+
+			var query = this.browseTheTags();
+			var queries = {
+				UB20: [],
+				UB30: [],
+				UB40: [],
+				UB50: [],
+				UB60: []
+			};
+
+			var parts = query.split("&");
+
+			for (var i = 0; i < parts.length; i++) {
+				var part = parts[i];
+
+				if (part.indexOf("UB20") !== -1) {
+					queries.UB20.push(part);
+				} else if (part.indexOf("UB30") !== -1) {
+					queries.UB30.push(part);
+				} else if (part.indexOf("UB40") !== -1) {
+					queries.UB40.push(part);
+				} else if (part.indexOf("UB50") !== -1) {
+					queries.UB50.push(part);
+				} else if (part.indexOf("UB60") !== -1) {
+					queries.UB60.push(part);
+				}
+			}
+
+			var UB20_query = queries.UB20.join("&");
+			var UB30_query = queries.UB30.join("&");
+			var UB40_query = queries.UB40.join("&");
+			var UB50_query = queries.UB50.join("&");
+			var UB60_query = queries.UB60.join("&");
+
+			var allQueries = [UB20_query, UB30_query, UB40_query, UB50_query, UB60_query];
+
+			for (var k = 0; k < allQueries.length; k++) {
+				if (allQueries[k]) {
+					this.getGunDetailsUBQuery1(allQueries[k]);
+				}
+			}
+		}
+		catch (ex) {
+			gs.error("@@KK splitTheFinalUBQuery failed: " + ex.message);
+		}
+	},
+
+	getGunDetailsUBQuery1: function (ubQuery) {
+
+		try {
+			var rm = new sn_ws.RESTMessageV2('Gun APIs', 'GET Gun Detail');
+			rm.setStringParameterNoEscape('rest_url', ubQuery);
+			var response = rm.execute();
+
+			if (response.getStatusCode() != 200) {
+				gs.error("@@KK REST API failed with status: " + response.getStatusCode());
+				return;
+			}
+
+			var responseBody = response.getBody();
+			var parsed = JSON.parse(responseBody);
+			var results = parsed.readResults;
+
+			var grouped = {};
+
+			results.forEach(function (item) {
+
+				var idParts = item.id.split(".");
+
+				var line = idParts[1];
+				var station = idParts[2];
+				var robot = idParts[3];
+				var gun = idParts[4];
+				var field = idParts[5];
+
+				var key = line + "_" + station + "_" + robot;
+
+				if (!grouped[key]) {
+					grouped[key] = {
+						line: line,
+						station: station,
+						robot: robot,
+						gun: gun
+					};
+				}
+
+				switch (field) {
+					case "ActualValue":
+						grouped[key].actual_value = item.v;
+						grouped[key].timestamp = item.t;
+						break;
+					case "GreenMaxValue":
+						grouped[key].green_max = item.v;
+						break;
+					case "GreenMinValue":
+						grouped[key].green_min = item.v;
+						break;
+					case "YellowMaxValue":
+						grouped[key].yellow_max = item.v;
+						break;
+					case "YellowMinValue":
+						grouped[key].yellow_min = item.v;
+						break;
+					case "RedMaxValue":
+						grouped[key].red_max = item.v;
+						break;
+					case "RedMinValue":
+						grouped[key].red_min = item.v;
+						break;
+					case "PrvTIPLife":
+						grouped[key].prev_tip_life = item.v;
+						grouped[key].prvtimestamp = item.t;
+						break;
+					case "ChangeIndex":
+						grouped[key].change_index = item.v;
+						break;
+					case "ChangeWarning":
+						grouped[key].change_warning = item.v;
+						break;
+				}
+			});
+
+			for (var key in grouped) {
+
+				var data = grouped[key];
+
+				var gr = new GlideRecord('sn_clarotyctdvr_get_gun_tag_value');
+				gr.initialize();
+
+				gr.u_line_name = data.line;
+				gr.u_station_name = data.station;
+				gr.u_robot_name = data.robot;
+				gr.u_gun_name = data.gun;
+
+				gr.u_actual_value = data.actual_value;
+				gr.u_green_max = data.green_max;
+				gr.u_green_min = data.green_min;
+				gr.u_yellow_max = data.yellow_max;
+				gr.u_yellow_min = data.yellow_min;
+				gr.u_red_max = data.red_max;
+				gr.u_red_min = data.red_min;
+
+				gr.u_previous_tip_life = data.prev_tip_life;
+				gr.u_change_index = data.change_index;
+				gr.u_change_warning = data.change_warning;
+				gr.u_id = 'D1RobotData' + '.' + data.line + '.' + data.station + '.' + data.robot + '.' + data.gun;
+				gr.u_timestamp = data.timestamp;
+				gr.u_prv_timestamp = data.prvtimestamp;
+				gr.insert();
+			}
+
+		} catch (ex) {
+			gs.error("@@KK processUBResponse failed: " + ex.message);
+		}
+	},
+
+
+	getCbmDetails: function () {
+
+		/*var cbmQuery = '&ids=MHEL_LE_ASSLY_D15_COMP_COVER.D15_COMP_COVER_MC.CBM_PARAMETERS.Spindle_Current_1&ids=MHEL_LE_ASSLY_D15_COMP_COVER.D15_COMP_COVER_MC.CBM_PARAMETERS.Spindle_Current_2&ids=MHEL_LE_ASSLY_D15_COMP_COVER.D15_COMP_COVER_MC.CBM_PARAMETERS.Spindle_Current_3&ids=MHEL_LE_ASSLY_D15_COMP_COVER.D15_COMP_COVER_MC.CBM_PARAMETERS.Spindle_Current_4&ids=MHEL_LE_ASSLY_D15_COMP_COVER.D15_COMP_COVER_MC.CBM_PARAMETERS.Spindle_Current_5&ids=MHEL_LE_ASSLY_D15_COMP_COVER.D15_COMP_COVER_MC.CBM_PARAMETERS.Spindle_Current_6&ids=MHEL_LE_ASSLY_D15_COMP_COVER.D15_COMP_COVER_MC.CBM_PARAMETERS.Spindle_Current_7&ids=MHEL_LE_ASSLY_D15_COMP_COVER.D15_COMP_COVER_MC.CBM_PARAMETERS.Spindle_Current_8&ids=MHEL_LE_ASSLY_D15_COMP_COVER.D15_COMP_COVER_MC.MACHINE_STATUS.FAULTY&ids=MHEL_LE_ASSLY_D15_COMP_COVER.D15_COMP_COVER_MC.MACHINE_STATUS.HEART_BIT&ids=MHEL_LE_ASSLY_D15_COMP_COVER.D15_COMP_COVER_MC.MACHINE_STATUS.IDLE&ids=MHEL_LE_ASSLY_D15_COMP_COVER.D15_COMP_COVER_MC.MACHINE_STATUS.RUNNING&ids=MHEL_LE_ASSLY_D15_COMP_COVER.D15_COMP_COVER_MC.TBM.CYCLE_COMPLETE&ids=MHEL_LE_ASSLY_L1_CONVEYOR.LOOP1_CONVEYOR.CBM_PARAMETERS.Conveyor Speed Zone A Actual Current&ids=MHEL_LE_ASSLY_L1_CONVEYOR.LOOP1_CONVEYOR.CBM_PARAMETERS.Conveyor Speed Zone B Actual Current&ids=MHEL_LE_ASSLY_L1_CONVEYOR.LOOP1_CONVEYOR.CBM_PARAMETERS.Conveyor Speed Zone C Actual Current&ids=MHEL_LE_ASSLY_L1_CONVEYOR.LOOP1_CONVEYOR.CBM_PARAMETERS.Conveyor Speed Zone D Actual Current&ids=MHEL_LE_ASSLY_L1_CONVEYOR.LOOP1_CONVEYOR.MACHINE_STATUS.FAULTY&ids=MHEL_LE_ASSLY_L1_CONVEYOR.LOOP1_CONVEYOR.MACHINE_STATUS.HEART_BIT&ids=MHEL_LE_ASSLY_L1_CONVEYOR.LOOP1_CONVEYOR.MACHINE_STATUS.IDLE&ids=MHEL_LE_ASSLY_L1_CONVEYOR.LOOP1_CONVEYOR.MACHINE_STATUS.RUNNING&ids=MHEL_LE_ASSLY_L1_CONVEYOR.LOOP1_CONVEYOR.TBM.CYCLE_COMPLETE&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_1.COLD_TEST_MC.CBM_PARAMETERS.Exhaust Servo Motor Current&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_1.COLD_TEST_MC.CBM_PARAMETERS.Intake Servo Motor Current&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_1.COLD_TEST_MC.CBM_PARAMETERS.Main Drive DC Voltage&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_1.COLD_TEST_MC.CBM_PARAMETERS.Main Drive Motor Current&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_1.COLD_TEST_MC.CBM_PARAMETERS.Main Drive Temperature&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_1.COLD_TEST_MC.CBM_PARAMETERS.Main Drive Torque&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_1.COLD_TEST_MC.CBM_PARAMETERS.Oil Pressure&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_1.COLD_TEST_MC.CBM_PARAMETERS.Shuttle Servo Motor Current&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_1.COLD_TEST_MC.CBM_PARAMETERS.Spindle Drive Speed&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_1.COLD_TEST_MC.MACHINE_STATUS.FAULTY&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_1.COLD_TEST_MC.MACHINE_STATUS.HEART_BIT&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_1.COLD_TEST_MC.MACHINE_STATUS.IDLE&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_1.COLD_TEST_MC.MACHINE_STATUS.RUNNING&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_1.COLD_TEST_MC.TBM.CYCLE_COMPLETE&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_2.COLD_TEST_MC.CBM_PARAMETERS.Exhaust servo motor current&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_2.COLD_TEST_MC.CBM_PARAMETERS.intake servo motor current&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_2.COLD_TEST_MC.CBM_PARAMETERS.Main Drive DC Voltage&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_2.COLD_TEST_MC.CBM_PARAMETERS.main drive motor current&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_2.COLD_TEST_MC.CBM_PARAMETERS.main drive torque&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_2.COLD_TEST_MC.CBM_PARAMETERS.MAIN DRIVE VIBRATION&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_2.COLD_TEST_MC.CBM_PARAMETERS.Motor drive temp&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_2.COLD_TEST_MC.CBM_PARAMETERS.oil pressure&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_2.COLD_TEST_MC.CBM_PARAMETERS.shuttle servo motor current&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_2.COLD_TEST_MC.CBM_PARAMETERS.Spindle Drive speed&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_2.COLD_TEST_MC.MACHINE_STATUS.FAULTY&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_2.COLD_TEST_MC.MACHINE_STATUS.HEART_BIT&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_2.COLD_TEST_MC.MACHINE_STATUS.IDLE&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_2.COLD_TEST_MC.MACHINE_STATUS.RUNNING&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_2.COLD_TEST_MC.TBM.CYCLE_COMPLETE&ids=MHEL_MC_LE_GHL_OP40_VSVG_PRESSING_MC.OP40_VSVG_PRESSING_MC.STATION_01.CBM_PARAMETERS.Servo_Load_P1&ids=MHEL_MC_LE_GHL_OP40_VSVG_PRESSING_MC.OP40_VSVG_PRESSING_MC.STATION_01.CBM_PARAMETERS.Servo_Load_P2&ids=MHEL_MC_LE_GHL_OP40_VSVG_PRESSING_MC.OP40_VSVG_PRESSING_MC.STATION_01.CBM_PARAMETERS.Servo_Load_P3&ids=MHEL_MC_LE_GHL_OP40_VSVG_PRESSING_MC.OP40_VSVG_PRESSING_MC.STATION_01.CBM_PARAMETERS.Servo_Load_P4&ids=MHEL_MC_LE_GHL_OP40_VSVG_PRESSING_MC.OP40_VSVG_PRESSING_MC.STATION_01.CBM_PARAMETERS.Servo_Load_P5&ids=MHEL_MC_LE_GHL_OP40_VSVG_PRESSING_MC.OP40_VSVG_PRESSING_MC.STATION_01.CBM_PARAMETERS.Servo_Load_P6&ids=MHEL_MC_LE_GHL_OP40_VSVG_PRESSING_MC.OP40_VSVG_PRESSING_MC.STATION_01.CBM_PARAMETERS.Servo_Load_P7&ids=MHEL_MC_LE_GHL_OP40_VSVG_PRESSING_MC.OP40_VSVG_PRESSING_MC.STATION_01.CBM_PARAMETERS.Servo_Load_P8&ids=MHEL_MC_LE_GHL_OP40_VSVG_PRESSING_MC.OP40_VSVG_PRESSING_MC.STATION_01.CBM_PARAMETERS.Voltage_A&ids=MHEL_MC_LE_GHL_OP40_VSVG_PRESSING_MC.OP40_VSVG_PRESSING_MC.STATION_01.CBM_PARAMETERS.Voltage_BC&ids=MHEL_MC_LE_GHL_OP40_VSVG_PRESSING_MC.OP40_VSVG_PRESSING_MC.STATION_01.CBM_PARAMETERS.Voltage_CA&ids=MHEL_MC_LE_GHL_OP40_VSVG_PRESSING_MC.OP40_VSVG_PRESSING_MC.STATION_01.MACHINE_STATUS.FAULTY&ids=MHEL_MC_LE_GHL_OP40_VSVG_PRESSING_MC.OP40_VSVG_PRESSING_MC.STATION_01.MACHINE_STATUS.HEART_BIT&ids=MHEL_MC_LE_GHL_OP40_VSVG_PRESSING_MC.OP40_VSVG_PRESSING_MC.STATION_01.MACHINE_STATUS.IDLE&ids=MHEL_MC_LE_GHL_OP40_VSVG_PRESSING_MC.OP40_VSVG_PRESSING_MC.STATION_01.MACHINE_STATUS.RUNNING&ids=MHEL_MC_LE_GHL_OP40_VSVG_PRESSING_MC.OP40_VSVG_PRESSING_MC.STATION_01.TBM.Cycle_Complete';*/
+
+		var cbmQuery = '&ids=MHEL_LE_ASSLY_D15_COMP_COVER.D15_COMP_COVER_MC.CBM_PARAMETERS.Spindle_Current_1&ids=MHEL_LE_ASSLY_D15_COMP_COVER.D15_COMP_COVER_MC.CBM_PARAMETERS.Spindle_Current_2&ids=MHEL_LE_ASSLY_D15_COMP_COVER.D15_COMP_COVER_MC.CBM_PARAMETERS.Spindle_Current_3&ids=MHEL_LE_ASSLY_D15_COMP_COVER.D15_COMP_COVER_MC.CBM_PARAMETERS.Spindle_Current_4&ids=MHEL_LE_ASSLY_D15_COMP_COVER.D15_COMP_COVER_MC.CBM_PARAMETERS.Spindle_Current_5&ids=MHEL_LE_ASSLY_D15_COMP_COVER.D15_COMP_COVER_MC.CBM_PARAMETERS.Spindle_Current_6&ids=MHEL_LE_ASSLY_D15_COMP_COVER.D15_COMP_COVER_MC.CBM_PARAMETERS.Spindle_Current_7&ids=MHEL_LE_ASSLY_D15_COMP_COVER.D15_COMP_COVER_MC.CBM_PARAMETERS.Spindle_Current_8&ids=MHEL_LE_ASSLY_D15_COMP_COVER.D15_COMP_COVER_MC.MACHINE_STATUS.FAULTY&ids=MHEL_LE_ASSLY_D15_COMP_COVER.D15_COMP_COVER_MC.MACHINE_STATUS.HEART_BIT&ids=MHEL_LE_ASSLY_D15_COMP_COVER.D15_COMP_COVER_MC.MACHINE_STATUS.IDLE&ids=MHEL_LE_ASSLY_D15_COMP_COVER.D15_COMP_COVER_MC.MACHINE_STATUS.RUNNING&ids=MHEL_LE_ASSLY_D15_COMP_COVER.D15_COMP_COVER_MC.TBM.CYCLE_COMPLETE&ids=MHEL_LE_ASSLY_L1_CONVEYOR.LOOP1_CONVEYOR.CBM_PARAMETERS.Conveyor%20Speed%20Zone%20A%20Actual%20Current&ids=MHEL_LE_ASSLY_L1_CONVEYOR.LOOP1_CONVEYOR.CBM_PARAMETERS.Conveyor%20Speed%20Zone%20B%20Actual%20Current&ids=MHEL_LE_ASSLY_L1_CONVEYOR.LOOP1_CONVEYOR.CBM_PARAMETERS.Conveyor%20Speed%20Zone%20C%20Actual%20Current&ids=MHEL_LE_ASSLY_L1_CONVEYOR.LOOP1_CONVEYOR.CBM_PARAMETERS.Conveyor%20Speed%20Zone%20D%20Actual%20Current&ids=MHEL_LE_ASSLY_L1_CONVEYOR.LOOP1_CONVEYOR.MACHINE_STATUS.FAULTY&ids=MHEL_LE_ASSLY_L1_CONVEYOR.LOOP1_CONVEYOR.MACHINE_STATUS.HEART_BIT&ids=MHEL_LE_ASSLY_L1_CONVEYOR.LOOP1_CONVEYOR.MACHINE_STATUS.IDLE&ids=MHEL_LE_ASSLY_L1_CONVEYOR.LOOP1_CONVEYOR.MACHINE_STATUS.RUNNING&ids=MHEL_LE_ASSLY_L1_CONVEYOR.LOOP1_CONVEYOR.TBM.CYCLE_COMPLETE&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_1.COLD_TEST_MC.CBM_PARAMETERS.Exhaust%20Servo%20Motor%20Current&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_1.COLD_TEST_MC.CBM_PARAMETERS.Intake%20Servo%20Motor%20Current&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_1.COLD_TEST_MC.CBM_PARAMETERS.Main%20Drive%20DC%20Voltage&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_1.COLD_TEST_MC.CBM_PARAMETERS.Main%20Drive%20Motor%20Current&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_1.COLD_TEST_MC.CBM_PARAMETERS.Main%20Drive%20Temperature&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_1.COLD_TEST_MC.CBM_PARAMETERS.Main%20Drive%20Torque&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_1.COLD_TEST_MC.CBM_PARAMETERS.Oil%20Pressure&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_1.COLD_TEST_MC.CBM_PARAMETERS.Shuttle%20Servo%20Motor%20Current&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_1.COLD_TEST_MC.CBM_PARAMETERS.Spindle%20Drive%20Speed&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_1.COLD_TEST_MC.MACHINE_STATUS.FAULTY&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_1.COLD_TEST_MC.MACHINE_STATUS.HEART_BIT&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_1.COLD_TEST_MC.MACHINE_STATUS.IDLE&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_1.COLD_TEST_MC.MACHINE_STATUS.RUNNING&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_1.COLD_TEST_MC.TBM.CYCLE_COMPLETE&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_2.COLD_TEST_MC.CBM_PARAMETERS.Exhaust%20servo%20motor%20current&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_2.COLD_TEST_MC.CBM_PARAMETERS.intake%20servo%20motor%20current&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_2.COLD_TEST_MC.CBM_PARAMETERS.Main%20Drive%20DC%20Voltage&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_2.COLD_TEST_MC.CBM_PARAMETERS.main%20drive%20motor%20current&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_2.COLD_TEST_MC.CBM_PARAMETERS.main%20drive%20torque&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_2.COLD_TEST_MC.CBM_PARAMETERS.MAIN%20DRIVE%20VIBRATION&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_2.COLD_TEST_MC.CBM_PARAMETERS.Motor%20drive%20temp&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_2.COLD_TEST_MC.CBM_PARAMETERS.oil%20pressure&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_2.COLD_TEST_MC.CBM_PARAMETERS.shuttle%20servo%20motor%20current&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_2.COLD_TEST_MC.CBM_PARAMETERS.Spindle%20Drive%20speed&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_2.COLD_TEST_MC.MACHINE_STATUS.FAULTY&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_2.COLD_TEST_MC.MACHINE_STATUS.HEART_BIT&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_2.COLD_TEST_MC.MACHINE_STATUS.IDLE&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_2.COLD_TEST_MC.MACHINE_STATUS.RUNNING&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_2.COLD_TEST_MC.TBM.CYCLE_COMPLETE&ids=MHEL_MC_LE_GHL_OP40_VSVG_PRESSING_MC.OP40_VSVG_PRESSING_MC.STATION_01.CBM_PARAMETERS.Servo_Load_P1&ids=MHEL_MC_LE_GHL_OP40_VSVG_PRESSING_MC.OP40_VSVG_PRESSING_MC.STATION_01.CBM_PARAMETERS.Servo_Load_P2&ids=MHEL_MC_LE_GHL_OP40_VSVG_PRESSING_MC.OP40_VSVG_PRESSING_MC.STATION_01.CBM_PARAMETERS.Servo_Load_P3&ids=MHEL_MC_LE_GHL_OP40_VSVG_PRESSING_MC.OP40_VSVG_PRESSING_MC.STATION_01.CBM_PARAMETERS.Servo_Load_P4&ids=MHEL_MC_LE_GHL_OP40_VSVG_PRESSING_MC.OP40_VSVG_PRESSING_MC.STATION_01.CBM_PARAMETERS.Servo_Load_P5&ids=MHEL_MC_LE_GHL_OP40_VSVG_PRESSING_MC.OP40_VSVG_PRESSING_MC.STATION_01.CBM_PARAMETERS.Servo_Load_P6&ids=MHEL_MC_LE_GHL_OP40_VSVG_PRESSING_MC.OP40_VSVG_PRESSING_MC.STATION_01.CBM_PARAMETERS.Servo_Load_P7&ids=MHEL_MC_LE_GHL_OP40_VSVG_PRESSING_MC.OP40_VSVG_PRESSING_MC.STATION_01.CBM_PARAMETERS.Servo_Load_P8&ids=MHEL_MC_LE_GHL_OP40_VSVG_PRESSING_MC.OP40_VSVG_PRESSING_MC.STATION_01.CBM_PARAMETERS.Voltage_A&ids=MHEL_MC_LE_GHL_OP40_VSVG_PRESSING_MC.OP40_VSVG_PRESSING_MC.STATION_01.CBM_PARAMETERS.Voltage_BC&ids=MHEL_MC_LE_GHL_OP40_VSVG_PRESSING_MC.OP40_VSVG_PRESSING_MC.STATION_01.CBM_PARAMETERS.Voltage_CA&ids=MHEL_MC_LE_GHL_OP40_VSVG_PRESSING_MC.OP40_VSVG_PRESSING_MC.STATION_01.MACHINE_STATUS.FAULTY&ids=MHEL_MC_LE_GHL_OP40_VSVG_PRESSING_MC.OP40_VSVG_PRESSING_MC.STATION_01.MACHINE_STATUS.HEART_BIT&ids=MHEL_MC_LE_GHL_OP40_VSVG_PRESSING_MC.OP40_VSVG_PRESSING_MC.STATION_01.MACHINE_STATUS.IDLE&ids=MHEL_MC_LE_GHL_OP40_VSVG_PRESSING_MC.OP40_VSVG_PRESSING_MC.STATION_01.MACHINE_STATUS.RUNNING&ids=MHEL_MC_LE_GHL_OP40_VSVG_PRESSING_MC.OP40_VSVG_PRESSING_MC.STATION_01.TBM.Cycle_Complete';
+
+		/*try {
+			var rm = new sn_ws.RESTMessageV2('Gun APIs', 'GET CBM Detail');
+			rm.setStringParameterNoEscape('rest_url', cbmQuery);
+			var response = rm.execute();
+
+			if (response.getStatusCode() != 200) {
+				gs.error("@@KK CBM API failed with status: " + response.getStatusCode());
+				return;
+			}
+
+			var responseBody = response.getBody();
+			var parsed = JSON.parse(responseBody);
+			var results = parsed.readResults;
+
+			gs.info('@@KK CBM responseBody: ' + responseBody);*/
+
+		try {
+			var rm = new sn_ws.RESTMessageV2('Gun APIs', 'GET CBM Detail');
+			rm.setStringParameterNoEscape('rest_url', cbmQuery);
+
+			var response = rm.execute();
+
+			if (response.getStatusCode() != 200) {
+				gs.error("@@KK CBM API failed with status: " + response.getStatusCode());
+				return;
+			}
+
+			var responseBody = response.getBody();
+			var parsed = JSON.parse(responseBody);
+			var results = parsed.readResults;
+
+			gs.info('@@KK CBM responseBody: ' + responseBody);
+
+			// -------------------------------
+			// Normalize function
+			// -------------------------------
+			var normalize = function (str) {
+				if (!str) return '';
+
+				return str.toString()
+					.toLowerCase()
+					.replace(/[_]/g, ' ')
+					.replace(/\s+/g, ' ')
+					.trim();
+			};
+
+			// -------------------------------
+			// Create Maps
+			// -------------------------------
+			var exactMap = {};
+			var normalizedMap = {};
+
+			// -------------------------------
+			// Build Map from API response
+			// -------------------------------
+			for (var i = 0; i < results.length; i++) {
+				gs.info('@@KK Inside 253');
+
+				var item = results[i];
+				if (!item.id || item.v === undefined) continue;
+
+				var parts = item.id.split('.');
+
+				var machineName = parts[0];
+				var parameterName = parts[parts.length - 1];
+
+				// Exact key (case-sensitive)
+				var exactKey = machineName + '|' + parameterName;
+
+				// Normalized key (fallback)
+				var normKey = normalize(machineName) + '|' + normalize(parameterName);
+
+				exactMap[exactKey] = item.v;
+				normalizedMap[normKey] = item.v;
+			}
+
+			// -------------------------------
+			// Update ServiceNow Table
+			// -------------------------------
+			var gr = new GlideRecord('u_cbm'); // ]]>🔁<![CDATA[ CHANGE THIS
+			gr.query();
+
+			while (gr.next()) {
+				gs.info('@@KK Inside 280');
+				var machine = gr.u_machine_name.name.toString();
+				var param = gr.u_machine_parameter.name.toString();
+
+				var exactKey = machine + '|' + param;
+				var normKey = normalize(machine) + '|' + normalize(param);
+
+				// ✅ Exact match first
+				if (exactMap.hasOwnProperty(exactKey)) {
+					gr.u_actual_value = exactMap[exactKey];
+					gr.update();
+					continue;
+				}
+
+				// ✅ Fallback match
+				if (normalizedMap.hasOwnProperty(normKey)) {
+					gr.u_actual_value = normalizedMap[normKey];
+					gr.update();
+					continue;
+				}
+
+				// ❌ Debug (optional)
+				gs.info('No match: ' + machine + ' | ' + param);
+			}
+
+		} catch (ex) {
+			gs.error("@@KK getCbmDetails method  failed: " + ex.message);
+		}
+	},
+
+
+	getTbmDetails: function () {
+
+		var tbmQuery = '&ids=MHEL_LE_ASSLY_D15_COMP_COVER.D15_COMP_COVER_MC.MACHINE_STATUS.FAULTY&ids=MHEL_LE_ASSLY_D15_COMP_COVER.D15_COMP_COVER_MC.MACHINE_STATUS.HEART_BIT&ids=MHEL_LE_ASSLY_D15_COMP_COVER.D15_COMP_COVER_MC.MACHINE_STATUS.IDLE&ids=MHEL_LE_ASSLY_D15_COMP_COVER.D15_COMP_COVER_MC.MACHINE_STATUS.RUNNING&ids=MHEL_LE_ASSLY_D15_COMP_COVER.D15_COMP_COVER_MC.TBM.CYCLE_COMPLETE&ids=MHEL_LE_ASSLY_L1_CONVEYOR.LOOP1_CONVEYOR.MACHINE_STATUS.FAULTY&ids=MHEL_LE_ASSLY_L1_CONVEYOR.LOOP1_CONVEYOR.MACHINE_STATUS.HEART_BIT&ids=MHEL_LE_ASSLY_L1_CONVEYOR.LOOP1_CONVEYOR.MACHINE_STATUS.IDLE&ids=MHEL_LE_ASSLY_L1_CONVEYOR.LOOP1_CONVEYOR.MACHINE_STATUS.RUNNING&ids=MHEL_LE_ASSLY_L1_CONVEYOR.LOOP1_CONVEYOR.TBM.CYCLE_COMPLETE&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_1.COLD_TEST_MC.MACHINE_STATUS.FAULTY&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_1.COLD_TEST_MC.MACHINE_STATUS.HEART_BIT&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_1.COLD_TEST_MC.MACHINE_STATUS.IDLE&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_1.COLD_TEST_MC.MACHINE_STATUS.RUNNING&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_1.COLD_TEST_MC.TBM.CYCLE_COMPLETE&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_2.COLD_TEST_MC.MACHINE_STATUS.FAULTY&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_2.COLD_TEST_MC.MACHINE_STATUS.HEART_BIT&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_2.COLD_TEST_MC.MACHINE_STATUS.IDLE&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_2.COLD_TEST_MC.MACHINE_STATUS.RUNNING&ids=MHEL_LE_ASSLY_L2_ADV_COLD_TEST_2.COLD_TEST_MC.TBM.CYCLE_COMPLETE&ids=MHEL_MC_LE_GHL_OP40_VSVG_PRESSING_MC.OP40_VSVG_PRESSING_MC.STATION_01.MACHINE_STATUS.FAULTY&ids=MHEL_MC_LE_GHL_OP40_VSVG_PRESSING_MC.OP40_VSVG_PRESSING_MC.STATION_01.MACHINE_STATUS.HEART_BIT&ids=MHEL_MC_LE_GHL_OP40_VSVG_PRESSING_MC.OP40_VSVG_PRESSING_MC.STATION_01.MACHINE_STATUS.IDLE&ids=MHEL_MC_LE_GHL_OP40_VSVG_PRESSING_MC.OP40_VSVG_PRESSING_MC.STATION_01.MACHINE_STATUS.RUNNING&ids=MHEL_MC_LE_GHL_OP40_VSVG_PRESSING_MC.OP40_VSVG_PRESSING_MC.STATION_01.TBM.Cycle_Complete';
+
+		try {
+
+			var rm = new sn_ws.RESTMessageV2('Gun APIs', 'Get TBM Details');
+			rm.setStringParameterNoEscape('rest_url', tbmQuery); 
+
+			var response = rm.execute();
+			var responseBody = response.getBody();
+			var httpStatus = response.getStatusCode();
+
+			if (httpStatus != 200) {
+				gs.error("API failed. Status: " + httpStatus);
+				return;
+			}
+
+			var parsed = JSON.parse(responseBody);
+			var results = parsed.readResults;
+
+			if (!results || results.length === 0) {
+				gs.info("No data received from API");
+				return;
+			}
+
+			var machineMap = {};
+
+			results.forEach(function (item) {
+
+				var parts = item.id.split('.');
+
+				var mainMachine = parts[0];
+				var tag = parts[parts.length - 1].toUpperCase();
+
+				if (!machineMap[mainMachine]) {
+					machineMap[mainMachine] = {
+						FAULTY: false,
+						RUNNING: false,
+						IDLE: false,
+						HEART_BIT: false
+					};
+				}
+
+				if (machineMap[mainMachine].hasOwnProperty(tag)) {
+					machineMap[mainMachine][tag] = item.v;
+				}
+			});
+
+
+			for (var machine in machineMap) {
+
+				var obj = machineMap[machine];
+
+				var finalStatus = 'UNKNOWN';
+
+				if (obj.FAULTY === true) {
+					finalStatus = 'Faulty';
+				} else if (obj.RUNNING === true) {
+					finalStatus = 'Running';
+				} else if (obj.IDLE === true) {
+					finalStatus = 'Idle';
+				}
+
+				var connection = (obj.HEART_BIT === true) ? 'Connected' : 'Disconnected';
+
+
+				var gr = new GlideRecord('cmdb_ci_oe'); // 
+				gr.addQuery('name', machine);
+				gr.query();
+
+				if (gr.next()) {
+
+					gr.u_status = finalStatus;
+					gr.u_connection = connection;
+					gr.update();
+
+					gs.info("Updated -> " + machine +
+						" | Status: " + finalStatus +
+						" | Connection: " + connection);
+
+				} else {
+					gs.warn("Machine not found: " + machine);
+				}
+			}
+
+		} catch (ex) {
+			gs.error("Error in script: " + ex.message);
+		}
+	},
+
+	type: 'OTDeviceImportUtil'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-04-24 14:01:31</sys_created_on>
+        <sys_id>c6ba3044eb284b90eb98f82000d0cdd9</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>OTDeviceImportUtil</sys_name>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name>sys_script_include_c6ba3044eb284b90eb98f82000d0cdd9</sys_update_name>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-04-24 14:03:48</sys_updated_on>
+    </sys_script_include>
+</record_update>

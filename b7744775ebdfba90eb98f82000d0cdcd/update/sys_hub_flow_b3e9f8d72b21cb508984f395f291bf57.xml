@@ -1,0 +1,1044 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_hub_flow">
+    <sys_hub_flow action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <acls/>
+        <active>true</active>
+        <annotation/>
+        <attributes>browserActivatedIn=chrome,integrationActivatedIn=standalone,labelCacheCleanUpExecuted=true,timeFromCreateToActivate=2090000,viewActivatedIn=naturalLanguage</attributes>
+        <authored_on_release_version>28100</authored_on_release_version>
+        <callable_by_client_api>false</callable_by_client_api>
+        <category/>
+        <copied_from/>
+        <copied_from_name/>
+        <description/>
+        <display_name_after_preview/>
+        <flow_priority>MEDIUM</flow_priority>
+        <generation_source/>
+        <internal_name>close_wo_after_tip_change</internal_name>
+        <label_cache>[{"name":"2c32b0b6-5f3a-442b-b95b-4b78421c995f.item","label":"6 - For Each➛Robot Tip Trackers Record","reference":"x_aenpl_ot_perfo_0_robot_tip_trackers","reference_display":"Robot Tip Trackers","type":"reference","base_type":"reference","usedInstances":{"5249b1c2-48b7-4002-892f-e9f12fffa4b9":["record"]},"attributes":{"pills_draggable_inside_block":"true","pills_draggable_outside_block":"false"}},{"name":"cb22f1c2-adb6-4ac4-b98b-d5525c55999f.item","label":"3 - For Each➛Work Order Record","reference":"wm_order","reference_display":"Work Order","type":"reference","base_type":"reference","usedInstances":{"77fc8066-2ccd-49ce-a9c0-4be6a8e2d8d4":["record"]},"attributes":{"pills_draggable_inside_block":"true","pills_draggable_outside_block":"false"}},{"name":"165980a8-c283-4d8d-96cb-e19a096eb998.Records","label":"1 - Look Up Records➛Work Order Records","reference":"wm_order","reference_display":"Work Order","type":"records","base_type":"records","usedInstances":{},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"Created_1.current.id","label":"Trigger - Record Created➛Robot Tip Trackers Record➛ID","reference":"cmdb_ci_oe","reference_display":"Operational Equipment","type":"reference","base_type":"reference","parent_table_name":"x_aenpl_ot_perfo_0_robot_tip_trackers","column_name":"id","choices":[{"order":0.0}],"usedInstances":{"165980a8-c283-4d8d-96cb-e19a096eb998":["conditions"]}},{"name":"Created_1.current.sys_id","label":"Trigger - Record Created➛Robot Tip Trackers Record➛Sys ID","reference":"","reference_display":"Sys ID","type":"GUID","base_type":"GUID","parent_table_name":"x_aenpl_ot_perfo_0_robot_tip_trackers","column_name":"sys_id","usedInstances":{"dd86b0bd-b83e-4ac7-9429-8e3ad888717d":["conditions"]}},{"name":"dd86b0bd-b83e-4ac7-9429-8e3ad888717d.Records","label":"5 - Look Up Records➛Robot Tip Trackers Records","reference":"x_aenpl_ot_perfo_0_robot_tip_trackers","reference_display":"Robot Tip Trackers","type":"records","base_type":"records","usedInstances":{"2c32b0b6-5f3a-442b-b95b-4b78421c995f":["items"]},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}}]</label_cache>
+        <master_snapshot>28b041532ba1cb508984f395f291bf59</master_snapshot>
+        <master_snapshot_digest/>
+        <name>Close WO After Tip Change</name>
+        <natlang/>
+        <outputs/>
+        <pre_compiled>false</pre_compiled>
+        <remote_trigger_id>2ae14d572ba1cb508984f395f291bfc2</remote_trigger_id>
+        <run_as>user</run_as>
+        <run_with_roles/>
+        <sc_callable>false</sc_callable>
+        <show_draft_actions>false</show_draft_actions>
+        <show_triggered_flows>false</show_triggered_flows>
+        <status>published</status>
+        <substatus/>
+        <sys_class_name>sys_hub_flow</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-06-23 09:19:50</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>b3e9f8d72b21cb508984f395f291bf57</sys_id>
+        <sys_mod_count>38</sys_mod_count>
+        <sys_name>Close WO After Tip Change</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name>sys_hub_flow_b3e9f8d72b21cb508984f395f291bf57</sys_update_name>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-06-23 09:54:43</sys_updated_on>
+        <type>flow</type>
+        <updation_source/>
+        <version>2</version>
+        <version_record>07e18d572ba1cb508984f395f291bf92</version_record>
+    </sys_hub_flow>
+    <sys_translated_text action="delete_multiple" query="documentkey=b3e9f8d72b21cb508984f395f291bf57"/>
+    <sys_variable_value action="delete_multiple" query="document_key=b3e9f8d72b21cb508984f395f291bf57"/>
+    <sys_flow_record_trigger action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <condition table="x_aenpl_ot_perfo_0_robot_tip_trackers">^EQ<item endquery="true" field="" goto="false" newquery="false" operator="=" or="false" value=""/>
+        </condition>
+        <name/>
+        <on_delete>false</on_delete>
+        <on_insert>true</on_insert>
+        <on_update>false</on_update>
+        <published_version/>
+        <run_flow_in>background</run_flow_in>
+        <run_on_extended>false</run_on_extended>
+        <run_when_setting>both</run_when_setting>
+        <run_when_user_list/>
+        <run_when_user_setting>any</run_when_user_setting>
+        <sys_class_name>sys_flow_record_trigger</sys_class_name>
+        <sys_created_by>Kunal.K</sys_created_by>
+        <sys_created_on>2026-06-23 09:54:43</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>2ae14d572ba1cb508984f395f291bfc2</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_overrides/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-06-23 09:54:43</sys_updated_on>
+        <table>x_aenpl_ot_perfo_0_robot_tip_trackers</table>
+        <trigger_definition/>
+    </sys_flow_record_trigger>
+    <sys_trigger_runner_mapping action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <data>{"run_flow_in":"background","run_when_user_list":[],"run_when_setting":"both","run_when_user_setting":"any","run_on_extended":"false"}</data>
+        <identifier>b3e9f8d72b21cb508984f395f291bf57</identifier>
+        <identifier_type/>
+        <runner>FDTriggerRunner</runner>
+        <sys_created_by>Kunal.K</sys_created_by>
+        <sys_created_on>2026-06-23 09:54:43</sys_created_on>
+        <sys_id>26e14d572ba1cb508984f395f291bfc3</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-06-23 09:54:43</sys_updated_on>
+        <trigger display_value="">2ae14d572ba1cb508984f395f291bfc2</trigger>
+    </sys_trigger_runner_mapping>
+    <sys_trigger_runner_mapping action="delete_multiple" query="identifier=b3e9f8d72b21cb508984f395f291bf57^sys_idNOT IN26e14d572ba1cb508984f395f291bfc3"/>
+    <sys_hub_flow_stage action="delete_multiple" query="flow=b3e9f8d72b21cb508984f395f291bf57"/>
+    <sys_flow_cat_variable_model action="delete_multiple" query="id=b3e9f8d72b21cb508984f395f291bf57^sys_idNOT INffe9f8d72b21cb508984f395f291bf58"/>
+    <sys_flow_cat_variable_model action="INSERT_OR_UPDATE">
+        <id>b3e9f8d72b21cb508984f395f291bf57</id>
+        <name>Close WO After Tip Change</name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-06-23 09:19:50</sys_created_on>
+        <sys_id>ffe9f8d72b21cb508984f395f291bf58</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-06-23 09:19:50</sys_updated_on>
+    </sys_flow_cat_variable_model>
+    <sys_flow_cat_variable action="delete_multiple" query="flow_catalog_model=ffe9f8d72b21cb508984f395f291bf58"/>
+    <sys_hub_flow_input action="delete_multiple" query="model=b3e9f8d72b21cb508984f395f291bf57^sys_idNOT IN606bf85f2b21cb508984f395f291bf50,6c6bf85f2b21cb508984f395f291bf0c"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,test_input_hidden=true,uiType=table_name,uiTypeLabel=Table Name</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>table_name</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">table_name</internal_type>
+        <label>Table Name</label>
+        <mandatory>false</mandatory>
+        <max_length>200</max_length>
+        <model display_value="Close WO After Tip Change">b3e9f8d72b21cb508984f395f291bf57</model>
+        <model_id>b3e9f8d72b21cb508984f395f291bf57</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_input_b3e9f8d72b21cb508984f395f291bf57</name>
+        <next_element/>
+        <order>101</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-06-23 09:26:11</sys_created_on>
+        <sys_id>606bf85f2b21cb508984f395f291bf50</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-06-23 09:38:40</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=606bf85f2b21cb508984f395f291bf50"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=document_id,uiTypeLabel=Document ID</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent>table_name</dependent>
+        <dependent_on_field>table_name</dependent_on_field>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>current</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">document_id</internal_type>
+        <label>Record</label>
+        <mandatory>true</mandatory>
+        <max_length>200</max_length>
+        <model display_value="Close WO After Tip Change">b3e9f8d72b21cb508984f395f291bf57</model>
+        <model_id>b3e9f8d72b21cb508984f395f291bf57</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_input_b3e9f8d72b21cb508984f395f291bf57</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-06-23 09:26:11</sys_created_on>
+        <sys_id>6c6bf85f2b21cb508984f395f291bf0c</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-06-23 09:38:40</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>true</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=6c6bf85f2b21cb508984f395f291bf0c"/>
+    <sys_hub_flow_output action="delete_multiple" query="model=b3e9f8d72b21cb508984f395f291bf57"/>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=b3e9f8d72b21cb508984f395f291bf57"/>
+    <sys_hub_trigger_instance_v2 action="delete_multiple" query="flow=b3e9f8d72b21cb508984f395f291bf57^sys_idNOT IN3f7c74532b61cb508984f395f291bfb2"/>
+    <sys_hub_trigger_instance_v2 action="INSERT_OR_UPDATE">
+        <comment/>
+        <display_text/>
+        <flow display_value="Close WO After Tip Change">b3e9f8d72b21cb508984f395f291bf57</flow>
+        <generation_source/>
+        <name>Created</name>
+        <published_version/>
+        <remote_sys_id/>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-06-23 09:31:02</sys_created_on>
+        <sys_id>3f7c74532b61cb508984f395f291bfb2</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-06-23 09:43:02</sys_updated_on>
+        <trigger_definition display_value="Created">798916a0c31322002841b63b12d3ae7c</trigger_definition>
+        <trigger_inputs>H4sIAAAAAAAA/9VY227jNhD9FUFPXcAFdLHjOG+7SRYNsN2gjrd9CFKBkkibKE2qFKXEu8i/d6iLLevi2LGydZ4CkTR55vDMmWHuf5gM+ZiZF+YM+QybA5NyhSVHbLaKMAwrPexxtNRzS8RDpIRcmRdKJnhgEimWM7yMGFKwmCAWw6CQIZbmhT0wU8QSfLeKb0LYCX6fbVPsaRbT8P3kIcwj5gnlRVgS4VmeFD58KRp5SqLgHyxjWB/SGE5a/Vn8bKrXGDMaGbPNmmBBWSgxNy/uHwZmhCQcqTScH7UpqjEFJEATB1uBa7uOY1nO+dD2z1zfdkIXYcuCDev81GJQLTRtCMBPCvMQh2tuGgxKjMJbzlbrFQu4gJytJXqK6XfY/dzS6wgG7AHO59afXkFKPhwsBA3wbaSo4PlIjjOfFCxZ8q85fk0nJihhqqQTRpIY9sORhqxBFIjI3UI8TssDP1OeRVdMMhEgtv5CSknqJwrHmnBCGVDv5dzEIpEZ+un15e30yvvr4+zyt+upN72+m01vLmfXV+ZzFpf3b6J3zBEWWLw8nOe1Bj5TzPQFxqvYg5scmHEgaaQ+BoqmpRKfBxt1Xwoe0oyVhsKDcireVngZ/S6JW1anyIPKiaXQ/77+oynjfPAw3Z6dIRRi1KFbn1R0W428BZpqIaEa3S4FFyP7SHhoWf+TiAujeq2GHxFXsaeEh8LQq7AEKQ8b6xBFiNnV5jwYp/M5yJ7yKFHxi6LOY3t+UcEy4fADb30fTR1ntK35+0JjQHMPWVhyUwAmX4odpwk3BDeCRAIpyoB7NcrdjQyV1gK5WaJ5wSy5wwwHqiIG8i2ufv1O45jyeQX9+vBspHk6W1UhlKZ6zKEPfSZxk/S0Fk8tmQ/OZNsmxMfEscY6j23L9Yltja0RIqFrWYFTyeQmmE6UqiaJN8now/I5zsTI9rj9OsUFeKuaDXtpN90WfkmClkhhG5f9QLN7guZoaDX7cw/yv7Us8+GrWse0I7Seaz8KUwS/CMsY96ntezggYeIRnPUV7keExHMpEh7WXUjvaVD4u7WiJ9/zoTPdfexmhfFLcW0fTs0DN7SXwkV81YP7ucT2J3iILTA9F/zOH00mfoAcQsZnY+zYNffbwGjF9i5c74VrT9t00+WArcpN2wR/gPcdAbDhgwcDPN4BC2G2+l8+9z6c7nGBuQdQpce0lzUMb85oiMu5frO9cXS6ye9jM56cT4KRPR4HY3i1QMaTIfaRPXRGaDI+c89HtYxvQNkFU7Uw81PeMvoVqoF0uMG3fOq0HudvKdsYK6XL0eFVOluP8gMq9VJfiZEZipCGptO42Sw07jBUv+w121vVFmrRqNdw9CcY3zpad3dfBf+1BU6frycO7f0+1HRAObV2oiaSdJv1o59UeHg+mhC33WLIpM1iNmC6YZ58e7GnFNJOUbX1GfumXtqawZ2NwSuSqSaTasewo6XpixS7d1KctyPFPbqNKnOx8x35GrDvqIRlfcXr65jg2BOk1acpMYp/EeLQ8FeGWmAgk0GnDEcZ+tw+K0fe8jYKGQwbRcfSX43SNNfDvhIGTBjypwT+NoWqJoV+X8A4HKPRyO3ohyf1F3AboBfwnnzZOlgiaZvidtauw/at79lavSoZtK2IPetSr1G3F6fjom4tTy9FfXzh2fV+b0FxoiXl4T+gSQOQWh8AAA==</trigger_inputs>
+        <trigger_outputs/>
+        <trigger_type>record_create</trigger_type>
+        <updation_source/>
+    </sys_hub_trigger_instance_v2>
+    <sys_hub_action_instance_v2 action="delete_multiple" query="flow=b3e9f8d72b21cb508984f395f291bf57^sys_idNOT IN273dbcd32b61cb508984f395f291bf4e,5ddeb41b2b61cb508984f395f291bfb3,8b5e74972b61cb508984f395f291bf17,f1bb3c9f2b21cb508984f395f291bfc9"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent/>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>f9d01dd2c31332002841b63b12d3aea1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Close WO After Tip Change">b3e9f8d72b21cb508984f395f291bf57</flow>
+        <generation_source/>
+        <order>4</order>
+        <parent_ui_id>cb22f1c2-adb6-4ac4-b98b-d5525c55999f</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-06-23 09:34:18</sys_created_on>
+        <sys_id>273dbcd32b61cb508984f395f291bf4e</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-06-23 09:59:04</sys_updated_on>
+        <ui_id>77fc8066-2ccd-49ce-a9c0-4be6a8e2d8d4</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1UXU/jMBD8K1Ge2yhJG0T7dqJCOokDCRD3AFy0sTfUOsfO2Q6lV/W/3yZxPw44BBIPIN2jZ3ed2fFMrleh4OE0HCOPk0lywEbJaJTGcXo4ToqDUZGkfASISTgIFVRInQaZNpzO9yCbFlitWJGmZcLSIfDiYDgGNh4Wk8NiyLMszViWTSaTMhIOq/Wa5riwtYTllR8nhM2F5AZVOL2+HYQ1GPqSQxNOV49Kr6UqoUBJrecbro+5u2XdnrlmTYXK5WIDnvjJma8EX2dUoaGWThIPQnxwqDgSkRKkxUFYgeLgtFmGU2caAgwCP1Nyue2YC+X6RSt4sOI3fXkct30l0mbMi7A95l6gHi5n4OCCbmauMVu9tGBoe004ltBId7SP9Q1ntRNa9SMOCrmZ1rKp1GmvSLi9YO89GksksG73bJn3a5UXc70435A8FqqTxK8oNQO5PYFzRhSNa+msQpTYaVxBXQt1l9dG34tumKhU0Z2kQ1RKvaBvWnGnImAt74hUheiY8FkHX4ER7RLf6BoaXg9Cu7RHEqzdrUIa5r+alkm/mF8h71ToJMg7J7TDzIjafaFP3aMnvh74MMTpiw7DnaG6DNi9MFgHDm+aOB7x8Y+FNj9zpUmHHrmcY9BiwRxsUCCqABqnK3CC1JPLgEltkQdUdNRpdKFd4EQdGCQ/sE7FYEFVkq2WlBAeFMuu1SGbK8EEqOjG3KinIfsotN6W9Fe8wybpxwIlt888jE86/XyIrMO8f6i/w37pi8GVL27z/o6Bj/9H/gNHvsheshqb7Jy1d+cu9osq7z3zJHnf22Cd+drb7P8KThv7X3Zv/TzHTQIeYyf7s8FpX/DOz97N+IefyfZ+jU/v+3+5/fYPQwxyEe8JAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=273dbcd32b61cb508984f395f291bf4e"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent display_value="Update Record">baf174c8c3c232002841b63b12d3aee4</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>f9d01dd2c31332002841b63b12d3aea1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Close WO After Tip Change">b3e9f8d72b21cb508984f395f291bf57</flow>
+        <generation_source/>
+        <order>7</order>
+        <parent_ui_id>2c32b0b6-5f3a-442b-b95b-4b78421c995f</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-06-23 09:41:15</sys_created_on>
+        <sys_id>5ddeb41b2b61cb508984f395f291bfb3</sys_id>
+        <sys_mod_count>8</sys_mod_count>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-06-23 09:59:04</sys_updated_on>
+        <ui_id>5249b1c2-48b7-4002-892f-e9f12fffa4b9</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VVy04bMRT9lcjrJJpXKMmuIkKqREECxKZF1rV9Byw89tT2AGmUf69nxpNEgHhIbFCX9+lzTu7J/FoTKciCFCiSdJ4e8DzN8yxJssMiZQc5SzORA2JKxkRDhaHTIjdWhPgeVNMm1uuM5xlL2MFkVuYwKYqMTdh8xiYF+3ZYZCmfz2flVHqsNpswJ6SrFayu4njI8FuphEVNFr+ux6QGG17yaMli/aT0XqgKGKrQej5gfYrdr+o2FoY3FWpP5ZA8iZPLWBn9WIZKGGrhpMmY4KNHLTAAKUE5HJMKtABv7IosvG1CwiKIM61W245bqX1PtIJHJ/+Gl4uk7SsxMONRhG1Io0B9ulyCh4uwmfvGbvUykqPrNRFYQqP80X6ubzirvTS6H/HA1DBtVFPp014Rsl2w93s0LoDAuuXZIu9plRe35uF8AHksdSdJpKgMB7WNwHsrWeNbOGuCCjuNK6hrqW9obc297IYDlGp6o0IwLZV5CG86eaOnwFvc06AqTI9Dftmlr8DKlsTPsCYMb8bErdyRAud2VIKG9E/TIumJRQq0U6GTgHaX0A5zK2v/PTx1jxH4ZhzNwGavXRif7w5qb+fOEI8UUNeKGk8D0tLQhFrDQuRlTb0FfofWPTfCedszupT16HLX8zFrvAP4YI3L7iBeJhLd8Sx3sj87Ou0L0RuzT/PG4VfyRqTx5c3xliWS7NU/3b1L6lzg9uwA3UL6YOwd7Y7ld5Mkuej2P3fBG90f88M7UA9+OJaohHuBxmAGrAJMj7Sn9cQQsTi6isXtB+MTvxjJV/LFf/PNuP4HTWCPU0IJAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=5ddeb41b2b61cb508984f395f291bfb3"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Look Up Records">43400a1587003300663ca1bb36cb0b4b</action_type>
+        <action_type_parent display_value="Look Up Records">d1c56ec50b30030085c083eb37673a50</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>43400a1587003300663ca1bb36cb0b4b</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Close WO After Tip Change">b3e9f8d72b21cb508984f395f291bf57</flow>
+        <generation_source/>
+        <order>5</order>
+        <parent_ui_id>93276d68-9fcb-463e-9f6c-76983e51ca97</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-06-23 09:39:11</sys_created_on>
+        <sys_id>8b5e74972b61cb508984f395f291bf17</sys_id>
+        <sys_mod_count>8</sys_mod_count>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-06-23 09:59:04</sys_updated_on>
+        <ui_id>dd86b0bd-b83e-4ac7-9429-8e3ad888717d</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VX22rjMBD9FeNnE+wmTbt9W1IKC71AG/rS3RWyLSeiiuSV5KRpyL/vyJIvJG43ARda9lEzo9GZmXNk+Wnj09S/8M+zURji6PT8LAyHwzAcj4cJjuJ4OE7iMB7FfuBzvCAQqXHMCCyXmBVm/YIw4TlDQqOcyEygEEkRw0rTHGmJk2ciFcSnVOUMrx/dtnsT401p7k2bmGROWSoJ9y+efgV+jiUcqYn0LzY7rkMxMxwTBqFTB3qnBr3O6yUqfdZ23d7m3VqHkKmBEgY+edGEpwQwZJgpEvgLzFOshVzXFklwesdZY5hTriGjb4JfFH2Fc89DE5cRqCoh1lcvkWuXNWeXWOMHLYtEF9KFJnNBE6JsP1KS4YLpSdtmA+5yTQW3W2zZdrdgxYLf2nb4dYJqOmApFIAguSnUIHdlZA9zsbqvUF5RXvbEOZlIMKtXWGtJ40IbPBufMLKARGiB85zyGcqlWNJyM2BZDGYMFoOMiRUcquiMD3BigA+gr3hwBfbL0vyIJTVV3EAa2AyAKAOGIDtCJQpZtnKJElao0iExVzaXvw18tVYThpVqKoeWoz+FwW374CpGtmlmSyJprr9DiiVxxW2Dg2RzGjaUSwRPqUGhWtrBZVK0EvIZlfT6WUCeFAZNfgNSRFNr2GwmQChNUhQNkkJC7/XA+rfbfWn1lLVPMZadqMQ4abeiqz1Olnu2664ETpZRb7KEOr6SMM1YP50uj1eabcE/5JacvUuy04ZPSkiNbC9betvXytE8PwBCxfM7w0wvXr+FytE8o4SlXV+fK+PY+fqc/J9fn09JcgCUIjs9yhnl5VMCgH4U+8P3r9hvOzwr6dVwv7RhlXR8LzwtvNejlXAAnEoJD3C2N7V4OiBW931Jmd27vjI6AQx7E8DwpB8BbOoy60Z29Lx6PZppVvGvJh7vxgMFWxuibZfAjjozOvbMk+2+gIdHKbhNNuu5fINzPT8z31Bk8JFXwBy2uvOQ1S9a0XRGdHN6FZUKvcLsucvvGIeqQZXlfcCTdfSubMdRI1FQCpJEwfDab9YInkf7d0gUWPNxV8gBWKp23OAX774G04nQXSOgdDIrZ9O+R37UVkfyUY8Pxk/7Ja2G1anBamZf4k+vPyH8+gslkHlp9BAAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=8b5e74972b61cb508984f395f291bf17"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Look Up Records">43400a1587003300663ca1bb36cb0b4b</action_type>
+        <action_type_parent/>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>43400a1587003300663ca1bb36cb0b4b</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Close WO After Tip Change">b3e9f8d72b21cb508984f395f291bf57</flow>
+        <generation_source/>
+        <order>1</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-06-23 09:27:38</sys_created_on>
+        <sys_id>f1bb3c9f2b21cb508984f395f291bfc9</sys_id>
+        <sys_mod_count>8</sys_mod_count>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-06-23 09:59:04</sys_updated_on>
+        <ui_id>165980a8-c283-4d8d-96cb-e19a096eb998</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VW32/aMBD+V1CeIxQaSjveJqpKlVqQ2qp76DrLiR2wapLMdqAU8b/v/COBQcqgS6VOe4pyd/bdffd9th+XHiNe3wuSbhDgzun5WRCEYRD0emGMO1EU9uIoiE6/eL6X4imFSJkJhdQip2CaYV5UNixjMBEmc44XD86DWyprvYI9njBOBE29/uOT7+VYwG6KCq+/3HIdWg7HEeUQege5W/e2npoSzacPOTIWl//XbumgNGaC6FJC36MviqaEQg0J5pL63hSnBKtMLCqLoJiMUr42TFiqYDdPB79I9gr5whMdl1DoKqbWV/0iB5E1JxdY4TslilgVwoXaYiXgsazarICswdyVH6z8dfyrjsfb8YRuLuisAG9CE1xwNXhfzs6xOU90TtvgKFcsg6l7oZ4LjnjZfsaLaTq0s/SqCh9qyGY9F29wrpAANs31QPWE3LiSu0k2vy2ncclSU5dz8izGvPrDSgkWFUrjsvQSghJGOUEs5SzVmWBsmj6U0ylkQFOc5ywdo1xkM2Z2hV6m7TGHn3bCs7nGgo3TNo51520gFm5fgv3CmB+wYBqFG9gGFvs64QSWunxIxoLlCs0ZGVO1zl5GkUzNMX+u8zvGoXJQpj1v5XtyIQccS7kGG2iKfhYaAwu9Qw+ZQZklpoqv0MGMOqA0B4xs47O9sj3dkqgd9AZfds+Po0+OA0ooURhpRraixVtVuaPDztxE/H58XGpHa2gdJb0bO0LOg2aOkDqJ70rwKAXuSktT7S+U9YECqlPs8cS32PyB/d29l1avs+YZDBkJKgFSucH+ThAEuwro+NZ8nAwOqKWUwQ1+ad1WxdRW6JQAJKVjA+ymDK4qq9NAtzENdD+vBsph1d5A5cwavoA+RibNXwPn+19vwZpmcZYSpmvc1EE8JRGK2fcCVpPlcgBMUZSgTjsuBECm2oysVj+kAutwdN+6GoZ+1z/bVc679zlOagd0W0ptsNluHQTla3Xbdl23QfkEa1BuwecV3D9y6XzQ3bKfZN1ozSe73VpN8ymyRNnRx7dMPLdGztck5005JefvXT1b5Tmmm9+6x5VZtvW4Cv7Px9XnvDagIMaBIciOUGaFMFDOUMwLaRwCp9Lu1eAl8/QLCaH5JrMQAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=f1bb3c9f2b21cb508984f395f291bfc9"/>
+    <sys_hub_sub_flow_instance_v2 action="delete_multiple" query="flow=b3e9f8d72b21cb508984f395f291bf57"/>
+    <sys_hub_flow_logic_instance_v2 action="delete_multiple" query="flow=b3e9f8d72b21cb508984f395f291bf57^sys_idNOT INb81df0d32b61cb508984f395f291bf07,c4ae3c972b61cb508984f395f291bfaf,c8ec38932b61cb508984f395f291bf68"/>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">b01df0d32b61cb508984f395f291bf07</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Close WO After Tip Change">b3e9f8d72b21cb508984f395f291bf57</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="For Each">098e1dc5c3e232002841b63b12d3ae33</logic_definition>
+        <order>3</order>
+        <outputs_assigned/>
+        <parent_ui_id>93276d68-9fcb-463e-9f6c-76983e51ca97</parent_ui_id>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-06-23 09:33:34</sys_created_on>
+        <sys_id>b81df0d32b61cb508984f395f291bf07</sys_id>
+        <sys_mod_count>15</sys_mod_count>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-06-23 09:54:39</sys_updated_on>
+        <ui_id>cb22f1c2-adb6-4ac4-b98b-d5525c55999f</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/51STW/bMAz9Lzonhj86w86tQFGgh61AV/RSFAYt0YkwWdIkOaln+L+Xip2s6LEnm4/k43siJ2aGYIfgn82t93Kv2e71bcOkjhj9T0xDj2zHZMDesw07ghpiPE1Z+aOuUqi2PK+K7Y2oxLYuebvFrIa0LrGt6yp5Qm6c8PNMrUJ6q2B8+T4DP0glHK4iLTjSFtCx3fQlFUaLjYIWFQ1aGahfCgqzWnR1lta8yMsiT9O8usnasmizXBSAoqS6S+fDavrLG0R2Ct2Vlz5RRZ5uGL4H1AJpUAfK44b1oAUE40a2C24gwCGIR63Ga8VB6kB0LNa+e/mPuLM0jYUdkiOOS/IaNutDLjA/GMnx0QZp9IIEaNXaw40aev1rkR9XgB0MKlxWQMjgiQ9t1BxVrJK63wdzeroMvJf67G9NKsNBXSMIwcl2COjjGlBhT0RND9ZKvW+sM0d5biYtfbJXFCSdMicaGs8tAR6FJ/REkNwTfneGX8DJ6OIn0VDzfHbf/B3i3MXHqrhZTFOB507acEt0R1zFzW/xXhcmvxyGQC49DXyO2MPlymNipCVL/hk6GfcnSv2PzR8XzVVALwMAAA==</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">2f3f3c9b2b61cb508984f395f291bf56</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Close WO After Tip Change">b3e9f8d72b21cb508984f395f291bf57</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="For Each">098e1dc5c3e232002841b63b12d3ae33</logic_definition>
+        <order>6</order>
+        <outputs_assigned/>
+        <parent_ui_id>93276d68-9fcb-463e-9f6c-76983e51ca97</parent_ui_id>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-06-23 09:40:21</sys_created_on>
+        <sys_id>c4ae3c972b61cb508984f395f291bfaf</sys_id>
+        <sys_mod_count>13</sys_mod_count>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-06-23 09:54:40</sys_updated_on>
+        <ui_id>2c32b0b6-5f3a-442b-b95b-4b78421c995f</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/51STW/bMAz9Lzonhj+CxM6twFCgh61AV/RSFAYt0YkwWdIkOaln+L+Xip206HEnm4/k43siR2b6YPvgn82d9/Kg2f71bcWkjhj9j0xDh2zPZMDOsxU7gepjPI5ClNsmbcS6KQtcb4Dv1tUmr9YlFiDKstxlO5E8ITdO+GmiViG9VTC8/D8DP0olHC4iLTjSFtCx/fgtFQaLtYIGFQ1aGKhfCgqzSrRVlla8yLdFnqZ5ucmabdFkuSgAxZbqrp0Pi+lvbxDZKXQ3XvpEFXm6YvgeUAukQS0ojyvWgRYQjBvYPrieAIcgHrUabhVHqQPRsVj77uU/4s7SNBa2SI44zslbWC8POcP8aCTHRxuk0TMSoFFLDzeq7/SvWX5cAbbQq3BdASG9Jz60UXNUsUhqfx/N+ek68F7qi78lqQwHdYsgBCebPqCPa0CFHRHVHVgr9aG2zpzkpZm0dMlBUZC0ypxpaDy3BHgUntATQXJP+I8L/AJORhc/iYaap4v7+m8f584+FsX1bJoKPHfShjuiO+EibnqL9zoz+fkwBHLpaeBzxB6uVx4TAy1Z8q/Q2bg/UeonNn0AT/nNcS8DAAA=</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">88ec38932b61cb508984f395f291bf67</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Close WO After Tip Change">b3e9f8d72b21cb508984f395f291bf57</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>2</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-06-23 09:32:42</sys_created_on>
+        <sys_id>c8ec38932b61cb508984f395f291bf68</sys_id>
+        <sys_mod_count>13</sys_mod_count>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-06-23 09:54:39</sys_updated_on>
+        <ui_id>93276d68-9fcb-463e-9f6c-76983e51ca97</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1UXWvbMBT9K0PPibHj2Nh5K1sLhbUZTSiMUowsXSdisuVJcj4W8t935Y80LBkbo497s47uxzn3HvlAVGPrxpqlujFGrCoye3kdEVE5DL8PpKIlkBlhquLCClWREdlQ2TjscAjiKE18mozZJAnHU57wcRqzfAxBSv00hjxNE+8JmNLcHI/3i8f58vbhy/IrFuHC1JLun9+jFlsLyTX05GuqkbMFTWaHX67svoZM0hwktlxYLaoVpguOp5RGRRT4EQsncTjx/UkyDfI4zIMJDylMY4wbEj+ezeLKeFwThMxQHgk7LhN/RGBnoeKA/QoqDYxISStOrdJ7MrO6QUAD5fNK7k8Ra1FZrEZc7M6IH+Aq+b6LLACFMehuT8esn2wHs7USDOZ1y61FLM1ln8OUbMrqsZPgdgIFbaQddoJIY7Ae1I60o9FzKhZrtX0aGt6JqhXYX0rFqDydqMUx5I0F47YBEkoslJW0rnE4Wa3VRrTJyKX0VhIPXiHVFps6N3qUOeIezoh6d4h/auFnqoVT8YBlMBk3aDLDtKgHbW1zcmynkn1vHJ9OX68k64aBAV3aDbbZQE/6OLp0fdYCb9a/3QmDD+TCxif8PSxZ+LQIUhZctyQNr1nyw+cWuTTmoOA37gz+4M4e+St7RtF/d56709HMqREsa/+rWM699X+256uzYdfCdB7iwIRBJkuH3Q//bnexx60Ldg5tlf7mNLxhx5/AETAqBQYAAA==</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_pill_compound action="delete_multiple" query="attached_to=b3e9f8d72b21cb508984f395f291bf57"/>
+    <sys_hub_flow_variable action="delete_multiple" query="model=b3e9f8d72b21cb508984f395f291bf57"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_variable_b3e9f8d72b21cb508984f395f291bf57"/>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>current</element>
+        <help/>
+        <hint/>
+        <label>Record</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_b3e9f8d72b21cb508984f395f291bf57</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-06-23 09:26:11</sys_created_on>
+        <sys_id>646bf85f2b21cb508984f395f291bf4c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-06-23 09:26:11</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>table_name</element>
+        <help/>
+        <hint/>
+        <label>Table Name</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_b3e9f8d72b21cb508984f395f291bf57</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-06-23 09:26:11</sys_created_on>
+        <sys_id>b86bf85f2b21cb508984f395f291bf57</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-06-23 09:26:11</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_input_b3e9f8d72b21cb508984f395f291bf57"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_output_b3e9f8d72b21cb508984f395f291bf57"/>
+    <sys_hub_flow_snapshot action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <acls/>
+        <active>true</active>
+        <annotation/>
+        <attributes>browserActivatedIn=chrome,integrationActivatedIn=standalone,labelCacheCleanUpExecuted=true,viewActivatedIn=naturalLanguage</attributes>
+        <authored_on_release_version>28100</authored_on_release_version>
+        <callable_by_client_api>false</callable_by_client_api>
+        <category/>
+        <copied_from/>
+        <copied_from_name/>
+        <description/>
+        <flow_priority>MEDIUM</flow_priority>
+        <internal_name>close_wo_after_tip_change</internal_name>
+        <label_cache>[{"name":"2c32b0b6-5f3a-442b-b95b-4b78421c995f.item","label":"6 - For Each➛Robot Tip Trackers Record","reference":"x_aenpl_ot_perfo_0_robot_tip_trackers","reference_display":"Robot Tip Trackers","type":"reference","base_type":"reference","usedInstances":{"5249b1c2-48b7-4002-892f-e9f12fffa4b9":["record"]},"attributes":{"pills_draggable_inside_block":"true","pills_draggable_outside_block":"false"}},{"name":"cb22f1c2-adb6-4ac4-b98b-d5525c55999f.item","label":"3 - For Each➛Work Order Record","reference":"wm_order","reference_display":"Work Order","type":"reference","base_type":"reference","usedInstances":{"77fc8066-2ccd-49ce-a9c0-4be6a8e2d8d4":["record"]},"attributes":{"pills_draggable_inside_block":"true","pills_draggable_outside_block":"false"}},{"name":"165980a8-c283-4d8d-96cb-e19a096eb998.Records","label":"1 - Look Up Records➛Work Order Records","reference":"wm_order","reference_display":"Work Order","type":"records","base_type":"records","usedInstances":{},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"Created_1.current.id","label":"Trigger - Record Created➛Robot Tip Trackers Record➛ID","reference":"cmdb_ci_oe","reference_display":"Operational Equipment","type":"reference","base_type":"reference","parent_table_name":"x_aenpl_ot_perfo_0_robot_tip_trackers","column_name":"id","choices":[{"order":0.0}],"usedInstances":{"165980a8-c283-4d8d-96cb-e19a096eb998":["conditions"]}},{"name":"Created_1.current.sys_id","label":"Trigger - Record Created➛Robot Tip Trackers Record➛Sys ID","reference":"","reference_display":"Sys ID","type":"GUID","base_type":"GUID","parent_table_name":"x_aenpl_ot_perfo_0_robot_tip_trackers","column_name":"sys_id","usedInstances":{"dd86b0bd-b83e-4ac7-9429-8e3ad888717d":["conditions"]}},{"name":"dd86b0bd-b83e-4ac7-9429-8e3ad888717d.Records","label":"5 - Look Up Records➛Robot Tip Trackers Records","reference":"x_aenpl_ot_perfo_0_robot_tip_trackers","reference_display":"Robot Tip Trackers","type":"records","base_type":"records","usedInstances":{"2c32b0b6-5f3a-442b-b95b-4b78421c995f":["items"]},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}}]</label_cache>
+        <master>true</master>
+        <name>Close WO After Tip Change</name>
+        <natlang/>
+        <outputs/>
+        <parent_flow display_value="Close WO After Tip Change">b3e9f8d72b21cb508984f395f291bf57</parent_flow>
+        <remote_trigger_id/>
+        <run_as>user</run_as>
+        <run_with_roles/>
+        <sc_callable>false</sc_callable>
+        <status>published</status>
+        <sys_class_name>sys_hub_flow_snapshot</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-06-23 09:49:23</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>28b041532ba1cb508984f395f291bf59</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_overrides/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-06-23 09:54:42</sys_updated_on>
+        <type>flow</type>
+        <version>2</version>
+    </sys_hub_flow_snapshot>
+    <sys_translated_text action="delete_multiple" query="documentkey=28b041532ba1cb508984f395f291bf59"/>
+    <sys_variable_value action="delete_multiple" query="document_key=28b041532ba1cb508984f395f291bf59"/>
+    <sys_hub_flow_stage action="delete_multiple" query="flow=28b041532ba1cb508984f395f291bf59"/>
+    <sys_flow_cat_variable_model action="delete_multiple" query="id=28b041532ba1cb508984f395f291bf59^sys_idNOT IN6cb041532ba1cb508984f395f291bf5a"/>
+    <sys_flow_cat_variable_model action="INSERT_OR_UPDATE">
+        <id>28b041532ba1cb508984f395f291bf59</id>
+        <name>Close WO After Tip Change</name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-06-23 09:49:23</sys_created_on>
+        <sys_id>6cb041532ba1cb508984f395f291bf5a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-06-23 09:49:23</sys_updated_on>
+    </sys_flow_cat_variable_model>
+    <sys_flow_cat_variable action="delete_multiple" query="flow_catalog_model=6cb041532ba1cb508984f395f291bf5a"/>
+    <sys_hub_flow_input action="delete_multiple" query="model=28b041532ba1cb508984f395f291bf59^sys_idNOT IN6cb041532ba1cb508984f395f291bf5c,a0b041532ba1cb508984f395f291bf71"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=document_id</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent>table_name</dependent>
+        <dependent_on_field>table_name</dependent_on_field>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>current</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">document_id</internal_type>
+        <label>Record</label>
+        <mandatory>true</mandatory>
+        <max_length>200</max_length>
+        <model display_value="Close WO After Tip Change">28b041532ba1cb508984f395f291bf59</model>
+        <model_id>28b041532ba1cb508984f395f291bf59</model_id>
+        <model_table>sys_hub_flow_snapshot</model_table>
+        <name>var__m_sys_hub_flow_input_28b041532ba1cb508984f395f291bf59</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-06-23 09:49:23</sys_created_on>
+        <sys_id>6cb041532ba1cb508984f395f291bf5c</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-06-23 09:54:42</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>true</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=6cb041532ba1cb508984f395f291bf5c"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,test_input_hidden=true,uiType=table_name</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>table_name</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">table_name</internal_type>
+        <label>Table Name</label>
+        <mandatory>false</mandatory>
+        <max_length>200</max_length>
+        <model display_value="Close WO After Tip Change">28b041532ba1cb508984f395f291bf59</model>
+        <model_id>28b041532ba1cb508984f395f291bf59</model_id>
+        <model_table>sys_hub_flow_snapshot</model_table>
+        <name>var__m_sys_hub_flow_input_28b041532ba1cb508984f395f291bf59</name>
+        <next_element/>
+        <order>101</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-06-23 09:49:24</sys_created_on>
+        <sys_id>a0b041532ba1cb508984f395f291bf71</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-06-23 09:54:42</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=a0b041532ba1cb508984f395f291bf71"/>
+    <sys_hub_flow_output action="delete_multiple" query="model=28b041532ba1cb508984f395f291bf59"/>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=28b041532ba1cb508984f395f291bf59"/>
+    <sys_hub_trigger_instance_v2 action="delete_multiple" query="flow=28b041532ba1cb508984f395f291bf59^sys_idNOT IN30b041532ba1cb508984f395f291bfc7"/>
+    <sys_hub_trigger_instance_v2 action="INSERT_OR_UPDATE">
+        <comment/>
+        <display_text/>
+        <flow display_value="Close WO After Tip Change">28b041532ba1cb508984f395f291bf59</flow>
+        <generation_source/>
+        <name>Created</name>
+        <published_version/>
+        <remote_sys_id/>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-06-23 09:49:24</sys_created_on>
+        <sys_id>30b041532ba1cb508984f395f291bfc7</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-06-23 09:49:24</sys_updated_on>
+        <trigger_definition display_value="Created">798916a0c31322002841b63b12d3ae7c</trigger_definition>
+        <trigger_inputs>H4sIAAAAAAAA/9VY227jNhD9FUFPXcAFdLHjOG+7SRYNsN2gjrd9CFKBkkibKE2qFKXEu8i/d6iLLevi2LGydZ4CkTR55vDMmWHuf5gM+ZiZF+YM+QybA5NyhSVHbLaKMAwrPexxtNRzS8RDpIRcmRdKJnhgEimWM7yMGFKwmCAWw6CQIZbmhT0wU8QSfLeKb0LYCX6fbVPsaRbT8P3kIcwj5gnlRVgS4VmeFD58KRp5SqLgHyxjWB/SGE5a/Vn8bKrXGDMaGbPNmmBBWSgxNy/uHwZmhCQcqTScH7UpqjEFJEATB1uBa7uOY1nO+dD2z1zfdkIXYcuCDev81GJQLTRtCMBPCvMQh2tuGgxKjMJbzlbrFQu4gJytJXqK6XfY/dzS6wgG7AHO59afXkFKPhwsBA3wbaSo4PlIjjOfFCxZ8q85fk0nJihhqqQTRpIY9sORhqxBFIjI3UI8TssDP1OeRVdMMhEgtv5CSknqJwrHmnBCGVDv5dzEIpEZ+un15e30yvvr4+zyt+upN72+m01vLmfXV+ZzFpf3b6J3zBEWWLw8nOe1Bj5TzPQFxqvYg5scmHEgaaQ+BoqmpRKfBxt1Xwoe0oyVhsKDcireVngZ/S6JW1anyIPKiaXQ/77+oynjfPAw3Z6dIRRi1KFbn1R0W428BZpqIaEa3S4FFyP7SHhoWf+TiAujeq2GHxFXsaeEh8LQq7AEKQ8b6xBFiNnV5jwYp/M5yJ7yKFHxi6LOY3t+UcEy4fADb30fTR1ntK35+0JjQHMPWVhyUwAmX4odpwk3BDeCRAIpyoB7NcrdjQyV1gK5WaJ5wSy5wwwHqiIG8i2ufv1O45jyeQX9+vBspHk6W1UhlKZ6zKEPfSZxk/S0Fk8tmQ/OZNsmxMfEscY6j23L9Yltja0RIqFrWYFTyeQmmE6UqiaJN8now/I5zsTI9rj9OsUFeKuaDXtpN90WfkmClkhhG5f9QLN7guZoaDX7cw/yv7Us8+GrWse0I7Seaz8KUwS/CMsY96ntezggYeIRnPUV7keExHMpEh7WXUjvaVD4u7WiJ9/zoTPdfexmhfFLcW0fTs0DN7SXwkV81YP7ucT2J3iILTA9F/zOH00mfoAcQsZnY+zYNffbwGjF9i5c74VrT9t00+WArcpN2wR/gPcdAbDhgwcDPN4BC2G2+l8+9z6c7nGBuQdQpce0lzUMb85oiMu5frO9cXS6ye9jM56cT4KRPR4HY3i1QMaTIfaRPXRGaDI+c89HtYxvQNkFU7Uw81PeMvoVqoF0uMG3fOq0HudvKdsYK6XL0eFVOluP8gMq9VJfiZEZipCGptO42Sw07jBUv+w121vVFmrRqNdw9CcY3zpad3dfBf+1BU6frycO7f0+1HRAObV2oiaSdJv1o59UeHg+mhC33WLIpM1iNmC6YZ58e7GnFNJOUbX1GfumXtqawZ2NwSuSqSaTasewo6XpixS7d1KctyPFPbqNKnOx8x35GrDvqIRlfcXr65jg2BOk1acpMYp/EeLQ8FeGWmAgk0GnDEcZ+tw+K0fe8jYKGQwbRcfSX43SNNfDvhIGTBjypwT+NoWqJoV+X8A4HKPRyO3ohyf1F3AboBfwnnzZOlgiaZvidtauw/at79lavSoZtK2IPetSr1G3F6fjom4tTy9FfXzh2fV+b0FxoiXl4T+gSQOQWh8AAA==</trigger_inputs>
+        <trigger_outputs/>
+        <trigger_type>record_create</trigger_type>
+        <updation_source/>
+    </sys_hub_trigger_instance_v2>
+    <sys_hub_action_instance_v2 action="delete_multiple" query="flow=28b041532ba1cb508984f395f291bf59^sys_idNOT IN30b041532ba1cb508984f395f291bf90,70b041532ba1cb508984f395f291bf91,74b041532ba1cb508984f395f291bf8c,b0b041532ba1cb508984f395f291bf92"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent display_value="Update Record">baf174c8c3c232002841b63b12d3aee4</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>f9d01dd2c31332002841b63b12d3aea1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Close WO After Tip Change">28b041532ba1cb508984f395f291bf59</flow>
+        <generation_source/>
+        <order>4</order>
+        <parent_ui_id>cb22f1c2-adb6-4ac4-b98b-d5525c55999f</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-06-23 09:49:24</sys_created_on>
+        <sys_id>30b041532ba1cb508984f395f291bf90</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-06-23 09:49:24</sys_updated_on>
+        <ui_id>77fc8066-2ccd-49ce-a9c0-4be6a8e2d8d4</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1UXU/jMBD8K1Ge2yhJG0T7dqJCOokDCRD3AFy0sTfUOsfO2Q6lV/W/3yZxPw44BBIPIN2jZ3ed2fFMrleh4OE0HCOPk0lywEbJaJTGcXo4ToqDUZGkfASISTgIFVRInQaZNpzO9yCbFlitWJGmZcLSIfDiYDgGNh4Wk8NiyLMszViWTSaTMhIOq/Wa5riwtYTllR8nhM2F5AZVOL2+HYQ1GPqSQxNOV49Kr6UqoUBJrecbro+5u2XdnrlmTYXK5WIDnvjJma8EX2dUoaGWThIPQnxwqDgSkRKkxUFYgeLgtFmGU2caAgwCP1Nyue2YC+X6RSt4sOI3fXkct30l0mbMi7A95l6gHi5n4OCCbmauMVu9tGBoe004ltBId7SP9Q1ntRNa9SMOCrmZ1rKp1GmvSLi9YO89GksksG73bJn3a5UXc70435A8FqqTxK8oNQO5PYFzRhSNa+msQpTYaVxBXQt1l9dG34tumKhU0Z2kQ1RKvaBvWnGnImAt74hUheiY8FkHX4ER7RLf6BoaXg9Cu7RHEqzdrUIa5r+alkm/mF8h71ToJMg7J7TDzIjafaFP3aMnvh74MMTpiw7DnaG6DNi9MFgHDm+aOB7x8Y+FNj9zpUmHHrmcY9BiwRxsUCCqABqnK3CC1JPLgEltkQdUdNRpdKFd4EQdGCQ/sE7FYEFVkq2WlBAeFMuu1SGbK8EEqOjG3KinIfsotN6W9Fe8wybpxwIlt888jE86/XyIrMO8f6i/w37pi8GVL27z/o6Bj/9H/gNHvsheshqb7Jy1d+cu9osq7z3zJHnf22Cd+drb7P8KThv7X3Zv/TzHTQIeYyf7s8FpX/DOz97N+IefyfZ+jU/v+3+5/fYPQwxyEe8JAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=30b041532ba1cb508984f395f291bf90"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Look Up Records">43400a1587003300663ca1bb36cb0b4b</action_type>
+        <action_type_parent display_value="Look Up Records">d1c56ec50b30030085c083eb37673a50</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>43400a1587003300663ca1bb36cb0b4b</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Close WO After Tip Change">28b041532ba1cb508984f395f291bf59</flow>
+        <generation_source/>
+        <order>5</order>
+        <parent_ui_id>93276d68-9fcb-463e-9f6c-76983e51ca97</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-06-23 09:49:24</sys_created_on>
+        <sys_id>70b041532ba1cb508984f395f291bf91</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-06-23 09:54:42</sys_updated_on>
+        <ui_id>dd86b0bd-b83e-4ac7-9429-8e3ad888717d</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VX22rjMBD9FeNnE+wmTbt9W1IKC71AG/rS3RWyLSeiiuSV5KRpyL/vyJIvJG43ARda9lEzo9GZmXNk+Wnj09S/8M+zURji6PT8LAyHwzAcj4cJjuJ4OE7iMB7FfuBzvCAQqXHMCCyXmBVm/YIw4TlDQqOcyEygEEkRw0rTHGmJk2ciFcSnVOUMrx/dtnsT401p7k2bmGROWSoJ9y+efgV+jiUcqYn0LzY7rkMxMxwTBqFTB3qnBr3O6yUqfdZ23d7m3VqHkKmBEgY+edGEpwQwZJgpEvgLzFOshVzXFklwesdZY5hTriGjb4JfFH2Fc89DE5cRqCoh1lcvkWuXNWeXWOMHLYtEF9KFJnNBE6JsP1KS4YLpSdtmA+5yTQW3W2zZdrdgxYLf2nb4dYJqOmApFIAguSnUIHdlZA9zsbqvUF5RXvbEOZlIMKtXWGtJ40IbPBufMLKARGiB85zyGcqlWNJyM2BZDGYMFoOMiRUcquiMD3BigA+gr3hwBfbL0vyIJTVV3EAa2AyAKAOGIDtCJQpZtnKJElao0iExVzaXvw18tVYThpVqKoeWoz+FwW374CpGtmlmSyJprr9DiiVxxW2Dg2RzGjaUSwRPqUGhWtrBZVK0EvIZlfT6WUCeFAZNfgNSRFNr2GwmQChNUhQNkkJC7/XA+rfbfWn1lLVPMZadqMQ4abeiqz1Olnu2664ETpZRb7KEOr6SMM1YP50uj1eabcE/5JacvUuy04ZPSkiNbC9betvXytE8PwBCxfM7w0wvXr+FytE8o4SlXV+fK+PY+fqc/J9fn09JcgCUIjs9yhnl5VMCgH4U+8P3r9hvOzwr6dVwv7RhlXR8LzwtvNejlXAAnEoJD3C2N7V4OiBW931Jmd27vjI6AQx7E8DwpB8BbOoy60Z29Lx6PZppVvGvJh7vxgMFWxuibZfAjjozOvbMk+2+gIdHKbhNNuu5fINzPT8z31Bk8JFXwBy2uvOQ1S9a0XRGdHN6FZUKvcLsucvvGIeqQZXlfcCTdfSubMdRI1FQCpJEwfDab9YInkf7d0gUWPNxV8gBWKp23OAX774G04nQXSOgdDIrZ9O+R37UVkfyUY8Pxk/7Ja2G1anBamZf4k+vPyH8+gslkHlp9BAAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=70b041532ba1cb508984f395f291bf91"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Look Up Records">43400a1587003300663ca1bb36cb0b4b</action_type>
+        <action_type_parent display_value="Look Up Records">d1c56ec50b30030085c083eb37673a50</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>43400a1587003300663ca1bb36cb0b4b</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Close WO After Tip Change">28b041532ba1cb508984f395f291bf59</flow>
+        <generation_source/>
+        <order>1</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-06-23 09:49:24</sys_created_on>
+        <sys_id>74b041532ba1cb508984f395f291bf8c</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-06-23 09:49:24</sys_updated_on>
+        <ui_id>165980a8-c283-4d8d-96cb-e19a096eb998</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VW32/aMBD+V1CeIxQaSjveJqpKlVqQ2qp76DrLiR2wapLMdqAU8b/v/COBQcqgS6VOe4pyd/bdffd9th+XHiNe3wuSbhDgzun5WRCEYRD0emGMO1EU9uIoiE6/eL6X4imFSJkJhdQip2CaYV5UNixjMBEmc44XD86DWyprvYI9njBOBE29/uOT7+VYwG6KCq+/3HIdWg7HEeUQege5W/e2npoSzacPOTIWl//XbumgNGaC6FJC36MviqaEQg0J5pL63hSnBKtMLCqLoJiMUr42TFiqYDdPB79I9gr5whMdl1DoKqbWV/0iB5E1JxdY4TslilgVwoXaYiXgsazarICswdyVH6z8dfyrjsfb8YRuLuisAG9CE1xwNXhfzs6xOU90TtvgKFcsg6l7oZ4LjnjZfsaLaTq0s/SqCh9qyGY9F29wrpAANs31QPWE3LiSu0k2vy2ncclSU5dz8izGvPrDSgkWFUrjsvQSghJGOUEs5SzVmWBsmj6U0ylkQFOc5ywdo1xkM2Z2hV6m7TGHn3bCs7nGgo3TNo51520gFm5fgv3CmB+wYBqFG9gGFvs64QSWunxIxoLlCs0ZGVO1zl5GkUzNMX+u8zvGoXJQpj1v5XtyIQccS7kGG2iKfhYaAwu9Qw+ZQZklpoqv0MGMOqA0B4xs47O9sj3dkqgd9AZfds+Po0+OA0ooURhpRraixVtVuaPDztxE/H58XGpHa2gdJb0bO0LOg2aOkDqJ70rwKAXuSktT7S+U9YECqlPs8cS32PyB/d29l1avs+YZDBkJKgFSucH+ThAEuwro+NZ8nAwOqKWUwQ1+ad1WxdRW6JQAJKVjA+ymDK4qq9NAtzENdD+vBsph1d5A5cwavoA+RibNXwPn+19vwZpmcZYSpmvc1EE8JRGK2fcCVpPlcgBMUZSgTjsuBECm2oysVj+kAutwdN+6GoZ+1z/bVc679zlOagd0W0ptsNluHQTla3Xbdl23QfkEa1BuwecV3D9y6XzQ3bKfZN1ozSe73VpN8ymyRNnRx7dMPLdGztck5005JefvXT1b5Tmmm9+6x5VZtvW4Cv7Px9XnvDagIMaBIciOUGaFMFDOUMwLaRwCp9Lu1eAl8/QLCaH5JrMQAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=74b041532ba1cb508984f395f291bf8c"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent display_value="Update Record">baf174c8c3c232002841b63b12d3aee4</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>f9d01dd2c31332002841b63b12d3aea1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Close WO After Tip Change">28b041532ba1cb508984f395f291bf59</flow>
+        <generation_source/>
+        <order>7</order>
+        <parent_ui_id>2c32b0b6-5f3a-442b-b95b-4b78421c995f</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-06-23 09:49:24</sys_created_on>
+        <sys_id>b0b041532ba1cb508984f395f291bf92</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-06-23 09:49:24</sys_updated_on>
+        <ui_id>5249b1c2-48b7-4002-892f-e9f12fffa4b9</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VVy04bMRT9lcjrJJpXKMmuIkKqREECxKZF1rV9Byw89tT2AGmUf69nxpNEgHhIbFCX9+lzTu7J/FoTKciCFCiSdJ4e8DzN8yxJssMiZQc5SzORA2JKxkRDhaHTIjdWhPgeVNMm1uuM5xlL2MFkVuYwKYqMTdh8xiYF+3ZYZCmfz2flVHqsNpswJ6SrFayu4njI8FuphEVNFr+ux6QGG17yaMli/aT0XqgKGKrQej5gfYrdr+o2FoY3FWpP5ZA8iZPLWBn9WIZKGGrhpMmY4KNHLTAAKUE5HJMKtABv7IosvG1CwiKIM61W245bqX1PtIJHJ/+Gl4uk7SsxMONRhG1Io0B9ulyCh4uwmfvGbvUykqPrNRFYQqP80X6ubzirvTS6H/HA1DBtVFPp014Rsl2w93s0LoDAuuXZIu9plRe35uF8AHksdSdJpKgMB7WNwHsrWeNbOGuCCjuNK6hrqW9obc297IYDlGp6o0IwLZV5CG86eaOnwFvc06AqTI9Dftmlr8DKlsTPsCYMb8bErdyRAud2VIKG9E/TIumJRQq0U6GTgHaX0A5zK2v/PTx1jxH4ZhzNwGavXRif7w5qb+fOEI8UUNeKGk8D0tLQhFrDQuRlTb0FfofWPTfCedszupT16HLX8zFrvAP4YI3L7iBeJhLd8Sx3sj87Ou0L0RuzT/PG4VfyRqTx5c3xliWS7NU/3b1L6lzg9uwA3UL6YOwd7Y7ld5Mkuej2P3fBG90f88M7UA9+OJaohHuBxmAGrAJMj7Sn9cQQsTi6isXtB+MTvxjJV/LFf/PNuP4HTWCPU0IJAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=b0b041532ba1cb508984f395f291bf92"/>
+    <sys_hub_sub_flow_instance_v2 action="delete_multiple" query="flow=28b041532ba1cb508984f395f291bf59"/>
+    <sys_hub_flow_logic_instance_v2 action="delete_multiple" query="flow=28b041532ba1cb508984f395f291bf59^sys_idNOT INacb041532ba1cb508984f395f291bf84,b0b041532ba1cb508984f395f291bf8a,b8b041532ba1cb508984f395f291bf87"/>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">88ec38932b61cb508984f395f291bf67</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Close WO After Tip Change">28b041532ba1cb508984f395f291bf59</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>2</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-06-23 09:49:24</sys_created_on>
+        <sys_id>acb041532ba1cb508984f395f291bf84</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-06-23 09:54:42</sys_updated_on>
+        <ui_id>93276d68-9fcb-463e-9f6c-76983e51ca97</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1VXWvbMBT9K0PPTrCdONh5K2kLhbUZbSiMUcy1LCdiiuVJchLP5L/vyl8JS2Ar6+PerKN7r845PrJrIktTlEav5I3WfJ2T+bc3h/DcYvhckxy2jMwJlXnKDZc5ccgORGmxuvZmQRS6EI6oH05G0zRMR9GMJiPmReBGM5ZEUTh+ZlSqVB+PDy9Py9Xd45fVVxyScl0IqF4/YhbdcJEq1pEvQCFnwxSZ179t8RSPiiDIAs8N6MSfTXzX9cOpl8wmieenE2DTGQ4UkDCBpYsz1VeMMFVhIW0Uz9fd+nPX+tKDyNdS8V2HsINhecqQRAZCM4dsIU/BSFWRuVElAopBusxFNVRseG5wGrG1B81/MjvJdW1lxlAXZe3usIw7Y1s4uwUDSKWkplRdKd1ITpluHUlZBqUwi3OsLVgWjcqmxUAi+m4pym3+1JpBhgH9e0Sk1EiCFVap5d4JyV42cv/cs7zneeNKtykkBTGswKB3SWksn5owwbY4KN5CUaCjcaHkjjfNyGU7XgtcjDMh93ioTfAYqCU+RmNhfI/4bQO/guJWxSOOwWbMgo41VbzotTWHk6NDdKUXArQ+aURz4x+lZdgq7rTFrT22pRl0gwfvWCfj6FzenbgBThfo7sA1XrOLyzDg7wt25kLmRdS7HmyYXAv2pzavl/Huub4n494fMt4hfxXyIPif8X/OuKWZgOY0br7oOM5+Zj4w5G82zO2hg9mUa+S2sthD/x+xGxUmitNzaC/Vd6vqhB1/AXafbtWRBgAA</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">2f3f3c9b2b61cb508984f395f291bf56</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Close WO After Tip Change">28b041532ba1cb508984f395f291bf59</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="For Each">098e1dc5c3e232002841b63b12d3ae33</logic_definition>
+        <order>6</order>
+        <outputs_assigned/>
+        <parent_ui_id>93276d68-9fcb-463e-9f6c-76983e51ca97</parent_ui_id>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-06-23 09:49:24</sys_created_on>
+        <sys_id>b0b041532ba1cb508984f395f291bf8a</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-06-23 09:54:42</sys_updated_on>
+        <ui_id>2c32b0b6-5f3a-442b-b95b-4b78421c995f</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/51TXW+jMBD8L35OEB9RQvJWtapU6e4qpVVfThVa7CWxztjUNkkp4r/fOhBa9bFPsOPd2ZnB9My0vmm9ezY3zsmDZru/rwsmdcDovWcaamQ7Jj3Wji3YCVQb6r4XIl+XcSmWZZ7hcgV8s9yu0u0yxwxEnuebZCOiPXJjhRsGGhXSNQq6l58z8KNUwuIksgFL2jxatuu/HUlBC5KtqLZJvOVZus7SOE7zVVKuszJJRQYo1kSooERFrQ+Tu29mfdeE0o4SJuDXNLOfUXoEEWm8YPjuUQuk9RUohwtWgxbgje3YztuWAIsgHrXq5o6j1J7oWOh9d/KDNiZxHBorJEMcx8O5LKYcR7i6Aw9PRM19a6dWfjSSoxujEFhBq/ztV2xseGy8NHoc8VCq67RRba3/jEmwmeD62QhpHYnAJhgN0icf1dPRnPdXlfdSX0KZDpXhoOYKvLeybH3Q0zNUWBNRUUPTSH0oGmtO8jJMWurooKiIKmXOtDRc0Qh4EB5RrhDdE353gV/AyuDiN9HQ8LBgrnO3Cpz79EIhFm9tUDI6mzwUYwxhhFvZ+BtacMJJ7vAabv3IPWfKpSMJzwF7uP4r4aCjGyT5V+hs7L8g/hMb/gPR/IcWdQMAAA==</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">b01df0d32b61cb508984f395f291bf07</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Close WO After Tip Change">28b041532ba1cb508984f395f291bf59</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="For Each">098e1dc5c3e232002841b63b12d3ae33</logic_definition>
+        <order>3</order>
+        <outputs_assigned/>
+        <parent_ui_id>93276d68-9fcb-463e-9f6c-76983e51ca97</parent_ui_id>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-06-23 09:49:24</sys_created_on>
+        <sys_id>b8b041532ba1cb508984f395f291bf87</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-06-23 09:54:42</sys_updated_on>
+        <ui_id>cb22f1c2-adb6-4ac4-b98b-d5525c55999f</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/51TXW+cMBD8L37mEB8pgnuLEkWK1DbSJcpLFZ0We7mzamxqm7tQxH/v+uBIlMc+wY53Z2cGMzLT+6737sXcOicPmm1/vUVM6oDR+8g0tMi2THpsHYvYCVQf6nFMi29VmUC54VmZb25EKTZVwesNphUkVYF1VZXxDrmxwk0TjQrpOgXD6/8z8KNUwuIisgNL2jxath2/HElBC9JKNFWaVDzPijxLkqy8Sesir9NM5ICiIEIFNSpqfVzcfTHrhy6UdpawAN+Xmd2K0iOIyJKI4btHLZDWN6AcRqwFLcAbO7Cttz0BFkE8aTWsHUepPdGx0Pvu5F/amCZJaGyQDHGcD9dyv+Q4w809eHgmau57u7Tyo5Ec3RyFwAZ65e8+Y3PDU+el0fOIh1pdp43qW/1zToKtBNfPRkjvSAR2wWiQvvhono/mvLuqfJD6EspyqAwHtVbgvZV174OekaHCloj2LXSd1Id9Z81JXoZJSxsfFBVxo8yZloYrGgMPwmPKFeIHwu8v8CtYGVz8IBoaniLmBnenwLkPLxTi/k8flMzOFg/7OYYwwq3s/C0tOOEid3oLt37mXjPl0pGEl4A9Xv+VcDDQDZL8M3Q29ncQ/4FN/wAb8HYXdQMAAA==</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_pill_compound action="delete_multiple" query="attached_to=28b041532ba1cb508984f395f291bf59"/>
+    <sys_hub_flow_variable action="delete_multiple" query="model=28b041532ba1cb508984f395f291bf59"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_variable_28b041532ba1cb508984f395f291bf59"/>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>table_name</element>
+        <help/>
+        <hint/>
+        <label>Table Name</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_28b041532ba1cb508984f395f291bf59</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-06-23 09:49:24</sys_created_on>
+        <sys_id>20b041532ba1cb508984f395f291bf79</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-06-23 09:49:24</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>current</element>
+        <help/>
+        <hint/>
+        <label>Record</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_28b041532ba1cb508984f395f291bf59</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-06-23 09:49:24</sys_created_on>
+        <sys_id>a4b041532ba1cb508984f395f291bf6d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-06-23 09:49:24</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_input_28b041532ba1cb508984f395f291bf59"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_output_28b041532ba1cb508984f395f291bf59"/>
+    <sys_hub_flow action="UPDATE">
+        <sys_id>b3e9f8d72b21cb508984f395f291bf57</sys_id>
+        <latest_snapshot>28b041532ba1cb508984f395f291bf59</latest_snapshot>
+        <compiler_build>glide-zurich-07-01-2025__patch10-hotfix3-07-01-2026_07-02-2026_1215.zip</compiler_build>
+        <version_record/>
+    </sys_hub_flow>
+    <sys_flow_trigger_plan action="delete_multiple" query="plan_id=b3e9f8d72b21cb508984f395f291bf57^sys_idNOT INbcb081532ba1cb508984f395f291bf04"/>
+    <sys_flow_trigger_plan action="INSERT_OR_UPDATE">
+        <binding_strategy>com.snc.process_flow.engine.binding.OncePerRecord</binding_strategy>
+        <plan>{"type":"PlanProxy","persistor":{"@class":".ChunkingPlanPersistor","table":"sys_flow_trigger_plan","id":"bcb081532ba1cb508984f395f291bf04","name":"plan","plan_signature":null}}</plan>
+        <plan_id>b3e9f8d72b21cb508984f395f291bf57</plan_id>
+        <snapshot>433a08322b8e47d08984f395f291bf82</snapshot>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-06-23 09:49:25</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>bcb081532ba1cb508984f395f291bf04</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_overrides/>
+        <sys_scope/>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-06-23 09:54:43</sys_updated_on>
+        <trigger display_value="">2ae14d572ba1cb508984f395f291bfc2</trigger>
+    </sys_flow_trigger_plan>
+    <sys_flow_subflow_plan action="delete_multiple" query="plan_id=b3e9f8d72b21cb508984f395f291bf57"/>
+</record_update>

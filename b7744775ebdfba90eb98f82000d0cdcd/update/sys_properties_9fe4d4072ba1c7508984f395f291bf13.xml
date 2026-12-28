@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_properties">
+    <sys_properties action="INSERT_OR_UPDATE">
+        <choices/>
+        <description>CBM activity formatter fields</description>
+        <ignore_cache>false</ignore_cache>
+        <is_private>false</is_private>
+        <name>glide.ui.x_aenpl_ot_perfo_0_cbm_activity.fields</name>
+        <read_roles/>
+        <suffix>x_aenpl_ot_perfo_0</suffix>
+        <sys_class_name>sys_properties</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-06-22 11:59:40</sys_created_on>
+        <sys_id>9fe4d4072ba1c7508984f395f291bf13</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>glide.ui.x_aenpl_ot_perfo_0_cbm_activity.fields</sys_name>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name>sys_properties_9fe4d4072ba1c7508984f395f291bf13</sys_update_name>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-06-22 11:59:40</sys_updated_on>
+        <type>string</type>
+        <value>actual_value</value>
+        <write_roles/>
+    </sys_properties>
+    <sys_translated_text action="delete_multiple" query="documentkey=9fe4d4072ba1c7508984f395f291bf13"/>
+</record_update>

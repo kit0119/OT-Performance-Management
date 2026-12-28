@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($scope) {
+  var c = this;
+
+  
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.ot-widget {&#13;
+  font-family: Arial, sans-serif;&#13;
+  padding: 16px;&#13;
+  background: #fff;&#13;
+}&#13;
+&#13;
+.header {&#13;
+  margin-bottom: 12px;&#13;
+}&#13;
+&#13;
+.title {&#13;
+  font-size: 18px;&#13;
+  font-weight: 700;&#13;
+}&#13;
+&#13;
+.subtitle {&#13;
+  font-size: 13px;&#13;
+  color: #666;&#13;
+  margin-top: 4px;&#13;
+}&#13;
+&#13;
+.legend {&#13;
+  display: flex;&#13;
+  gap: 18px;&#13;
+  margin-bottom: 12px;&#13;
+  font-size: 13px;&#13;
+}&#13;
+&#13;
+.key {&#13;
+  display: inline-block;&#13;
+  width: 12px;&#13;
+  height: 12px;&#13;
+  margin-right: 6px;&#13;
+  border-radius: 2px;&#13;
+}&#13;
+&#13;
+.key.expected {&#13;
+  background: #4e79a7;&#13;
+}&#13;
+&#13;
+.key.actual {&#13;
+  background: #2ca02c;&#13;
+}&#13;
+&#13;
+.chart {&#13;
+  display: flex;&#13;
+  gap: 12px;&#13;
+  height: 320px;&#13;
+  border: 1px solid #ddd;&#13;
+  border-radius: 8px;&#13;
+  padding: 16px;&#13;
+  box-sizing: border-box;&#13;
+}&#13;
+&#13;
+.y-axis {&#13;
+  width: 40px;&#13;
+  display: flex;&#13;
+  flex-direction: column;&#13;
+  justify-content: space-between;&#13;
+  align-items: flex-end;&#13;
+  font-size: 12px;&#13;
+  color: #666;&#13;
+  padding-right: 6px;&#13;
+}&#13;
+&#13;
+.plot-area {&#13;
+  flex: 1;&#13;
+  position: relative;&#13;
+  display: flex;&#13;
+  align-items: flex-end;&#13;
+}&#13;
+&#13;
+.grid-lines {&#13;
+  position: absolute;&#13;
+  inset: 0;&#13;
+  display: flex;&#13;
+  flex-direction: column;&#13;
+  justify-content: space-between;&#13;
+  pointer-events: none;&#13;
+}&#13;
+&#13;
+.grid-lines div {&#13;
+  border-top: 1px solid #eee;&#13;
+}&#13;
+&#13;
+.bars-row {&#13;
+  width: 100%;&#13;
+  height: 100%;&#13;
+  display: flex;&#13;
+  align-items: flex-end;&#13;
+  justify-content: space-around;&#13;
+  position: relative;&#13;
+  z-index: 1;&#13;
+  padding-bottom: 28px;&#13;
+}&#13;
+&#13;
+.day-group {&#13;
+  width: 30%;&#13;
+  display: flex;&#13;
+  flex-direction: column;&#13;
+  align-items: center;&#13;
+}&#13;
+&#13;
+.bar-group {&#13;
+  width: 100%;&#13;
+  height: 230px;&#13;
+  display: flex;&#13;
+  gap: 8px;&#13;
+  align-items: flex-end;&#13;
+  justify-content: center;&#13;
+}&#13;
+&#13;
+.bar {&#13;
+  width: 26px;&#13;
+  border-radius: 4px 4px 0 0;&#13;
+}&#13;
+&#13;
+.bar.expected {&#13;
+  background: #4e79a7;&#13;
+}&#13;
+&#13;
+.bar.actual.red {&#13;
+  background: #e74c3c;&#13;
+}&#13;
+&#13;
+.bar.actual.green {&#13;
+  background: #2ca02c;&#13;
+}&#13;
+&#13;
+.x-label {&#13;
+  margin-top: 8px;&#13;
+  font-size: 12px;&#13;
+  color: #333;&#13;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id/>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>Copy of prodCompare</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function () {
+
+	data.points = [
+  { date: '06 Jul', expected: 28, actual: 7 },
+  { date: '07 Jul', expected: 35, actual: 9 },
+  { date: '08 Jul', expected: 12, actual: 00 },
+  { date: '09 Jul', expected: 00, actual: 10 }
+];
+//   data.blocks = [];
+//   data.maxValue = 1;
+
+//   if (input && input.action == "filter") {
+//     data.start_date = input.start_date;
+//     data.end_date = input.end_date;
+//     data.shift = input.shift;
+
+//     /*
+//     // Real table logic - keep commented for now
+//     var gr = new GlideRecord('u_ot_oracle_prod');
+//     gr.addQuery('u_date', '>=', input.start_date);
+//     gr.addQuery('u_date', '<=', input.end_date);
+
+//     if (input.shift) {
+//       gr.addQuery('u_shift', input.shift);
+//     }
+
+//     gr.query();
+//     while (gr.next()) {
+//       data.blocks.push({
+//         block: gr.getValue('u_block_name'),
+//         expected: parseFloat(gr.getValue('u_expected')) || 0,
+//         actual: parseFloat(gr.getValue('u_actual')) || 0
+//       });
+//     }
+//     */
+
+//     // Demo data for now
+//     data.blocks = [
+//       { block: 'D1 Block', expected: 10, actual: 8 },
+//       { block: 'J3 Block', expected: 12, actual: 12 },
+//       { block: 'K Block', expected: 9, actual: 11 },
+//       { block: 'S Block', expected: 15, actual: 13 }
+//     ];
+//   } else {
+//     // Initial demo data
+//     data.blocks = [
+//       { block: 'D1 Block', expected: 10, actual: 8 },
+//       { block: 'J3 Block', expected: 12, actual: 12 },
+//       { block: 'K Block', expected: 9, actual: 11 },
+//       { block: 'S Block', expected: 15, actual: 13 }
+//     ];
+//   }
+
+//   data.maxValue = 1;
+//   for (var i = 0; i < data.blocks.length; i++) {
+//     data.maxValue = Math.max(data.maxValue, data.blocks[i].expected, data.blocks[i].actual);
+//   }
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-07-28 12:58:54</sys_created_on>
+        <sys_id>9f1b35623b5acf108ff7ceb643e45ae7</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Copy of prodCompare</sys_name>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name>sp_widget_9f1b35623b5acf108ff7ceb643e45ae7</sys_update_name>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-07-28 12:58:54</sys_updated_on>
+        <template><![CDATA[<div class="ot-widget">
+  <div class="header">
+    <div class="title">Expected vs Actual by Date</div>
+    <div class="subtitle">06 Jul 2026 to 08 Jul 2026</div>
+  </div>
+
+  <div class="legend">
+    <div><span class="key expected"></span>Expected</div>
+    <div><span class="key actual"></span>Actual</div>
+  </div>
+
+  <div class="chart">
+    <div class="y-axis">
+      <span>40</span>
+      <span>30</span>
+      <span>20</span>
+      <span>10</span>
+      <span>0</span>
+    </div>
+
+    <div class="plot-area">
+      <div class="grid-lines">
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+
+      <div class="bars-row">
+        <div class="day-group">
+          <div class="bar-group">
+            <div class="bar expected" style="height:70%;"></div>
+            <div class="bar actual red" style="height:17%;"></div>
+          </div>
+          <div class="x-label">06 Jul</div>
+        </div>
+
+        <div class="day-group">
+          <div class="bar-group">
+            <div class="bar expected" style="height:88%;"></div>
+            <div class="bar actual red" style="height:22%;"></div>
+          </div>
+          <div class="x-label">07 Jul</div>
+        </div>
+
+        <div class="day-group">
+          <div class="bar-group">
+            <div class="bar expected" style="height:30%;"></div>
+            <div class="bar actual red" style="height:25%;"></div>
+          </div>
+          <div class="x-label">08 Jul</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>]]></template>
+    </sp_widget>
+</record_update>

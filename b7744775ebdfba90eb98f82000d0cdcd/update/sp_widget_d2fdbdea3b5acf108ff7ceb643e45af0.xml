@@ -1,0 +1,393 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller=function($scope, $timeout, spModal) {
+  var c = this;
+  c.scannerActive = false;
+  c.scanSuccess = false;
+  c.html5QrcodeScanner = null;
+  c.data = {
+    serial: "SN123W21",
+    scanValue: "",
+    status: "Waiting for scan",
+    assetTitle: "Siemens S7-1500 PLC",
+    assetDesc: "Primary packaging line controller serving carton feed, label verification, and downstream conveyor sequencing.",
+    make: "Siemens",
+    model: "S7-1516-3 PN/DP",
+    manufacturer: "Siemens AG",
+    site: "Plant 3 · Delhi NCR",
+    upstream: "Carton feeder PLC-05",
+    downstream: "Conveyor gateway OT-GW-22",
+    health: "92%",
+    healthText: "Stable with watch items",
+    eol: "31 Dec 2028",
+    eolText: "OEM support expires in 31 months",
+    serviceVal: "Maintenance plan active",
+    serviceText: "Recommended action: start lifecycle refresh assessment in Q1 2028.",
+    freq: "Quarterly"
+  };
+
+  function clearScanner() {
+    if (c.html5QrcodeScanner) {
+      try { c.html5QrcodeScanner.clear(); } catch (e) {}
+      c.html5QrcodeScanner = null;
+    }
+  }
+ console.log("Logged in User ID:", c.data.caller_sys_id);
+
+  function applyDemoData(serial) {
+    c.data.serial = serial || "SN123W21";
+    c.data.scanValue = c.data.serial;
+    c.data.status = "Device found";
+    c.scanSuccess = true;
+
+    c.data.assetTitle = "Siemens S7-1500 PLC";
+    c.data.assetDesc = "Primary packaging line controller serving carton feed, label verification, and downstream conveyor sequencing.";
+    c.data.make = "Siemens";
+    c.data.model = "S7-1516-3 PN/DP";
+    c.data.manufacturer = "Siemens AG";
+    c.data.site = "Plant 3 · Delhi NCR";
+    c.data.upstream = "Carton feeder PLC-05";
+    c.data.downstream = "Conveyor gateway OT-GW-22";
+    c.data.health = "92%";
+    c.data.healthText = "Stable with watch items";
+    c.data.eol = "31 Dec 2028";
+    c.data.eolText = "OEM support expires in 31 months";
+    c.data.serviceVal = "Maintenance plan active";
+    c.data.serviceText = "Recommended action: start lifecycle refresh assessment in Q1 2028.";
+    c.data.freq = "Quarterly";
+  }
+
+  c.startScan = function() {
+    if (typeof Html5QrcodeScanner === "undefined") {
+      alert("html5-qrcode is not loaded. Add it as a widget dependency.");
+      return;
+    }
+
+    c.scannerActive = true;
+    c.scanSuccess = false;
+    c.data.status = "Scanning...";
+
+    $timeout(function() {
+      clearScanner();
+      c.html5QrcodeScanner = new Html5QrcodeScanner("reader", { fps: 10, qrbox: 250 }, false);
+
+      c.html5QrcodeScanner.render(
+        function(decodedText) {
+          $scope.$applyAsync(function() {
+            c.scannerActive = false;
+            applyDemoData(decodedText);
+          });
+          clearScanner();
+        },
+        function() {}
+      );
+    }, 100);
+  };
+
+  c.uploadImage = function() {
+    alert("Upload flow can be added later");
+  };
+
+  c.resetPage = function() {
+    c.scannerActive = false;
+    c.scanSuccess = false;
+    clearScanner();
+    c.data.scanValue = "";
+    c.data.status = "Waiting for scan";
+  };
+
+  $scope.$on("$destroy", function() {
+    clearScanner();
+  });
+	
+
+c.onCreateNewRecord = function() {
+    c.data.action = "getFormDetails";
+    c.data.serial = c.data.serial;
+
+    c.server.update().then(function() {
+
+        spModal.open({
+            title: 'Create New Record',
+            widget: 'widget-form',
+            widgetInput: {
+                table: 'wm_order',
+                sys_id: '-1',
+                query: 'caller=' + c.data.caller_sys_id +
+                       '^company=1c24155b3b984354d324867e53e45a03' +
+                       '^location=b18038472bd4cf50c8b9fedba291bfb8' +
+                       '^cmdb_ci=' + c.data.cmdb
+            },
+            size: 'lg'
+        });
+
+    });
+};
+}]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.ot-scan-widget{font-family:Inter,Arial,Helvetica,sans-serif;background:#f6f3ee;color:#111;padding:18px;border-radius:18px}&#13;
+.ot-scan-widget *{box-sizing:border-box}&#13;
+.ot-scan-widget .card{background:rgba(255,255,255,.72);border:1px solid rgba(232,226,218,.9);border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.04);backdrop-filter:blur(6px);margin-bottom:14px}&#13;
+.ot-scan-widget .hero{display:flex;justify-content:space-between;gap:18px;padding:18px 22px;align-items:flex-start}&#13;
+.ot-scan-widget .eyebrow{font-size:12px;letter-spacing:.18em;color:#4c5a58;font-weight:700;text-transform:uppercase}&#13;
+.ot-scan-widget h1{margin:6px 0 8px;font-size:42px;line-height:1.05;letter-spacing:-.03em}&#13;
+.ot-scan-widget .sub{margin:0;color:#6f6f6f;font-size:15px;max-width:720px;line-height:1.5}&#13;
+.ot-scan-widget .hero-right{min-width:290px;display:flex;flex-direction:column;gap:10px;align-items:flex-end}&#13;
+.ot-scan-widget .btnrow{display:flex;gap:10px;width:100%;justify-content:flex-end}&#13;
+.ot-scan-widget .btn{border:none;cursor:pointer;border-radius:12px;padding:12px 18px;font-weight:700;font-size:14px;min-width:146px}&#13;
+.ot-scan-widget .btn-primary{background:#0f7b72;color:#fff}&#13;
+.ot-scan-widget .btn-secondary,.ot-scan-widget .btn-ghost{background:#f2efeb;color:#1c1c1c}&#13;
+.ot-scan-widget .scanbar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;padding:14px 18px;align-items:center}&#13;
+.ot-scan-widget .scanitem{display:flex;flex-direction:column;gap:6px}&#13;
+.ot-scan-widget .left{text-align:left;align-items:flex-start}&#13;
+.ot-scan-widget .center{text-align:center;align-items:center}&#13;
+.ot-scan-widget .right{text-align:right;align-items:flex-end}&#13;
+.ot-scan-widget .scanlabel{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#7a7a7a;font-weight:700}&#13;
+.ot-scan-widget .scanvalue{font-size:18px;font-weight:800;color:#222}&#13;
+.ot-scan-widget .preview{padding:14px;min-height:280px;position:relative}&#13;
+.ot-scan-widget #reader{width:100%;max-width:100%}&#13;
+.ot-scan-widget .previewbox{height:230px;border-radius:14px;border:1px dashed #d8d1c8;background:repeating-linear-gradient(135deg,#f7f5f1,#f7f5f1 12px,#fbfaf8 12px,#fbfaf8 24px);display:flex;align-items:center;justify-content:center;color:#6e6e6e;text-align:center;padding:20px}&#13;
+.ot-scan-widget .grid{display:grid;grid-template-columns:1.35fr 1fr;gap:14px}&#13;
+.ot-scan-widget .section{padding:14px}&#13;
+.ot-scan-widget .section h2{margin:0 0 8px;font-size:14px;letter-spacing:.16em;color:#7f7a73;text-transform:uppercase}&#13;
+.ot-scan-widget .profile-top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:14px}&#13;
+.ot-scan-widget .title{font-size:24px;font-weight:800;margin:0 0 6px}&#13;
+.ot-scan-widget .title.small{font-size:22px}&#13;
+.ot-scan-widget .desc{margin:0;color:#6f6f6f;line-height:1.5;font-size:14px;max-width:560px}&#13;
+.ot-scan-widget .health{background:#f5f2ec;border:1px solid #e8e2da;border-radius:12px;padding:14px;min-width:140px}&#13;
+.ot-scan-widget .health .k,.ot-scan-widget .mini .k,.ot-scan-widget .sidecard .k{font-size:12px;color:#7a7a7a}&#13;
+.ot-scan-widget .health .v{font-size:30px;font-weight:900;margin:4px 0}&#13;
+.ot-scan-widget .health .s,.ot-scan-widget .sidecard .s{font-size:12px;color:#6e6e6e}&#13;
+.ot-scan-widget .mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}&#13;
+.ot-scan-widget .mini,.ot-scan-widget .sidecard{border:1px solid #e8e2da;background:#fff;border-radius:12px;padding:12px;min-height:72px}&#13;
+.ot-scan-widget .mini .v,.ot-scan-widget .sidecard .v{font-size:14px;font-weight:700;color:#222}&#13;
+.ot-scan-widget .sidegrid{display:grid;grid-template-rows:auto auto auto;gap:10px}&#13;
+.ot-scan-widget .sidecard{min-height:126px}&#13;
+.ot-scan-widget .pill{display:inline-block;margin-top:8px;padding:6px 10px;border-radius:999px;background:#eef0ec;color:#6e6e6e;font-size:12px}&#13;
+.ot-scan-widget .two-bottom{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}&#13;
+.ot-scan-widget .event{display:flex;align-items:flex-start;gap:12px;border:1px solid #e8e2da;background:#fff;border-radius:12px;padding:12px;margin-top:10px}&#13;
+.ot-scan-widget .badge{width:36px;height:36px;border-radius:10px;background:#dce8e7;color:#255a56;display:flex;align-items:center;justify-content:center;font-weight:900}&#13;
+.ot-scan-widget .event h3{margin:0 0 4px;font-size:15px}&#13;
+.ot-scan-widget .event p,.ot-scan-widget .tiny{margin:0;color:#6f6f6f;font-size:13px;line-height:1.5}&#13;
+.ot-scan-widget .date{margin-left:auto;color:#7a8a92;font-size:12px;background:#eaf0f3;padding:6px 10px;border-radius:999px;white-space:nowrap}&#13;
+.ot-scan-widget .opscard{border:1px solid #e8e2da;background:#fff;border-radius:12px;padding:14px;margin-top:10px}&#13;
+.ot-scan-widget .opsrow{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px}&#13;
+.ot-scan-widget .n{font-size:28px;font-weight:900}&#13;
+.ot-scan-widget .tagrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}&#13;
+.ot-scan-widget .tag{background:#efe9e4;border-radius:999px;padding:6px 10px;font-size:12px;color:#6d625b}&#13;
+.ot-scan-widget .listitem{display:flex;justify-content:space-between;align-items:center;border:1px solid #e8e2da;background:#faf8f5;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:13px}&#13;
+.ot-scan-widget .status{background:#ebe7e2;border-radius:999px;padding:6px 10px;color:#777;font-size:12px}&#13;
+.ot-scan-widget .spacer{margin-top:14px}&#13;
+@media (max-width:980px){&#13;
+  .ot-scan-widget .hero,.ot-scan-widget .grid,.ot-scan-widget .two-bottom,.ot-scan-widget .scanbar{grid-template-columns:1fr;display:grid}&#13;
+  .ot-scan-widget .hero-right{align-items:stretch;min-width:0}&#13;
+  .ot-scan-widget .btnrow{justify-content:stretch}&#13;
+  .ot-scan-widget .btn{flex:1}&#13;
+  .ot-scan-widget h1{font-size:34px}&#13;
+  .ot-scan-widget .mini-grid{grid-template-columns:1fr}&#13;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id/>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>scan</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  data.serial = 'SN123W21';
+  data.scanValue = '';
+  data.status = 'Waiting for scan';
+  data.assetTitle = 'Siemens S7-1500 PLC';
+  data.assetDesc = 'Primary packaging line controller serving carton feed, label verification, and downstream conveyor sequencing.';
+  data.make = 'Siemens';
+  data.model = 'S7-1516-3 PN/DP';
+  data.manufacturer = 'Siemens AG';
+  data.site = 'Plant 3 · Delhi NCR';
+  data.upstream = 'Carton feeder PLC-05';
+  data.downstream = 'Conveyor gateway OT-GW-22';
+  data.health = '92%';
+  data.healthText = 'Stable with watch items';
+  data.eol = '31 Dec 2028';
+  data.eolText = 'OEM support expires in 31 months';
+  data.serviceVal = 'Maintenance plan active';
+  data.serviceText = 'Recommended action: start lifecycle refresh assessment in Q1 2028.';
+  data.freq = 'Quarterly';
+	if (input && input.action === "getFormDetails") {
+	data.cmdb = '';
+	data.caller_sys_id = gs.getUserID().toString();
+	var assetGr = new GlideRecord('cmdb_ci');
+	assetGr.addQuery('serial_number', input.serial);
+	assetGr.query();
+	if(assetGr.next()){
+		data.cmdb = assetGr.getUniqueValue();
+	}
+	}
+  // Future logic:
+  // if (input && input.action === 'lookup' && input.serial) {
+  //   data.serial = input.serial;
+  //   data.scanValue = input.serial;
+  //   data.status = 'Device found';
+  //   // Query serial in asset, incident, change, vuln, and EOL tables.
+  // }
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-07-28 13:10:58</sys_created_on>
+        <sys_id>d2fdbdea3b5acf108ff7ceb643e45af0</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>scan</sys_name>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name>sp_widget_d2fdbdea3b5acf108ff7ceb643e45af0</sys_update_name>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-07-28 13:10:58</sys_updated_on>
+        <template><![CDATA[<div class="ot-scan-widget">
+  <div class="card hero">
+    <div class="hero-left">
+      <div class="eyebrow">Machine lookup</div>
+      <h1>Scan a QR code to fetch device details</h1>
+      <p class="sub">Use the camera and scan the QR code to identify the asset and show the latest information summary.</p>
+    </div>
+    <div class="hero-right">
+      <div class="btnrow">
+        <button class="btn btn-primary" ng-click="c.startScan()">Scan QR Code</button>
+        <button class="btn btn-primary" ng-show = 'c.scanSuccess' ng-click="c.onCreateNewRecord()">Create work order</button>
+       <!-- <button class="btn btn-secondary" ng-click="c.uploadImage()">Upload QR Image</button>-->
+      </div>
+      <div class="btnrow single">
+        <button class="btn btn-ghost" ng-click="c.resetPage()">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card preview">
+    <div id="reader" ng-show="c.scannerActive"></div>
+    <div class="previewbox" ng-show="!c.scannerActive">
+      Camera preview appears here after you click Scan QR Code.<br><br>
+      Tip: keep the QR upright, fully visible, and not too close to the camera.
+    </div>
+  </div>
+
+  <div class="card scanbar" ng-show="c.scanSuccess">
+    <div class="scanitem left">
+      <div class="scanlabel">Serial number</div>
+      <div class="scanvalue">{{c.data.serial}}</div>
+    </div>
+    <div class="scanitem center">
+      <div class="scanlabel">Scanned value</div>
+      <div class="scanvalue">{{c.data.scanValue}}</div>
+    </div>
+    <div class="scanitem right">
+      <div class="scanlabel">Status</div>
+      <div class="scanvalue">{{c.data.status}}</div>
+    </div>
+  </div>
+
+  <div ng-show="c.scanSuccess">
+    <div class="grid">
+      <div class="card section">
+        <h2>Asset profile</h2>
+        <div class="profile-top">
+          <div>
+            <div class="title">{{c.data.assetTitle}}</div>
+            <p class="desc">{{c.data.assetDesc}}</p>
+          </div>
+          <div class="health">
+            <div class="k">Operational health</div>
+            <div class="v">{{c.data.health}}</div>
+            <div class="s">{{c.data.healthText}}</div>
+          </div>
+        </div>
+        <div class="mini-grid">
+          <div class="mini"><div class="k">Make</div><div class="v">{{c.data.make}}</div></div>
+          <div class="mini"><div class="k">Model</div><div class="v">{{c.data.model}}</div></div>
+          <div class="mini"><div class="k">Manufacturer</div><div class="v">{{c.data.manufacturer}}</div></div>
+          <div class="mini"><div class="k">Site</div><div class="v">{{c.data.site}}</div></div>
+          <div class="mini"><div class="k">Upstream</div><div class="v">{{c.data.upstream}}</div></div>
+          <div class="mini"><div class="k">Downstream</div><div class="v">{{c.data.downstream}}</div></div>
+        </div>
+      </div>
+
+      <div class="sidegrid">
+        <div class="card sidecard">
+          <div class="k">End of life</div>
+          <div class="v">{{c.data.eol}}</div>
+          <div class="s">{{c.data.eolText}}</div>
+        </div>
+        <div class="card sidecard">
+          <div class="k">Service posture</div>
+          <div class="v">{{c.data.serviceVal}}</div>
+          <div class="s">{{c.data.serviceText}}</div>
+          <span class="pill">{{c.data.freq}}</span>
+        </div>
+        <div class="card sidecard">
+          <div class="k">Quick note</div>
+          <div class="v">Lookup ready</div>
+          <div class="s">The server script is stubbed for a future serial-number-based table query. Replace the commented block when you’re ready.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="two-bottom">
+      <div class="card section">
+        <h2>Maintenance</h2>
+        <div class="title small">Last and upcoming maintenance</div>
+        <div class="event">
+          <div class="badge">LM</div>
+          <div>
+            <h3>Last maintenance</h3>
+            <p>Firmware validation, I/O diagnostics, cabinet clean-up, and backup verification completed by OT support.</p>
+          </div>
+          <div class="date">18 Apr 2026</div>
+        </div>
+        <div class="event">
+          <div class="badge">UM</div>
+          <div>
+            <h3>Upcoming maintenance</h3>
+            <p>Planned preventive window for firmware patching, relay inspection, and network redundancy failover test.</p>
+          </div>
+          <div class="date">27 Jul 2026</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card section">
+          <h2>Operations</h2>
+          <div class="title small">Open incidents and changes</div>
+          <div class="opscard">
+            <div class="opsrow"><div><div class="tiny">Open incidents</div><div class="n">3</div></div><div class="tiny">1 high priority</div></div>
+            <div class="opsrow"><div><div class="tiny">Open changes</div><div class="n">2</div></div><div class="tiny">1 awaiting CAB</div></div>
+          </div>
+          <div class="listitem"><span>INC0012043 · Intermittent I/O timeout</span><span class="status">In progress</span></div>
+          <div class="listitem"><span>CHG0008921 · Firmware uplift</span><span class="status">Assess</span></div>
+        </div>
+
+        <div class="card section spacer">
+          <h2>Security</h2>
+          <div class="title small">Open vulnerabilities</div>
+          <div class="opscard">
+            <div class="opsrow"><div><div class="tiny">Total open</div><div class="n">12</div></div><div class="tiny">4 critical or high findings require remediation planning.</div></div>
+            <div class="tagrow">
+              <span class="tag">Critical - 1</span><span class="tag">High - 3</span><span class="tag">Medium - 5</span><span class="tag">Low - 3</span>
+            </div>
+          </div>
+          <div class="listitem"><span>CVE-2026-10421 · Remote access module</span><span class="status">Patch ready</span></div>
+          <div class="listitem"><span>CVE-2025-78211 · Legacy web service</span><span class="status">Mitigate</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>]]></template>
+    </sp_widget>
+</record_update>

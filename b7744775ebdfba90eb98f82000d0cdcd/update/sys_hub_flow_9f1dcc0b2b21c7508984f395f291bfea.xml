@@ -1,0 +1,1218 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_hub_flow">
+    <sys_hub_flow action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <acls/>
+        <active>false</active>
+        <annotation/>
+        <attributes>browserActivatedIn=chrome,integrationActivatedIn=standalone,labelCacheCleanUpExecuted=true,timeFromCreateToActivate=4389681000,viewActivatedIn=naturalLanguage</attributes>
+        <authored_on_release_version>28100</authored_on_release_version>
+        <callable_by_client_api>false</callable_by_client_api>
+        <category/>
+        <copied_from/>
+        <copied_from_name/>
+        <description/>
+        <display_name_after_preview/>
+        <flow_priority>MEDIUM</flow_priority>
+        <generation_source/>
+        <internal_name>metric_intelligence_demo4</internal_name>
+        <label_cache>[{"name":"flow_variable.converttoepoch","label":"Flow Variables➛convertToEpoch","type":"string","base_type":"string","usedInstances":{"4b6e8a7b-9fc1-4c49-9f32-90da2682bb18":["payload"]},"attributes":{"sourceUiUniqueId":"","sourceType":"","sourceId":"","uiUniqueId":"70004f97-4f25-4617-bfd0-05686bc30ec2"}},{"name":"Created or Updated_1.current.category","label":"Trigger - Record Created or Updated➛CBM Record➛Category","reference":"","reference_display":"Category","type":"choice","base_type":"choice","parent_table_name":"x_aenpl_ot_perfo_0_cbm","column_name":"category","choices":[{"label":"-- None --","used":false,"image":"","rawLabel":"-- None --","selected":false,"missing":false,"reference":false,"value":""},{"used":false,"label":"Current","image":"","rawLabel":"Current","selected":false,"missing":false,"reference":false,"value":"Current","parameters":{"name":"x_aenpl_ot_perfo_0_cbm","dependent_values":[""]}},{"used":false,"label":"Pressure","image":"","rawLabel":"Pressure","selected":false,"missing":false,"reference":false,"value":"Pressure","parameters":{"name":"x_aenpl_ot_perfo_0_cbm","dependent_values":[""]}},{"used":false,"label":"Speed","image":"","rawLabel":"Speed","selected":false,"missing":false,"reference":false,"value":"Speed","parameters":{"name":"x_aenpl_ot_perfo_0_cbm","dependent_values":[""]}},{"used":false,"label":"Temperature","image":"","rawLabel":"Temperature","selected":false,"missing":false,"reference":false,"value":"Temperature","parameters":{"name":"x_aenpl_ot_perfo_0_cbm","dependent_values":[""]}},{"used":false,"label":"Torque","image":"","rawLabel":"Torque","selected":false,"missing":false,"reference":false,"value":"Torque","parameters":{"name":"x_aenpl_ot_perfo_0_cbm","dependent_values":[""]}},{"used":false,"label":"Vibration","image":"","rawLabel":"Vibration","selected":false,"missing":false,"reference":false,"value":"Vibration","parameters":{"name":"x_aenpl_ot_perfo_0_cbm","dependent_values":[""]}},{"used":false,"label":"Voltage","image":"","rawLabel":"Voltage","selected":false,"missing":false,"reference":false,"value":"Voltage","parameters":{"name":"x_aenpl_ot_perfo_0_cbm","dependent_values":[""]}}],"usedInstances":{"4b6e8a7b-9fc1-4c49-9f32-90da2682bb18":["payload"]}},{"name":"Created or Updated_1.current.actual_value","label":"Trigger - Record Created or Updated➛CBM Record➛Actual Value","reference":"","reference_display":"Actual Value","type":"decimal","base_type":"decimal","parent_table_name":"x_aenpl_ot_perfo_0_cbm","column_name":"actual_value","usedInstances":{"4b6e8a7b-9fc1-4c49-9f32-90da2682bb18":["payload"]}},{"name":"Created or Updated_1.current.sys_updated_on","label":"Trigger - Record Created or Updated➛CBM Record➛Updated","reference":"","reference_display":"Updated","type":"glide_date_time","base_type":"glide_date_time","parent_table_name":"x_aenpl_ot_perfo_0_cbm","column_name":"sys_updated_on","usedInstances":{}},{"name":"Created or Updated_1.current.machine_parameter.name","label":"Trigger - Record Created or Updated➛CBM Record➛Machine Parameter➛Name","reference":"","reference_display":"Name","type":"string","base_type":"string","parent_table_name":"cmdb_ci_oe","column_name":"name","usedInstances":{"4b6e8a7b-9fc1-4c49-9f32-90da2682bb18":["payload"]}}]</label_cache>
+        <master_snapshot>968dcc8b2b21c7508984f395f291bf5e</master_snapshot>
+        <master_snapshot_digest/>
+        <name>Metric Intelligence Demo4</name>
+        <natlang/>
+        <outputs/>
+        <pre_compiled>false</pre_compiled>
+        <remote_trigger_id>4e86bdd72b6a03508984f395f291bfa9</remote_trigger_id>
+        <run_as>user</run_as>
+        <run_with_roles/>
+        <sc_callable>false</sc_callable>
+        <show_draft_actions>false</show_draft_actions>
+        <show_triggered_flows>false</show_triggered_flows>
+        <status>published</status>
+        <substatus/>
+        <sys_class_name>sys_hub_flow</sys_class_name>
+        <sys_created_by>Kunal.K</sys_created_by>
+        <sys_created_on>2026-06-22 11:25:32</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>9f1dcc0b2b21c7508984f395f291bfea</sys_id>
+        <sys_mod_count>19</sys_mod_count>
+        <sys_name>Metric Intelligence Demo4</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name>sys_hub_flow_9f1dcc0b2b21c7508984f395f291bfea</sys_update_name>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-08-14 11:40:58</sys_updated_on>
+        <type>flow</type>
+        <updation_source/>
+        <version>2</version>
+        <version_record>26eccd003b32cb508ff7ceb643e45a1b</version_record>
+    </sys_hub_flow>
+    <sys_translated_text action="delete_multiple" query="documentkey=9f1dcc0b2b21c7508984f395f291bfea"/>
+    <sys_variable_value action="delete_multiple" query="document_key=9f1dcc0b2b21c7508984f395f291bfea"/>
+    <sys_flow_record_trigger action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <condition table="x_aenpl_ot_perfo_0_cbm">^EQ<item endquery="true" field="" goto="false" newquery="false" operator="=" or="false" value=""/>
+        </condition>
+        <name/>
+        <on_delete>false</on_delete>
+        <on_insert>true</on_insert>
+        <on_update>true</on_update>
+        <published_version/>
+        <run_flow_in>background</run_flow_in>
+        <run_on_extended>false</run_on_extended>
+        <run_when_setting>both</run_when_setting>
+        <run_when_user_list/>
+        <run_when_user_setting>any</run_when_user_setting>
+        <sys_class_name>sys_flow_record_trigger</sys_class_name>
+        <sys_created_by>Kunal.K</sys_created_by>
+        <sys_created_on>2026-08-12 06:47:24</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>4e86bdd72b6a03508984f395f291bfa9</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_overrides/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-08-12 06:47:24</sys_updated_on>
+        <table>x_aenpl_ot_perfo_0_cbm</table>
+        <trigger_definition/>
+    </sys_flow_record_trigger>
+    <sys_trigger_runner_mapping action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <data>{"run_on_extended":"false","run_flow_in":"background","run_when_user_list":[],"run_when_setting":"both","run_when_user_setting":"any"}</data>
+        <identifier>9f1dcc0b2b21c7508984f395f291bfea</identifier>
+        <identifier_type>flow</identifier_type>
+        <runner>FDTriggerRunner</runner>
+        <sys_created_by>Kunal.K</sys_created_by>
+        <sys_created_on>2026-08-12 06:47:24</sys_created_on>
+        <sys_id>0686bdd72b6a03508984f395f291bfab</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-08-14 11:41:11</sys_updated_on>
+        <trigger display_value="">4e86bdd72b6a03508984f395f291bfa9</trigger>
+    </sys_trigger_runner_mapping>
+    <sys_trigger_runner_mapping action="delete_multiple" query="identifier=9f1dcc0b2b21c7508984f395f291bfea^sys_idNOT IN0686bdd72b6a03508984f395f291bfab"/>
+    <sys_hub_flow_stage action="delete_multiple" query="flow=9f1dcc0b2b21c7508984f395f291bfea"/>
+    <sys_flow_cat_variable_model action="delete_multiple" query="id=9f1dcc0b2b21c7508984f395f291bfea^sys_idNOT IN1f1dcc0b2b21c7508984f395f291bfeb"/>
+    <sys_flow_cat_variable_model action="INSERT_OR_UPDATE">
+        <id>9f1dcc0b2b21c7508984f395f291bfea</id>
+        <name>Metric Intelligence Demo4</name>
+        <sys_created_by>Kunal.K</sys_created_by>
+        <sys_created_on>2026-06-22 11:25:32</sys_created_on>
+        <sys_id>1f1dcc0b2b21c7508984f395f291bfeb</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-06-22 11:25:32</sys_updated_on>
+    </sys_flow_cat_variable_model>
+    <sys_flow_cat_variable action="delete_multiple" query="flow_catalog_model=1f1dcc0b2b21c7508984f395f291bfeb"/>
+    <sys_hub_flow_input action="delete_multiple" query="model=9f1dcc0b2b21c7508984f395f291bfea^sys_idNOT IN202d044b2b21c7508984f395f291bf31,302d044b2b21c7508984f395f291bf84,f42d044b2b21c7508984f395f291bf8f"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,test_input_hidden=true,uiType=table_name,uiTypeLabel=Table Name</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>table_name</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">table_name</internal_type>
+        <label>Table Name</label>
+        <mandatory>false</mandatory>
+        <max_length>200</max_length>
+        <model display_value="Metric Intelligence Demo4">9f1dcc0b2b21c7508984f395f291bfea</model>
+        <model_id>9f1dcc0b2b21c7508984f395f291bfea</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_input_9f1dcc0b2b21c7508984f395f291bfea</name>
+        <next_element/>
+        <order>101</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>Kunal.K</sys_created_by>
+        <sys_created_on>2026-06-22 11:25:38</sys_created_on>
+        <sys_id>202d044b2b21c7508984f395f291bf31</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-06-22 11:27:09</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=202d044b2b21c7508984f395f291bf31"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=document_id,uiTypeLabel=Document ID</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent>table_name</dependent>
+        <dependent_on_field>table_name</dependent_on_field>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>current</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">document_id</internal_type>
+        <label>Record</label>
+        <mandatory>true</mandatory>
+        <max_length>200</max_length>
+        <model display_value="Metric Intelligence Demo4">9f1dcc0b2b21c7508984f395f291bfea</model>
+        <model_id>9f1dcc0b2b21c7508984f395f291bfea</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_input_9f1dcc0b2b21c7508984f395f291bfea</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>Kunal.K</sys_created_by>
+        <sys_created_on>2026-06-22 11:25:38</sys_created_on>
+        <sys_id>302d044b2b21c7508984f395f291bf84</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-06-22 11:27:09</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>true</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=302d044b2b21c7508984f395f291bf84"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>child_label=FDChangeDetails,child_name=FDChangeDetails,child_type=object,child_type_label=Object,co_type_name=FDCollection,element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,pwd2droppable=true,uiType=array.object,uiTypeLabel=Array.Object</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>changed_fields</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="String">string</internal_type>
+        <label>Changed Fields</label>
+        <mandatory>false</mandatory>
+        <max_length>4000</max_length>
+        <model display_value="Metric Intelligence Demo4">9f1dcc0b2b21c7508984f395f291bfea</model>
+        <model_id>9f1dcc0b2b21c7508984f395f291bfea</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_input_9f1dcc0b2b21c7508984f395f291bfea</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>Kunal.K</sys_created_by>
+        <sys_created_on>2026-06-22 11:25:39</sys_created_on>
+        <sys_id>f42d044b2b21c7508984f395f291bf8f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-06-22 11:25:39</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=f42d044b2b21c7508984f395f291bf8f"/>
+    <sys_hub_flow_output action="delete_multiple" query="model=9f1dcc0b2b21c7508984f395f291bfea"/>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=9f1dcc0b2b21c7508984f395f291bfea"/>
+    <sys_hub_trigger_instance_v2 action="delete_multiple" query="flow=9f1dcc0b2b21c7508984f395f291bfea^sys_idNOT IN602d804b2b21c7508984f395f291bf65"/>
+    <sys_hub_trigger_instance_v2 action="INSERT_OR_UPDATE">
+        <comment/>
+        <display_text/>
+        <flow display_value="Metric Intelligence Demo4">9f1dcc0b2b21c7508984f395f291bfea</flow>
+        <generation_source/>
+        <name>Created or Updated</name>
+        <published_version/>
+        <remote_sys_id/>
+        <sys_created_by>Kunal.K</sys_created_by>
+        <sys_created_on>2026-06-22 11:25:37</sys_created_on>
+        <sys_id>602d804b2b21c7508984f395f291bf65</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-06-22 11:27:22</sys_updated_on>
+        <trigger_definition display_value="Created or Updated">a45d9180c32222002841b63b12d3aea7</trigger_definition>
+        <trigger_inputs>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</trigger_inputs>
+        <trigger_outputs/>
+        <trigger_type>record_create_or_update</trigger_type>
+        <updation_source/>
+    </sys_hub_trigger_instance_v2>
+    <sys_hub_action_instance_v2 action="delete_multiple" query="flow=9f1dcc0b2b21c7508984f395f291bfea^sys_idNOT INbf6d088b2b21c7508984f395f291bf4e"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="REST API Call">e00c80072b21c7508984f395f291bf46</action_type>
+        <action_type_parent display_value="REST API Call">b917d0b6eb510710eb98f82000d0cde9</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>e00c80072b21c7508984f395f291bf46</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Metric Intelligence Demo4">9f1dcc0b2b21c7508984f395f291bfea</flow>
+        <generation_source/>
+        <order>2</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>Kunal.K</sys_created_by>
+        <sys_created_on>2026-06-22 11:26:57</sys_created_on>
+        <sys_id>bf6d088b2b21c7508984f395f291bf4e</sys_id>
+        <sys_mod_count>11</sys_mod_count>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-08-12 06:51:12</sys_updated_on>
+        <ui_id>4b6e8a7b-9fc1-4c49-9f32-90da2682bb18</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1UTW/bMAz9K4XOqWEnafNxG1oUGPZRYF17SQqDkehEgCypspQ2C/zfR9mO26YFVuy62RfziXwkH2kt9kwKNmfnacqnaToZroYZn5yl09l0XIxmZ8Vwlq2K8YoNmIYSydPCThkQBGxBhYgslm6pT+jZHz7is2Qleid57ncWl2xOwH5/4RA8ihPjTm6tiJ95lvDgHGqfcLLXxu3qeskGr6kcViY43vF8QfsIDt94aSM+lqkEvpEacwuOmvLoktjcO3mbFiPlHwiB+wAqb9zr+ojEyxIrD6VtiQplHsnTSVgpTLjRW3TeG7SGb6iEJpAoXhBwOey0lKLhWLq/bbBnPVaM3hdFk2M072nKQlZWwe7u/7D/gWETkRJEyuaL+wHrCdl8f3T00UtDwQrVq1vjzTUSV4aAinrW687+2oXdHEDjRCwjGzB88qgFUv4CVIUDVoImRWiV2Ny7QABpJa612vUepI4nMhZ9nyr5i9JR2Wn0LJBa4tie9mbeLX0LF5fggSoJNHfXufKNkRyrVgyBBQTlL15ircO19dLoNsTHFeiijQql/t4qwXqCwz9GSKioCLSx01h710hxszGPPw5VXkndiNIdKsNB9RZ4km4VfKxnz4L8eaRyi7zRGRWWlDEvwVpCcuvMVjZZqOgyWSsykmapBVZyrePPQB0mNAFIrgi/bOC7buO/EQ0Fx3S3Wj4E/Bz3JhvxYjLOpqfFSMDpGCfnp7OCzNH4DNJsSMcZZ/WAVbvqQkFVPQtFE8ofQmyzla0TKG81jiHcSes/UVFb7LVowajDYevo8x3Puq7vfwNCVG98EQcAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=bf6d088b2b21c7508984f395f291bf4e"/>
+    <sys_hub_sub_flow_instance_v2 action="delete_multiple" query="flow=9f1dcc0b2b21c7508984f395f291bfea"/>
+    <sys_hub_flow_logic_instance_v2 action="delete_multiple" query="flow=9f1dcc0b2b21c7508984f395f291bfea^sys_idNOT INa144b9df2b2a03508984f395f291bf1e"/>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">b206bd572b6a03508984f395f291bfb6</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Metric Intelligence Demo4">9f1dcc0b2b21c7508984f395f291bfea</flow>
+        <flow_variables_assigned>converttoepoch</flow_variables_assigned>
+        <generation_source/>
+        <logic_definition display_value="Set Flow Variables">4f787d1e0f9b0010ecf0cc52ff767ea0</logic_definition>
+        <order>1</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>Kunal.K</sys_created_by>
+        <sys_created_on>2026-08-12 06:37:32</sys_created_on>
+        <sys_id>a144b9df2b2a03508984f395f291bf1e</sys_id>
+        <sys_mod_count>6</sys_mod_count>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-08-12 06:46:53</sys_updated_on>
+        <ui_id>57b4456c-66a9-44cb-a254-9707e406782d</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1WTW/bOBD9K4ROTpoo8kcS2zkFaLtbYNMAG28v60KgqJHNLkWq/HDiBv7vO0NJjjeLFj324FOsx5k3bx6HgzwnJvgmeLcwt87JlU7mf38+S6QmDH8/J5rXkMwTYfQGrPcGGiPWyVmy4SrQAf4spWsU3356QcRaqtJCx9ZwiyQebDJ/fnXktw3kihegMPHBW6lXmC5Lqng9noxnZTUqRjwbX2bT2XRSjWeX1Wg2LKqrKcb1iZ24hXnXifueaCqHuOsLGVuSquFZAk8edAlYuOLKwVlSc11yb+x2j1jg5b1WL8Baat/2W/MnJ78h9TTLMoqsAFsUnRv7z7xzqjfJSAH3jZdGt4jnheodNCrU+mPbB3kMFQ/KH3gcHPJBQ6pJRqepelibxz/7gu+ljg12h8oIrvZf3KMNRfDg6F6CXLwyp0X+eH05oKDGinnNmwaRvLFmI2MVFF2nK4UfaaXMI6qjiUq5oA5TdJOn7xF/G+FP3Epq9w5pMJnK/aXl1wAf6PKv0cdJNbs+n1Sjy/PJ1fD6vKjK7Dy7vJpeFWKcgRglu2ht/jVQU61JnR156ygGOGFl429Rwgab8zZAj8Vh/O+AIPKj+OTidKlPT2+FAOcYtXJxG3tj1BsLDu1gfg2sKvOImOILCJ+yh0jA6uA8s+CD1Yyz+IBSRoz3NIZMh7rAP9IxU1UOPCu27M2QSc3eWWss+x0nUlGJB2gdjWI2XCrykZk4SI51M8ZCg8Iai1IpZ5mky4TxCl9hL4/S4YnXjYI5qrHMrY31eDuCLUOWjcs+MMWrX63ApiJYHCufxkC63tgXVr0hrq6zPQuBF0u91MSNPNCO0PfI4/Dn9HJTt3V5aCilzCM5MaxK36dqeGS/0Zy9xZCFrGHwQn9y05eMd3onlUJHu0TkSFfgP4YarBTxMQ1ObthBPHprdLlPuON+TcNs7OCQ7oINcUDbUiuXSl2ZwTKJ24cNancyR7/Zm0MFFPu/SAo8iOxqt7Sdm4cHiCe73e4zLd/28bQr+mfX5XGVH1f5cZUfV/lxlf9Cq7wEIR36viDPPvT/d9PBFg2U4hB6NPYfeo4v2O5fuPIDeMELAAA=</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_pill_compound action="delete_multiple" query="attached_to=9f1dcc0b2b21c7508984f395f291bfea"/>
+    <sys_hub_flow_variable action="delete_multiple" query="model=9f1dcc0b2b21c7508984f395f291bfea^sys_idNOT INc73439df2b2a03508984f395f291bf68"/>
+    <sys_hub_flow_variable action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=string,uiTypeLabel=String,uiUniqueId=70004f97-4f25-4617-bfd0-05686bc30ec2</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>converttoepoch</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="String">string</internal_type>
+        <label>convertToEpoch</label>
+        <mandatory>false</mandatory>
+        <max_length>8000</max_length>
+        <model display_value="Metric Intelligence Demo4">9f1dcc0b2b21c7508984f395f291bfea</model>
+        <model_id>9f1dcc0b2b21c7508984f395f291bfea</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_variable_9f1dcc0b2b21c7508984f395f291bfea</name>
+        <next_element/>
+        <order>1</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_variable</sys_class_name>
+        <sys_created_by>Kunal.K</sys_created_by>
+        <sys_created_on>2026-08-12 06:37:22</sys_created_on>
+        <sys_id>c73439df2b2a03508984f395f291bf68</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-08-12 06:37:22</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_variable>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>converttoepoch</element>
+        <help/>
+        <hint/>
+        <label>convertToEpoch</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_variable_9f1dcc0b2b21c7508984f395f291bfea</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>Kunal.K</sys_created_by>
+        <sys_created_on>2026-08-12 06:37:22</sys_created_on>
+        <sys_id>033439df2b2a03508984f395f291bf7a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-08-12 06:37:22</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_variable_9f1dcc0b2b21c7508984f395f291bfea"/>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>table_name</element>
+        <help/>
+        <hint/>
+        <label>Table Name</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_9f1dcc0b2b21c7508984f395f291bfea</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>Kunal.K</sys_created_by>
+        <sys_created_on>2026-06-22 11:25:38</sys_created_on>
+        <sys_id>382d044b2b21c7508984f395f291bf4e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-06-22 11:25:38</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>changed_fields</element>
+        <help/>
+        <hint/>
+        <label>Changed Fields</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_9f1dcc0b2b21c7508984f395f291bfea</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>Kunal.K</sys_created_by>
+        <sys_created_on>2026-06-22 11:25:39</sys_created_on>
+        <sys_id>702d044b2b21c7508984f395f291bf98</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-06-22 11:25:39</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>current</element>
+        <help/>
+        <hint/>
+        <label>Record</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_9f1dcc0b2b21c7508984f395f291bfea</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>Kunal.K</sys_created_by>
+        <sys_created_on>2026-06-22 11:25:38</sys_created_on>
+        <sys_id>f82d044b2b21c7508984f395f291bf8b</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-06-22 11:25:38</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_input_9f1dcc0b2b21c7508984f395f291bfea"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_output_9f1dcc0b2b21c7508984f395f291bfea"/>
+    <sys_hub_flow_snapshot action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <acls/>
+        <active>true</active>
+        <annotation/>
+        <attributes>browserActivatedIn=chrome,integrationActivatedIn=standalone,labelCacheCleanUpExecuted=true,viewActivatedIn=naturalLanguage</attributes>
+        <authored_on_release_version>28100</authored_on_release_version>
+        <callable_by_client_api>false</callable_by_client_api>
+        <category/>
+        <copied_from/>
+        <copied_from_name/>
+        <description/>
+        <flow_priority>MEDIUM</flow_priority>
+        <internal_name>metric_intelligence_demo4</internal_name>
+        <label_cache>[{"name":"flow_variable.converttoepoch","label":"Flow Variables➛convertToEpoch","type":"string","base_type":"string","usedInstances":{"4b6e8a7b-9fc1-4c49-9f32-90da2682bb18":["payload"]},"attributes":{"sourceUiUniqueId":"","sourceType":"","sourceId":"","uiUniqueId":"70004f97-4f25-4617-bfd0-05686bc30ec2"}},{"name":"Created or Updated_1.current.category","label":"Trigger - Record Created or Updated➛CBM Record➛Category","reference":"","reference_display":"Category","type":"choice","base_type":"choice","parent_table_name":"x_aenpl_ot_perfo_0_cbm","column_name":"category","choices":[{"label":"-- None --","used":false,"image":"","rawLabel":"-- None --","selected":false,"missing":false,"reference":false,"value":""},{"used":false,"label":"Current","image":"","rawLabel":"Current","selected":false,"missing":false,"reference":false,"value":"Current","parameters":{"name":"x_aenpl_ot_perfo_0_cbm","dependent_values":[""]}},{"used":false,"label":"Pressure","image":"","rawLabel":"Pressure","selected":false,"missing":false,"reference":false,"value":"Pressure","parameters":{"name":"x_aenpl_ot_perfo_0_cbm","dependent_values":[""]}},{"used":false,"label":"Speed","image":"","rawLabel":"Speed","selected":false,"missing":false,"reference":false,"value":"Speed","parameters":{"name":"x_aenpl_ot_perfo_0_cbm","dependent_values":[""]}},{"used":false,"label":"Temperature","image":"","rawLabel":"Temperature","selected":false,"missing":false,"reference":false,"value":"Temperature","parameters":{"name":"x_aenpl_ot_perfo_0_cbm","dependent_values":[""]}},{"used":false,"label":"Torque","image":"","rawLabel":"Torque","selected":false,"missing":false,"reference":false,"value":"Torque","parameters":{"name":"x_aenpl_ot_perfo_0_cbm","dependent_values":[""]}},{"used":false,"label":"Vibration","image":"","rawLabel":"Vibration","selected":false,"missing":false,"reference":false,"value":"Vibration","parameters":{"name":"x_aenpl_ot_perfo_0_cbm","dependent_values":[""]}},{"used":false,"label":"Voltage","image":"","rawLabel":"Voltage","selected":false,"missing":false,"reference":false,"value":"Voltage","parameters":{"name":"x_aenpl_ot_perfo_0_cbm","dependent_values":[""]}}],"usedInstances":{"4b6e8a7b-9fc1-4c49-9f32-90da2682bb18":["payload"]}},{"name":"Created or Updated_1.current.actual_value","label":"Trigger - Record Created or Updated➛CBM Record➛Actual Value","reference":"","reference_display":"Actual Value","type":"decimal","base_type":"decimal","parent_table_name":"x_aenpl_ot_perfo_0_cbm","column_name":"actual_value","usedInstances":{"4b6e8a7b-9fc1-4c49-9f32-90da2682bb18":["payload"]}},{"name":"Created or Updated_1.current.sys_updated_on","label":"Trigger - Record Created or Updated➛CBM Record➛Updated","reference":"","reference_display":"Updated","type":"glide_date_time","base_type":"glide_date_time","parent_table_name":"x_aenpl_ot_perfo_0_cbm","column_name":"sys_updated_on","usedInstances":{}},{"name":"Created or Updated_1.current.machine_parameter.name","label":"Trigger - Record Created or Updated➛CBM Record➛Machine Parameter➛Name","reference":"","reference_display":"Name","type":"string","base_type":"string","parent_table_name":"cmdb_ci_oe","column_name":"name","usedInstances":{"4b6e8a7b-9fc1-4c49-9f32-90da2682bb18":["payload"]}}]</label_cache>
+        <master>true</master>
+        <name>Metric Intelligence Demo4</name>
+        <natlang/>
+        <outputs/>
+        <parent_flow display_value="Metric Intelligence Demo4">9f1dcc0b2b21c7508984f395f291bfea</parent_flow>
+        <remote_trigger_id/>
+        <run_as>user</run_as>
+        <run_with_roles/>
+        <sc_callable>false</sc_callable>
+        <status>published</status>
+        <sys_class_name>sys_hub_flow_snapshot</sys_class_name>
+        <sys_created_by>Kunal.K</sys_created_by>
+        <sys_created_on>2026-06-22 11:27:23</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>968dcc8b2b21c7508984f395f291bf5e</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name/>
+        <sys_overrides/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-08-12 06:46:55</sys_updated_on>
+        <type>flow</type>
+        <version>2</version>
+    </sys_hub_flow_snapshot>
+    <sys_translated_text action="delete_multiple" query="documentkey=968dcc8b2b21c7508984f395f291bf5e"/>
+    <sys_variable_value action="delete_multiple" query="document_key=968dcc8b2b21c7508984f395f291bf5e"/>
+    <sys_hub_flow_stage action="delete_multiple" query="flow=968dcc8b2b21c7508984f395f291bf5e"/>
+    <sys_flow_cat_variable_model action="delete_multiple" query="id=968dcc8b2b21c7508984f395f291bf5e^sys_idNOT IN568dcc8b2b21c7508984f395f291bf60"/>
+    <sys_flow_cat_variable_model action="INSERT_OR_UPDATE">
+        <id>968dcc8b2b21c7508984f395f291bf5e</id>
+        <name>Metric Intelligence Demo4</name>
+        <sys_created_by>Kunal.K</sys_created_by>
+        <sys_created_on>2026-06-22 11:27:23</sys_created_on>
+        <sys_id>568dcc8b2b21c7508984f395f291bf60</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-06-22 11:27:23</sys_updated_on>
+    </sys_flow_cat_variable_model>
+    <sys_flow_cat_variable action="delete_multiple" query="flow_catalog_model=568dcc8b2b21c7508984f395f291bf60"/>
+    <sys_hub_flow_input action="delete_multiple" query="model=968dcc8b2b21c7508984f395f291bf5e^sys_idNOT IN528dcc8b2b21c7508984f395f291bf62,5e8dcc8b2b21c7508984f395f291bf7f,9a8dcc8b2b21c7508984f395f291bf73"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=document_id</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent>table_name</dependent>
+        <dependent_on_field>table_name</dependent_on_field>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>current</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">document_id</internal_type>
+        <label>Record</label>
+        <mandatory>true</mandatory>
+        <max_length>200</max_length>
+        <model display_value="Metric Intelligence Demo4">968dcc8b2b21c7508984f395f291bf5e</model>
+        <model_id>968dcc8b2b21c7508984f395f291bf5e</model_id>
+        <model_table>sys_hub_flow_snapshot</model_table>
+        <name>var__m_sys_hub_flow_input_968dcc8b2b21c7508984f395f291bf5e</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>Kunal.K</sys_created_by>
+        <sys_created_on>2026-06-22 11:27:23</sys_created_on>
+        <sys_id>528dcc8b2b21c7508984f395f291bf62</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-08-12 06:46:55</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>true</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=528dcc8b2b21c7508984f395f291bf62"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,test_input_hidden=true,uiType=table_name</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>table_name</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">table_name</internal_type>
+        <label>Table Name</label>
+        <mandatory>false</mandatory>
+        <max_length>200</max_length>
+        <model display_value="Metric Intelligence Demo4">968dcc8b2b21c7508984f395f291bf5e</model>
+        <model_id>968dcc8b2b21c7508984f395f291bf5e</model_id>
+        <model_table>sys_hub_flow_snapshot</model_table>
+        <name>var__m_sys_hub_flow_input_968dcc8b2b21c7508984f395f291bf5e</name>
+        <next_element/>
+        <order>101</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>Kunal.K</sys_created_by>
+        <sys_created_on>2026-06-22 11:27:23</sys_created_on>
+        <sys_id>5e8dcc8b2b21c7508984f395f291bf7f</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-08-12 06:46:55</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=5e8dcc8b2b21c7508984f395f291bf7f"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>child_label=FDChangeDetails,child_name=FDChangeDetails,child_type=object,child_type_label=Object,co_type_name=FDCollection,element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,pwd2droppable=true,uiType=array.object,uiTypeLabel=Array.Object</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>changed_fields</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="String">string</internal_type>
+        <label>Changed Fields</label>
+        <mandatory>false</mandatory>
+        <max_length>4000</max_length>
+        <model display_value="Metric Intelligence Demo4">968dcc8b2b21c7508984f395f291bf5e</model>
+        <model_id>968dcc8b2b21c7508984f395f291bf5e</model_id>
+        <model_table>sys_hub_flow_snapshot</model_table>
+        <name>var__m_sys_hub_flow_input_968dcc8b2b21c7508984f395f291bf5e</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>Kunal.K</sys_created_by>
+        <sys_created_on>2026-06-22 11:27:23</sys_created_on>
+        <sys_id>9a8dcc8b2b21c7508984f395f291bf73</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-06-23 08:06:10</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=9a8dcc8b2b21c7508984f395f291bf73"/>
+    <sys_hub_flow_output action="delete_multiple" query="model=968dcc8b2b21c7508984f395f291bf5e"/>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=968dcc8b2b21c7508984f395f291bf5e"/>
+    <sys_hub_trigger_instance_v2 action="delete_multiple" query="flow=968dcc8b2b21c7508984f395f291bf5e^sys_idNOT INaa8dcc8b2b21c7508984f395f291bfc9"/>
+    <sys_hub_trigger_instance_v2 action="INSERT_OR_UPDATE">
+        <comment/>
+        <display_text/>
+        <flow display_value="Metric Intelligence Demo4">968dcc8b2b21c7508984f395f291bf5e</flow>
+        <generation_source/>
+        <name>Created or Updated</name>
+        <published_version/>
+        <remote_sys_id/>
+        <sys_created_by>Kunal.K</sys_created_by>
+        <sys_created_on>2026-06-22 11:27:24</sys_created_on>
+        <sys_id>aa8dcc8b2b21c7508984f395f291bfc9</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-06-22 11:27:24</sys_updated_on>
+        <trigger_definition display_value="Created or Updated">a45d9180c32222002841b63b12d3aea7</trigger_definition>
+        <trigger_inputs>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</trigger_inputs>
+        <trigger_outputs/>
+        <trigger_type>record_create_or_update</trigger_type>
+        <updation_source/>
+    </sys_hub_trigger_instance_v2>
+    <sys_hub_action_instance_v2 action="delete_multiple" query="flow=968dcc8b2b21c7508984f395f291bf5e^sys_idNOT IN668dcc8b2b21c7508984f395f291bfc6"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="REST API Call">e00c80072b21c7508984f395f291bf46</action_type>
+        <action_type_parent display_value="REST API Call">b917d0b6eb510710eb98f82000d0cde9</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>e00c80072b21c7508984f395f291bf46</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Metric Intelligence Demo4">968dcc8b2b21c7508984f395f291bf5e</flow>
+        <generation_source/>
+        <order>2</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>Kunal.K</sys_created_by>
+        <sys_created_on>2026-06-22 11:27:24</sys_created_on>
+        <sys_id>668dcc8b2b21c7508984f395f291bfc6</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-08-12 06:46:55</sys_updated_on>
+        <ui_id>4b6e8a7b-9fc1-4c49-9f32-90da2682bb18</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1UTW/bMAz9K4XOqWEnafNxG1oUGPZRYF17SQqDkehEgCypspQ2C/zfR9mO26YFVuy62RfziXwkH2kt9kwKNmfnacqnaToZroYZn5yl09l0XIxmZ8Vwlq2K8YoNmIYSydPCThkQBGxBhYgslm6pT+jZHz7is2Qleid57ncWl2xOwH5/4RA8ihPjTm6tiJ95lvDgHGqfcLLXxu3qeskGr6kcViY43vF8QfsIDt94aSM+lqkEvpEacwuOmvLoktjcO3mbFiPlHwiB+wAqb9zr+ojEyxIrD6VtiQplHsnTSVgpTLjRW3TeG7SGb6iEJpAoXhBwOey0lKLhWLq/bbBnPVaM3hdFk2M072nKQlZWwe7u/7D/gWETkRJEyuaL+wHrCdl8f3T00UtDwQrVq1vjzTUSV4aAinrW687+2oXdHEDjRCwjGzB88qgFUv4CVIUDVoImRWiV2Ny7QABpJa612vUepI4nMhZ9nyr5i9JR2Wn0LJBa4tie9mbeLX0LF5fggSoJNHfXufKNkRyrVgyBBQTlL15ircO19dLoNsTHFeiijQql/t4qwXqCwz9GSKioCLSx01h710hxszGPPw5VXkndiNIdKsNB9RZ4km4VfKxnz4L8eaRyi7zRGRWWlDEvwVpCcuvMVjZZqOgyWSsykmapBVZyrePPQB0mNAFIrgi/bOC7buO/EQ0Fx3S3Wj4E/Bz3JhvxYjLOpqfFSMDpGCfnp7OCzNH4DNJsSMcZZ/WAVbvqQkFVPQtFE8ofQmyzla0TKG81jiHcSes/UVFb7LVowajDYevo8x3Puq7vfwNCVG98EQcAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=668dcc8b2b21c7508984f395f291bfc6"/>
+    <sys_hub_sub_flow_instance_v2 action="delete_multiple" query="flow=968dcc8b2b21c7508984f395f291bf5e"/>
+    <sys_hub_flow_logic_instance_v2 action="delete_multiple" query="flow=968dcc8b2b21c7508984f395f291bf5e^sys_idNOT IN0766f5d72b6a03508984f395f291bff0"/>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">b206bd572b6a03508984f395f291bfb6</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Metric Intelligence Demo4">968dcc8b2b21c7508984f395f291bf5e</flow>
+        <flow_variables_assigned>converttoepoch</flow_variables_assigned>
+        <generation_source/>
+        <logic_definition display_value="Set Flow Variables">4f787d1e0f9b0010ecf0cc52ff767ea0</logic_definition>
+        <order>1</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>Kunal.K</sys_created_by>
+        <sys_created_on>2026-08-12 06:46:55</sys_created_on>
+        <sys_id>0766f5d72b6a03508984f395f291bff0</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-08-12 06:46:55</sys_updated_on>
+        <ui_id>57b4456c-66a9-44cb-a254-9707e406782d</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1Xy27bOhD9FYIrJ3UU+ZHEdlZB30DTADduN3UhUBRps6VIlQ8nvoH/vTN62G6LFt3XK0uHM2fOHA5F+InaGKoY/NzeeK+Whs4+fe5TZRCD5yeqCjqj/Go0Hk0LOcyHLB1dpJPpZCxH0ws5nA5yeTmhfWpYKTDSmrVwIVhRWb4CfM10xAV4LJSvNNt83CN8pXThRFu1Yg5IgnB09vTT0t+q0CwXei9jbl+2Mn4nL2wqxH1wyizb93ctyX0HWlegqEGfiscgTCFAjWTaiz4tmSlYsG6zQ5xgxZ3Re2ClTGjaLdmjV/9DvUmaphgpBXTIWzN2r1lrVAPLFywwkBJ5iG7nm1Vc+MabQkgWdXh+iDUBd1VQ1jQpgeW6y7Y6luZ94wjdERzsS/QgQlTYKmpvG5H3K/vwX6fylTK1K+2itpzp3RsL4F0eA+p5olHNf7K5QX4xWmhRQsWsZFUFSFY5u1Z1FRBdJksNL4nU9gHU4bQmjGOHCWwBS14B/qKGPzKnsN1boIFkLPfBqG9RvMUxugLzx3J6dTaWw4uz8eXg6iyXRXqWXlxOLnM+SgUf0m2f+o1/rpn3e6Ngh7JvEdtsbGsNyhqPMYU7VYUbELWGFNgz0WH1SP84fID8KZ6eny7M6ekNh031BJs7v6m7JdgtiR4MImEliCyyGrH5F8FDQu5rAlJGH4gTMDSGMFIfw4Qg4x1OMzGxzOFHeWKl9CKQfEOeDYgy5KVz1pE3MNgaS9yLxuNazJopjc4SW4+WJ+2okliBsMqBVMxZ0GRBCZNwljt5mC4eWVlpMQM1jviVdQH2i5NFTNNR0QUmMAzLpXAJjw4GLSR1IG543RdUvUautrMdC4LnC7MwyA08ohmq35HXxyHDr0IC+5zFClOKrCZHhmURulQjHshrnDw4iGKuStHb059cdyXrPb1VWoOjbSJwJEsR3sdSOMXr49U7uSYH8eCtNcUu4ZaFFY63db1DunMygJFtSi19ooy0vQWtv2ykV/qTGfhNnh0qwNhfIjHwILKt3dC2bh4uAE632+1n/IQ3x+l4IRwvhOOFcLwQjhfCP34hFIIrD77P0bO33X8FXNiAgYofQg/WfcUDuse23wHQ9+C+dQwAAA==</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_pill_compound action="delete_multiple" query="attached_to=968dcc8b2b21c7508984f395f291bf5e"/>
+    <sys_hub_flow_variable action="delete_multiple" query="model=968dcc8b2b21c7508984f395f291bf5e^sys_idNOT INc366f5d72b6a03508984f395f291bfd1"/>
+    <sys_hub_flow_variable action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=string,uiTypeLabel=String,uiUniqueId=70004f97-4f25-4617-bfd0-05686bc30ec2</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>converttoepoch</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="String">string</internal_type>
+        <label>convertToEpoch</label>
+        <mandatory>false</mandatory>
+        <max_length>8000</max_length>
+        <model display_value="Metric Intelligence Demo4">968dcc8b2b21c7508984f395f291bf5e</model>
+        <model_id>968dcc8b2b21c7508984f395f291bf5e</model_id>
+        <model_table>sys_hub_flow_snapshot</model_table>
+        <name>var__m_sys_hub_flow_variable_968dcc8b2b21c7508984f395f291bf5e</name>
+        <next_element/>
+        <order>1</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_variable</sys_class_name>
+        <sys_created_by>Kunal.K</sys_created_by>
+        <sys_created_on>2026-08-12 06:46:55</sys_created_on>
+        <sys_id>c366f5d72b6a03508984f395f291bfd1</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-08-12 06:46:55</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_variable>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>converttoepoch</element>
+        <help/>
+        <hint/>
+        <label>convertToEpoch</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_variable_968dcc8b2b21c7508984f395f291bf5e</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>Kunal.K</sys_created_by>
+        <sys_created_on>2026-08-12 06:46:55</sys_created_on>
+        <sys_id>4766f5d72b6a03508984f395f291bfd7</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-08-12 06:46:55</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_variable_968dcc8b2b21c7508984f395f291bf5e"/>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>changed_fields</element>
+        <help/>
+        <hint/>
+        <label>Changed Fields</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_968dcc8b2b21c7508984f395f291bf5e</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>Kunal.K</sys_created_by>
+        <sys_created_on>2026-06-22 11:27:23</sys_created_on>
+        <sys_id>528dcc8b2b21c7508984f395f291bf7c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-06-22 11:27:23</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>table_name</element>
+        <help/>
+        <hint/>
+        <label>Table Name</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_968dcc8b2b21c7508984f395f291bf5e</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>Kunal.K</sys_created_by>
+        <sys_created_on>2026-06-22 11:27:24</sys_created_on>
+        <sys_id>928dcc8b2b21c7508984f395f291bfad</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-06-22 11:27:24</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>current</element>
+        <help/>
+        <hint/>
+        <label>Record</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_968dcc8b2b21c7508984f395f291bf5e</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>Kunal.K</sys_created_by>
+        <sys_created_on>2026-06-22 11:27:23</sys_created_on>
+        <sys_id>9e8dcc8b2b21c7508984f395f291bf6f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-06-22 11:27:23</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_input_968dcc8b2b21c7508984f395f291bf5e"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_output_968dcc8b2b21c7508984f395f291bf5e"/>
+    <sys_hub_flow action="UPDATE">
+        <sys_id>9f1dcc0b2b21c7508984f395f291bfea</sys_id>
+        <latest_snapshot>968dcc8b2b21c7508984f395f291bf5e</latest_snapshot>
+        <compiler_build>glide-zurich-07-01-2025__patch10-hotfix4aw32-07-31-2026_08-04-2026_2207.zip</compiler_build>
+        <version_record/>
+    </sys_hub_flow>
+    <sys_flow_trigger_plan action="delete_multiple" query="plan_id=9f1dcc0b2b21c7508984f395f291bfea^sys_idNOT INa28dcc8b2b21c7508984f395f291bff2"/>
+    <sys_flow_trigger_plan action="INSERT_OR_UPDATE">
+        <binding_strategy>com.snc.process_flow.engine.binding.OncePerUniqueChange</binding_strategy>
+        <plan>{"type":"PlanProxy","persistor":{"@class":".ChunkingPlanPersistor","table":"sys_flow_trigger_plan","id":"a28dcc8b2b21c7508984f395f291bff2","name":"plan","plan_signature":null}}</plan>
+        <plan_id>9f1dcc0b2b21c7508984f395f291bfea</plan_id>
+        <snapshot>69677d1f2b6a03508984f395f291bfe2</snapshot>
+        <sys_created_by>Kunal.K</sys_created_by>
+        <sys_created_on>2026-06-22 11:27:25</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>a28dcc8b2b21c7508984f395f291bff2</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_overrides/>
+        <sys_scope/>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-08-12 06:47:24</sys_updated_on>
+        <trigger display_value="">4e86bdd72b6a03508984f395f291bfa9</trigger>
+    </sys_flow_trigger_plan>
+    <sys_flow_subflow_plan action="delete_multiple" query="plan_id=9f1dcc0b2b21c7508984f395f291bfea"/>
+</record_update>

@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>false</action_insert>
+        <action_query>false</action_query>
+        <action_update>true</action_update>
+        <active>false</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>x_aenpl_cbm_for_ot_cbm_kpi_threshold</collection>
+        <condition/>
+        <description/>
+        <execute_function>false</execute_function>
+        <filter_condition table="x_aenpl_cbm_for_ot_cbm_kpi_threshold">u_actual_valueVALCHANGES^u_actual_valueGT_OR_EQUALS_FIELDu_red_min^EQ<item endquery="false" field="u_actual_value" goto="false" newquery="false" operator="VALCHANGES" or="false" value=""/>
+            <item endquery="false" field="u_actual_value" goto="false" newquery="false" operator="GT_OR_EQUALS_FIELD" or="false" value="u_red_min"/>
+            <item endquery="true" field="" goto="false" newquery="false" operator="=" or="false" value=""/>
+        </filter_condition>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>Notification when actula level breached</name>
+        <order>100</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[(function executeRule(current, previous) {
+    gs.info("BR called - CBM KPI Threshold Check");
+
+    // ══════════════════════════════════
+    // 1. PLUGIN CHECK
+    // ══════════════════════════════════
+    var pluginID = 'sn_ex_sp_notifs';
+    var pMgr = new GlidePluginManager();
+    if (!pMgr.isActive(pluginID)) {
+        gs.info('Plugin ' + pluginID + ' is NOT active. Skipping notification logic.');
+        return;
+    }
+
+    try {
+        // ══════════════════════════════════
+        // 2. READ CHECKBOX CONFIGURATIONS
+        // ══════════════════════════════════
+        var sendWhatsApp = current.x_aenpl_portal_f_0_whatsapp_notification == true || current.x_aenpl_portal_f_0_whatsapp_notification == 'true';
+        var sendCall = current.x_aenpl_portal_f_0_call_notification == true || current.x_aenpl_portal_f_0_call_notification == 'true';
+
+        if (!sendWhatsApp && !sendCall) {
+            gs.info('Breach condition met via "When to run", but neither WhatsApp nor Call notification checkbox is ticked.');
+            return;
+        }
+
+        // Retrieve field values from current form
+        var actualVal = current.u_actual_value.toString();
+        var redMaxVal = current.u_red_max.toString();
+        var redMinVal = current.u_red_min.toString();
+        var assetName = current.u_asset.getDisplayValue();
+        var kpiName = current.u_kpi.getDisplayValue();
+        var source = current.u_source.toString();
+        var updatedAt = current.sys_updated_on.getDisplayValue();
+
+        var waSuccess = false;
+        var callSuccess = false;
+
+        // ══════════════════════════════════
+        // 3. WHATSAPP NOTIFICATION
+        // ══════════════════════════════════
+        if (sendWhatsApp) {
+            var message =
+                '━━━━━━━━━━━━━━━━━━━━━━\n' +
+                ']]>🚨<![CDATA[ *CBM THRESHOLD ALERT*\n' +
+                '━━━━━━━━━━━━━━━━━━━━━━\n\n' +
+
+                ']]>🏭<![CDATA[ *ASSET DETAILS*\n' +
+                '─────────────────────\n' +
+                ']]>📋<![CDATA[ Asset Name   : ' + assetName + '\n' +
+                ']]>📊<![CDATA[ KPI          : ' + kpiName + '\n' +
+                ']]>🔌<![CDATA[ Source       : ' + source + '\n\n' +
+
+                ']]>📈<![CDATA[ *THRESHOLD DETAILS*\n' +
+                '─────────────────────\n' +
+                ']]>🔴<![CDATA[ Red Max      : ' + redMaxVal + '\n' +
+                ']]>🔴<![CDATA[ Red Min      : ' + redMinVal + '\n' +
+                '⚡ Actual Value : ' + actualVal + '\n\n' +
+
+                ']]>🕐<![CDATA[ *TIMESTAMP*\n' +
+                '─────────────────────\n' +
+                ']]>📅<![CDATA[ Triggered    : ' + updatedAt + '\n\n' +
+
+                '━━━━━━━━━━━━━━━━━━━━━━\n' +
+                '⚠️ *Immediate attention required*\n' +
+                '_ServiceNow Automated Alert_ ]]>🙏<![CDATA[';
+
+            var encodedMessage = encodeURIComponent(message);
+            var waBody = 'To=whatsapp%3A%2B918005679591' +
+                '&From=whatsapp%3A%2B14155238886' +
+                '&Body=' + encodedMessage;
+
+            var waRequest = new sn_ws.RESTMessageV2('Twilio WhatsApp', 'Send WhatsApp');
+            waRequest.setRequestBody(waBody);
+            var waResponse = waRequest.execute();
+            
+            if (waResponse.getStatusCode() == 201) {
+                waSuccess = true;
+                gs.info('WhatsApp alert sent successfully.');
+            } else {
+                gs.error('WhatsApp failed. Status: ' + waResponse.getStatusCode() + ' Response: ' + waResponse.getBody());
+            }
+        }
+
+        // ══════════════════════════════════
+        // 4. VOICE CALL NOTIFICATION
+        // ══════════════════════════════════
+        if (sendCall) {
+            var twilioNumber = '%2B13366525265';
+            var toNumber = '%2B918005679591';
+
+            var twiml = '<Response>' +
+                '<Say voice="Polly.Joanna" language="en-US">' +
+                'Attention! This is an automated alert from ServiceNow. ' +
+                'A KPI threshold breach has been detected on asset ' + assetName + '. ' +
+                'KPI parameter is ' + kpiName + '. ' +
+                'The actual value recorded is ' + actualVal + '. ' +
+                'Please log into ServiceNow immediately to take required action. ' +
+                'Thank you.' +
+                '</Say>' +
+                '</Response>';
+
+            var encodedTwiml = encodeURIComponent(twiml);
+            var callBody = 'To=' + toNumber +
+                '&From=' + twilioNumber +
+                '&Twiml=' + encodedTwiml;
+
+            var callRequest = new sn_ws.RESTMessageV2('Twilio Voice Call', 'Make Call');
+            callRequest.setRequestBody(callBody);
+            var callResponse = callRequest.execute();
+
+            if (callResponse.getStatusCode() == 201) {
+                callSuccess = true;
+                gs.info('Voice call alert triggered successfully.');
+            } else {
+                gs.error('Voice Call failed. Status: ' + callResponse.getStatusCode() + ' Response: ' + callResponse.getBody());
+            }
+        }
+
+        // ══════════════════════════════════
+        // 5. UPDATE RECORD AFTER TRIGGER
+        // ══════════════════════════════════
+        if (waSuccess || callSuccess) {
+            current.x_aenpl_cbm_for_ot_notified = true;
+            current.setWorkflow(false);
+            current.update();
+            gs.info('Record updated successfully following notification dispatch.');
+        }
+
+    } catch (ex) {
+        gs.error('CBM Alert Error: ' + ex.getMessage());
+    }
+
+})(current, previous);]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-08-26 06:23:02</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>fd05793f2b3acf108984f395f291bf1f</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_name>Notification when actula level breached</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name>sys_script_fd05793f2b3acf108984f395f291bf1f</sys_update_name>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-08-27 07:11:25</sys_updated_on>
+        <template/>
+        <when>async_always</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=fd05793f2b3acf108984f395f291bf1f"/>
+</record_update>

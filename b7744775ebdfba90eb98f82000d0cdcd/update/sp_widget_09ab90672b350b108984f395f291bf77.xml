@@ -1,0 +1,1462 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($scope) {
+
+    var c = this;
+
+
+    // =========================================================
+    // Listen for plant / Equipment Model Entity selection
+    // =========================================================
+
+    $scope.$on(
+        'ot.plant.changed',
+        function(event, data) {
+
+
+            if (
+                !data ||
+                !data.plantSysId
+            ) {
+
+                /*
+                 * Reset Active Scope
+                 */
+
+                c.data.activeScope = {
+
+                    site: '',
+                    businessUnit: '',
+                    criticality: ''
+
+                };
+
+
+                /*
+                 * Reset Navigation
+                 */
+
+                c.data.navigation = [
+
+                    {
+                        name: 'OT Incident',
+                        count: 0,
+                        url: '#'
+                    },
+
+                    {
+                        name: 'Asset Fleet',
+                        count: 0,
+                        url: '#'
+                    },
+
+                    {
+                        name: 'Maintenance',
+                        count: 0,
+                        url: '#'
+                    },
+
+                    {
+                        name: 'Vulnerability',
+                        count: 0,
+                        url: '#'
+                    }
+
+                ];
+
+                return;
+
+            }
+
+
+            console.log(
+                'LEFT SIDEBAR - Received Equipment Model Entity: ' +
+                data.plantSysId
+            );
+
+
+            /*
+             * Clear old values while loading.
+             */
+
+            c.data.navigation = [
+
+                {
+                    name: 'OT Incident',
+                    count: 0,
+                    url: '#'
+                },
+
+                {
+                    name: 'Asset Fleet',
+                    count: 0,
+                    url: '#'
+                },
+
+                {
+                    name: 'Maintenance',
+                    count: 0,
+                    url: '#'
+                },
+
+                {
+                    name: 'Vulnerability',
+                    count: 0,
+                    url: '#'
+                }
+
+            ];
+
+
+            /*
+             * Get data for selected Equipment Model Entity.
+             */
+
+            c.server.get({
+
+                action:
+                    'get_plant_data',
+
+                plantSysId:
+                    data.plantSysId
+
+            }).then(function(response) {
+
+
+                console.log(
+                    'LEFT SIDEBAR - Plant Response:',
+                    response.data
+                );
+
+
+                if (
+                    !response.data
+                ) {
+
+                    return;
+
+                }
+
+
+                /*
+                 * Update Active Scope.
+                 */
+
+                if (
+                    response.data.activeScope
+                ) {
+
+                    c.data.activeScope =
+                        response.data.activeScope;
+
+                }
+
+
+                /*
+                 * Update Navigation counts and URLs.
+                 */
+
+                if (
+                    response.data.navigation
+                ) {
+
+                    c.data.navigation =
+                        response.data.navigation;
+
+                }
+
+            });
+
+        }
+    );
+
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>/* ==========================&#13;
+   Sidebar&#13;
+========================== */&#13;
+&#13;
+.nav-link {&#13;
+    display: flex;&#13;
+    width: 100%;&#13;
+    box-sizing: border-box;&#13;
+    text-decoration: none;&#13;
+    color: inherit;&#13;
+}&#13;
+&#13;
+.nav-link:hover {&#13;
+    text-decoration: none;&#13;
+    color: inherit;&#13;
+}&#13;
+&#13;
+.acc-sidebar{&#13;
+&#13;
+    width:100%;&#13;
+    max-width:320px;&#13;
+    min-height:100vh;&#13;
+&#13;
+    background:#F7F6F3;&#13;
+&#13;
+    padding:30px 20px;&#13;
+&#13;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;&#13;
+&#13;
+    color:#111;&#13;
+&#13;
+    box-sizing:border-box;&#13;
+&#13;
+}&#13;
+&#13;
+/* ==========================&#13;
+Logo&#13;
+========================== */&#13;
+&#13;
+.logo-section{&#13;
+&#13;
+    display:flex;&#13;
+&#13;
+    align-items:flex-start;&#13;
+&#13;
+    gap:16px;&#13;
+&#13;
+    margin-bottom:40px;&#13;
+&#13;
+}&#13;
+&#13;
+.logo-circle{&#13;
+&#13;
+    width:42px;&#13;
+&#13;
+    height:42px;&#13;
+&#13;
+    min-width:42px;&#13;
+&#13;
+    border-radius:50%;&#13;
+&#13;
+    background:#004B50;&#13;
+&#13;
+    color:#fff;&#13;
+&#13;
+    display:flex;&#13;
+&#13;
+    align-items:center;&#13;
+&#13;
+    justify-content:center;&#13;
+&#13;
+    font-size:16px;&#13;
+&#13;
+    font-weight:600;&#13;
+&#13;
+}&#13;
+&#13;
+.logo-text{&#13;
+&#13;
+    flex:1;&#13;
+&#13;
+}&#13;
+&#13;
+.logo-text h1{&#13;
+&#13;
+    margin:0;&#13;
+&#13;
+    font-size:34px;&#13;
+&#13;
+    line-height:1.05;&#13;
+&#13;
+    font-weight:700;&#13;
+&#13;
+}&#13;
+&#13;
+.logo-text p{&#13;
+&#13;
+    margin-top:8px;&#13;
+&#13;
+    color:#6F6258;&#13;
+&#13;
+    font-size:16px;&#13;
+&#13;
+    line-height:1.4;&#13;
+&#13;
+}&#13;
+&#13;
+/* ==========================&#13;
+Section Titles&#13;
+========================== */&#13;
+&#13;
+.section-title{&#13;
+&#13;
+    margin:35px 0 18px;&#13;
+&#13;
+    font-size:14px;&#13;
+&#13;
+    letter-spacing:3px;&#13;
+&#13;
+    color:#57524D;&#13;
+&#13;
+    text-transform:uppercase;&#13;
+&#13;
+}&#13;
+&#13;
+/* ==========================&#13;
+Navigation&#13;
+========================== */&#13;
+&#13;
+.nav-menu{&#13;
+&#13;
+    display:flex;&#13;
+&#13;
+    flex-direction:column;&#13;
+&#13;
+    gap:10px;&#13;
+&#13;
+}&#13;
+&#13;
+.nav-item{&#13;
+&#13;
+    display:flex;&#13;
+&#13;
+    justify-content:space-between;&#13;
+&#13;
+    align-items:center;&#13;
+&#13;
+    padding:16px 18px;&#13;
+&#13;
+    border-radius:14px;&#13;
+&#13;
+    cursor:pointer;&#13;
+&#13;
+    transition:.25s;&#13;
+&#13;
+    font-size:18px;&#13;
+&#13;
+}&#13;
+&#13;
+.nav-item:hover{&#13;
+&#13;
+    background:#ECECEC;&#13;
+&#13;
+}&#13;
+&#13;
+.nav-item.active{&#13;
+&#13;
+    background:#E5EFEF;&#13;
+&#13;
+}&#13;
+&#13;
+.status{&#13;
+&#13;
+    padding:6px 16px;&#13;
+&#13;
+    border-radius:20px;&#13;
+&#13;
+    background:#E7E5DF;&#13;
+&#13;
+    border:1px solid #D2D2D2;&#13;
+&#13;
+    font-size:14px;&#13;
+&#13;
+    color:#666;&#13;
+&#13;
+}&#13;
+&#13;
+.count{&#13;
+&#13;
+    color:#6C6257;&#13;
+&#13;
+    font-size:16px;&#13;
+&#13;
+}&#13;
+&#13;
+/* ==========================&#13;
+Scope&#13;
+========================== */&#13;
+&#13;
+.scope{&#13;
+&#13;
+    display:flex;&#13;
+&#13;
+    flex-wrap:wrap;&#13;
+&#13;
+    gap:10px;&#13;
+&#13;
+}&#13;
+&#13;
+.chip{&#13;
+&#13;
+    padding:8px 15px;&#13;
+&#13;
+    border-radius:25px;&#13;
+&#13;
+    background:#DFE7E7;&#13;
+&#13;
+    border:1px solid #C8D1D1;&#13;
+&#13;
+    color:#666;&#13;
+&#13;
+    font-size:14px;&#13;
+&#13;
+    white-space:nowrap;&#13;
+&#13;
+}&#13;
+&#13;
+/* ==========================&#13;
+Fleet Card&#13;
+========================== */&#13;
+&#13;
+.fleet-card{&#13;
+&#13;
+    margin-top:30px;&#13;
+&#13;
+    background:#fff;&#13;
+&#13;
+    border:1px solid #E2E2E2;&#13;
+&#13;
+    border-radius:14px;&#13;
+&#13;
+    padding:18px;&#13;
+&#13;
+}&#13;
+&#13;
+.fleet-title{&#13;
+&#13;
+    font-size:15px;&#13;
+&#13;
+    color:#555;&#13;
+&#13;
+}&#13;
+&#13;
+.fleet-percent{&#13;
+&#13;
+    font-size:44px;&#13;
+&#13;
+    font-weight:700;&#13;
+&#13;
+    margin:8px 0;&#13;
+&#13;
+}&#13;
+&#13;
+.fleet-desc{&#13;
+&#13;
+    font-size:14px;&#13;
+&#13;
+    color:#666;&#13;
+&#13;
+    line-height:1.5;&#13;
+&#13;
+}&#13;
+&#13;
+.progress{&#13;
+&#13;
+    margin-top:18px;&#13;
+&#13;
+    width:100%;&#13;
+&#13;
+    height:8px;&#13;
+&#13;
+    border-radius:30px;&#13;
+&#13;
+    background:#E4E4E4;&#13;
+&#13;
+    overflow:hidden;&#13;
+&#13;
+}&#13;
+&#13;
+.progress-fill{&#13;
+&#13;
+    width:88%;&#13;
+&#13;
+    height:100%;&#13;
+&#13;
+    background:#2F8C99;&#13;
+&#13;
+}&#13;
+&#13;
+/* ==========================&#13;
+Large Desktop&#13;
+========================== */&#13;
+&#13;
+@media (min-width:1400px){&#13;
+&#13;
+.acc-sidebar{&#13;
+&#13;
+padding:35px 24px;&#13;
+&#13;
+}&#13;
+&#13;
+.logo-text h1{&#13;
+&#13;
+font-size:40px;&#13;
+&#13;
+}&#13;
+&#13;
+}&#13;
+&#13;
+/* ==========================&#13;
+Laptop&#13;
+========================== */&#13;
+&#13;
+@media (max-width:1200px){&#13;
+&#13;
+.logo-text h1{&#13;
+&#13;
+font-size:30px;&#13;
+&#13;
+}&#13;
+&#13;
+.nav-item{&#13;
+&#13;
+font-size:16px;&#13;
+&#13;
+}&#13;
+&#13;
+}&#13;
+&#13;
+/* ==========================&#13;
+Tablet&#13;
+========================== */&#13;
+&#13;
+@media (max-width:992px){&#13;
+&#13;
+.acc-sidebar{&#13;
+&#13;
+max-width:100%;&#13;
+min-height:auto;&#13;
+&#13;
+}&#13;
+&#13;
+.logo-text h1{&#13;
+&#13;
+font-size:28px;&#13;
+&#13;
+}&#13;
+&#13;
+.nav-item{&#13;
+&#13;
+font-size:16px;&#13;
+&#13;
+padding:14px 16px;&#13;
+&#13;
+}&#13;
+&#13;
+.fleet-percent{&#13;
+&#13;
+font-size:36px;&#13;
+&#13;
+}&#13;
+&#13;
+}&#13;
+&#13;
+/* ==========================&#13;
+Mobile&#13;
+========================== */&#13;
+&#13;
+@media (max-width:768px){&#13;
+&#13;
+.acc-sidebar{&#13;
+&#13;
+padding:20px 15px;&#13;
+&#13;
+}&#13;
+&#13;
+.logo-section{&#13;
+&#13;
+margin-bottom:30px;&#13;
+&#13;
+}&#13;
+&#13;
+.logo-text h1{&#13;
+&#13;
+font-size:24px;&#13;
+&#13;
+}&#13;
+&#13;
+.logo-text p{&#13;
+&#13;
+font-size:14px;&#13;
+&#13;
+}&#13;
+&#13;
+.nav-item{&#13;
+&#13;
+font-size:15px;&#13;
+&#13;
+padding:12px 14px;&#13;
+&#13;
+}&#13;
+&#13;
+.status{&#13;
+&#13;
+font-size:12px;&#13;
+&#13;
+padding:5px 12px;&#13;
+&#13;
+}&#13;
+&#13;
+.count{&#13;
+&#13;
+font-size:13px;&#13;
+&#13;
+}&#13;
+&#13;
+.fleet-percent{&#13;
+&#13;
+font-size:32px;&#13;
+&#13;
+}&#13;
+&#13;
+.chip{&#13;
+&#13;
+font-size:13px;&#13;
+&#13;
+}&#13;
+&#13;
+}&#13;
+&#13;
+/* ==========================&#13;
+Small Mobile&#13;
+========================== */&#13;
+&#13;
+@media (max-width:480px){&#13;
+&#13;
+.logo-section{&#13;
+&#13;
+flex-direction:column;&#13;
+&#13;
+align-items:flex-start;&#13;
+&#13;
+}&#13;
+&#13;
+.logo-circle{&#13;
+&#13;
+margin-bottom:8px;&#13;
+&#13;
+}&#13;
+&#13;
+.logo-text h1{&#13;
+&#13;
+font-size:22px;&#13;
+&#13;
+}&#13;
+&#13;
+.nav-item{&#13;
+&#13;
+padding:12px;&#13;
+&#13;
+}&#13;
+&#13;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id/>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>Left Sidebar Widget</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+
+    // =========================================================
+    // INITIAL DATA
+    // =========================================================
+
+    data.navigation = [
+
+        {
+            name: 'OT Incident',
+            count: 0,
+            url: '#'
+        },
+
+        {
+            name: 'Asset Fleet',
+            count: 0,
+            url: '#'
+        },
+
+        {
+            name: 'Maintenance',
+            count: 0,
+            url: '#'
+        },
+
+        {
+            name: 'Vulnerability',
+            count: 0,
+            url: '#'
+        }
+
+    ];
+
+
+    data.activeScope = {
+
+        site: '',
+        businessUnit: '',
+        criticality: ''
+
+    };
+
+
+    // =========================================================
+    // ONLY PROCESS PLANT SELECTION REQUEST
+    // =========================================================
+
+    if (
+        !input ||
+        input.action != 'get_plant_data'
+    ) {
+
+        return;
+
+    }
+
+
+    var plantSysId =
+        input.plantSysId;
+
+
+    if (!plantSysId) {
+
+        gs.info(
+            'LEFT SIDEBAR - No Equipment Model Entity received'
+        );
+
+        return;
+
+    }
+
+
+    gs.info(
+        'LEFT SIDEBAR - Selected Equipment Model Entity: ' +
+        plantSysId
+    );
+
+
+    // =========================================================
+    // STEP 1
+    // Get selected Equipment Model Entity
+    // =========================================================
+
+    var plantGR =
+        new GlideRecord(
+            'cmdb_ci_ot_isa_entity'
+        );
+
+
+    if (!plantGR.get(plantSysId)) {
+
+        gs.info(
+            'LEFT SIDEBAR - Equipment Model Entity not found: ' +
+            plantSysId
+        );
+
+        return;
+
+    }
+
+
+    var plantName =
+        plantGR.getDisplayValue(
+            'name'
+        );
+
+
+    // =========================================================
+    // STEP 2
+    // Get Site
+    // =========================================================
+
+    var siteSysId =
+        plantGR.getValue(
+            'isa_entity_site'
+        );
+
+
+    var siteName =
+        plantGR.getDisplayValue(
+            'isa_entity_site'
+        );
+
+
+    if (!siteSysId) {
+
+        gs.info(
+            'LEFT SIDEBAR - No site associated with Equipment Model Entity: ' +
+            plantName
+        );
+
+        return;
+
+    }
+
+
+    gs.info(
+        'LEFT SIDEBAR - Plant: ' +
+        plantName +
+        ' | Site: ' +
+        siteName +
+        ' | Site Sys ID: ' +
+        siteSysId
+    );
+
+
+    // =========================================================
+    // STEP 3
+    // ACTIVE SCOPE
+    // =========================================================
+
+    data.activeScope = {
+
+        site:
+            siteName || '',
+
+        businessUnit:
+            plantGR.getDisplayValue(
+                'business_unit'
+            ) || '',
+
+        criticality:
+            plantGR.getDisplayValue(
+                'busines_criticality'
+            ) || ''
+
+    };
+
+
+    // =========================================================
+    // STEP 4
+    // OT INCIDENT
+    //
+    // sn_ot_incident.isa_entity_site
+    //              =
+    // selected site
+    // =========================================================
+
+    var incidentGA =
+        new GlideAggregate(
+            'sn_ot_incident'
+        );
+
+
+    incidentGA.addQuery(
+        'isa_entity_site',
+        siteSysId
+    );
+
+
+    incidentGA.addAggregate(
+        'COUNT'
+    );
+
+
+    incidentGA.query();
+
+
+    var incidentCount = 0;
+
+
+    if (incidentGA.next()) {
+
+        incidentCount =
+            parseInt(
+                incidentGA.getAggregate(
+                    'COUNT'
+                ),
+                10
+            ) || 0;
+
+    }
+
+
+    var incidentQuery =
+        'isa_entity_site=' +
+        siteSysId;
+
+
+    var incidentUrl =
+        '/sn_ot_incident_list.do?sysparm_query=' +
+        encodeURIComponent(
+            incidentQuery
+        );
+
+
+    // =========================================================
+    // STEP 5
+    // ASSET FLEET
+    //
+    // cmdb_ot_entity.isa_entity_site
+    //              =
+    // selected site
+    // =========================================================
+
+    var assetGA =
+        new GlideAggregate(
+            'cmdb_ot_entity'
+        );
+
+
+    assetGA.addQuery(
+        'isa_entity_site',
+        siteSysId
+    );
+
+
+    assetGA.addAggregate(
+        'COUNT'
+    );
+
+
+    assetGA.query();
+
+
+    var assetCount = 0;
+
+
+    if (assetGA.next()) {
+
+        assetCount =
+            parseInt(
+                assetGA.getAggregate(
+                    'COUNT'
+                ),
+                10
+            ) || 0;
+
+    }
+
+
+    var assetQuery =
+        'isa_entity_site=' +
+        siteSysId;
+
+
+    var assetUrl =
+        '/cmdb_ot_entity_list.do?sysparm_query=' +
+        encodeURIComponent(
+            assetQuery
+        );
+
+
+    // =========================================================
+    // STEP 6
+    // GET ACTUAL CI RECORDS
+    //
+    // cmdb_ot_entity
+    //      |
+    //      | isa_entity_site
+    //      |
+    //      +---- selected site
+    //      |
+    //      +---- ot_asset
+    //                 |
+    //                 +---- Actual CI
+    //
+    // We will use these CI sys_ids for:
+    //
+    // 1. Work Orders
+    // 2. Vulnerabilities
+    // =========================================================
+
+    var ciSysIds = [];
+    var ciMap = {};
+
+
+    var otGR =
+        new GlideRecord(
+            'cmdb_ot_entity'
+        );
+
+
+    otGR.addQuery(
+        'isa_entity_site',
+        siteSysId
+    );
+
+
+    otGR.addNotNullQuery(
+        'ot_asset'
+    );
+
+
+    otGR.query();
+
+
+    while (otGR.next()) {
+
+        var ciSysId =
+            otGR.getValue(
+                'ot_asset'
+            );
+
+
+        if (
+            ciSysId &&
+            !ciMap[ciSysId]
+        ) {
+
+            ciMap[ciSysId] = true;
+
+            ciSysIds.push(
+                ciSysId
+            );
+
+        }
+
+    }
+
+
+    gs.info(
+        'LEFT SIDEBAR - Actual OT CI Count: ' +
+        ciSysIds.length
+    );
+
+
+    // =========================================================
+    // STEP 7
+    // MAINTENANCE = WORK ORDERS
+    //
+    // Work Order table:
+    // wm_order
+    //
+    // Work Order CI:
+    // cmdb_ci
+    //
+    // Count work orders whose CI belongs to an assigned
+    // OT device for the selected site.
+    // =========================================================
+
+    var maintenanceCount = 0;
+
+    var maintenanceQuery =
+        'sys_idISEMPTY';
+
+
+    if (ciSysIds.length > 0) {
+
+        maintenanceQuery =
+            'cmdb_ciIN' +
+            ciSysIds.join(',');
+
+
+        var maintenanceGA =
+            new GlideAggregate(
+                'wm_order'
+            );
+
+
+        maintenanceGA.addQuery(
+            'cmdb_ci',
+            'IN',
+            ciSysIds.join(',')
+        );
+
+
+        maintenanceGA.addAggregate(
+            'COUNT'
+        );
+
+
+        maintenanceGA.query();
+
+
+        if (maintenanceGA.next()) {
+
+            maintenanceCount =
+                parseInt(
+                    maintenanceGA.getAggregate(
+                        'COUNT'
+                    ),
+                    10
+                ) || 0;
+
+        }
+
+    }
+
+
+    var maintenanceUrl =
+        '/wm_order_list.do?sysparm_query=' +
+        encodeURIComponent(
+            maintenanceQuery
+        );
+
+
+    gs.info(
+        'LEFT SIDEBAR - Work Orders for selected OT devices: ' +
+        maintenanceCount
+    );
+
+
+    // =========================================================
+    // STEP 8
+    // VULNERABILITIES
+    //
+    // cmdb_ot_entity.ot_asset
+    //              ↓
+    // Actual CI
+    //              ↓
+    // sn_vul_vulnerable_item.cmdb_ci
+    // =========================================================
+
+    var vulnerabilityCount = 0;
+
+
+    var vulnerabilityQuery =
+        'sys_idISEMPTY';
+
+
+    if (ciSysIds.length > 0) {
+
+        vulnerabilityQuery =
+            'cmdb_ciIN' +
+            ciSysIds.join(',');
+
+
+        var vulnerabilityGA =
+            new GlideAggregate(
+                'sn_vul_vulnerable_item'
+            );
+
+
+        vulnerabilityGA.addQuery(
+            'cmdb_ci',
+            'IN',
+            ciSysIds.join(',')
+        );
+
+
+        vulnerabilityGA.addAggregate(
+            'COUNT'
+        );
+
+
+        vulnerabilityGA.query();
+
+
+        if (vulnerabilityGA.next()) {
+
+            vulnerabilityCount =
+                parseInt(
+                    vulnerabilityGA.getAggregate(
+                        'COUNT'
+                    ),
+                    10
+                ) || 0;
+
+        }
+
+    }
+
+
+    var vulnerabilityUrl =
+        '/sn_vul_vulnerable_item_list.do?sysparm_query=' +
+        encodeURIComponent(
+            vulnerabilityQuery
+        );
+
+
+    gs.info(
+        'LEFT SIDEBAR - Vulnerabilities for selected OT devices: ' +
+        vulnerabilityCount
+    );
+
+
+    // =========================================================
+    // STEP 9
+    // POPULATE NAVIGATION
+    // =========================================================
+
+    data.navigation = [
+
+        {
+            name:
+                'OT Incident',
+
+            count:
+                incidentCount,
+
+            url:
+                incidentUrl
+
+        },
+
+        {
+            name:
+                'Asset Fleet',
+
+            count:
+                assetCount,
+
+            url:
+                assetUrl
+
+        },
+
+        {
+            name:
+                'Maintenance',
+
+            count:
+                maintenanceCount,
+
+            url:
+                maintenanceUrl
+
+        },
+
+        {
+            name:
+                'Vulnerability',
+
+            count:
+                vulnerabilityCount,
+
+            url:
+                vulnerabilityUrl
+
+        }
+
+    ];
+
+
+    // =========================================================
+    // FINAL DEBUG
+    // =========================================================
+
+    gs.info(
+        '============================================'
+    );
+
+    gs.info(
+        'LEFT SIDEBAR FINAL RESULT'
+    );
+
+    gs.info(
+        'Equipment Model Entity: ' +
+        plantName
+    );
+
+    gs.info(
+        'Site: ' +
+        siteName
+    );
+
+    gs.info(
+        'OT Incidents: ' +
+        incidentCount
+    );
+
+    gs.info(
+        'Asset Fleet: ' +
+        assetCount
+    );
+
+    gs.info(
+        'Maintenance / Work Orders: ' +
+        maintenanceCount
+    );
+
+    gs.info(
+        'Actual OT CIs: ' +
+        ciSysIds.length
+    );
+
+    gs.info(
+        'Vulnerabilities: ' +
+        vulnerabilityCount
+    );
+
+    gs.info(
+        '============================================'
+    );
+
+
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>sneha.j</sys_created_by>
+        <sys_created_on>2026-07-06 12:05:17</sys_created_on>
+        <sys_id>09ab90672b350b108984f395f291bf77</sys_id>
+        <sys_mod_count>16</sys_mod_count>
+        <sys_name>Left Sidebar Widget</sys_name>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name>sp_widget_09ab90672b350b108984f395f291bf77</sys_update_name>
+        <sys_updated_by>kirti.k</sys_updated_by>
+        <sys_updated_on>2026-09-03 11:35:47</sys_updated_on>
+        <template><![CDATA[<div class="acc-sidebar">
+
+    <!-- Logo -->
+    <div class="logo-section">
+
+        <div class="logo-circle">
+            ▲
+        </div>
+
+        <div class="logo-text">
+
+            <h1>
+                Asset<br>
+                Command<br>
+                Center
+            </h1>
+
+            <p>
+                Fleet health, risk, and action hub
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- Navigation -->
+
+    <div class="section-title">
+        NAVIGATION
+    </div>
+
+
+    <div class="nav-menu">
+
+        <!-- Overview -->
+
+        <div class="nav-item active">
+
+            <span>
+                Overview
+            </span>
+
+            <span class="status">
+                Live
+            </span>
+
+        </div>
+
+
+        <!-- Dynamic Navigation -->
+
+        <a
+            class="nav-item nav-link"
+            ng-repeat="item in data.navigation"
+            ng-href="{{item.url}}"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            <span>
+                {{item.name}}
+            </span>
+
+            <span class="count">
+                {{item.count}}
+            </span>
+
+        </a>
+
+    </div>
+
+
+    <!-- Active Scope -->
+
+    <div class="section-title scope-title">
+        ACTIVE SCOPE
+    </div>
+
+
+    <div class="scope">
+
+        <!-- Site -->
+
+        <div class="chip">
+
+            Site ·
+
+            <span ng-if="data.activeScope.site">
+                {{data.activeScope.site}}
+            </span>
+
+            <span ng-if="!data.activeScope.site">
+                Select a plant
+            </span>
+
+        </div>
+
+
+        <!-- Business Unit -->
+
+        <div class="chip">
+
+            Business unit ·
+
+            <span ng-if="data.activeScope.businessUnit">
+                {{data.activeScope.businessUnit}}
+            </span>
+
+            <span ng-if="!data.activeScope.businessUnit">
+                Select a plant
+            </span>
+
+        </div>
+
+
+        <!-- Criticality -->
+
+        <div class="chip">
+
+            Criticality ·
+
+            <span ng-if="data.activeScope.criticality">
+                {{data.activeScope.criticality}}
+            </span>
+
+            <span ng-if="!data.activeScope.criticality">
+                Select a plant
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- Fleet Card -->
+
+    <!--
+
+    <div class="fleet-card">
+
+        <div class="fleet-title">
+            Fleet confidence
+        </div>
+
+        <div class="fleet-percent">
+            88%
+        </div>
+
+        <div class="fleet-desc">
+            Asset telemetry, maintenance,
+            and incident feeds are
+            synchronized.
+        </div>
+
+        <div class="progress">
+
+            <div class="progress-fill"></div>
+
+        </div>
+
+    </div>
+
+    -->
+
+</div>]]></template>
+    </sp_widget>
+</record_update>

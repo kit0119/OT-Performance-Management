@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ws_operation">
+    <sys_ws_operation action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <consumes>application/json,application/xml,text/xml</consumes>
+        <consumes_customized>false</consumes_customized>
+        <default_operation_uri/>
+        <enforce_acl/>
+        <http_method>POST</http_method>
+        <name>Populate Drill Down</name>
+        <operation_script><![CDATA[(function process( /*RESTAPIRequest*/ request, /*RESTAPIResponse*/ response) {
+
+    try {
+        var body = request.body.data;
+        var machineSysId = '';
+
+		gs.info('@@KK JSON '+ JSON.stringify(body));
+
+        var machineGR = new GlideRecord('cmdb_ci_oe');
+        machineGR.addQuery('name', body.Machine_Name);
+        machineGR.query();
+
+        if (machineGR.next()) {
+            machineSysId = machineGR.getUniqueValue();
+        } else {
+            // Create machine if not present
+            machineGR.initialize();
+            machineGR.name = body.Machine_Name;
+            machineSysId = machineGR.insert();
+        }
+        var oeeGR = new GlideRecord('x_aenpl_ot_perfo_0_ot_oee_drill_down');
+
+        // Example unique condition
+        oeeGR.addQuery('machine_name', machineSysId);
+        oeeGR.addQuery('date', body.Date);
+        oeeGR.addQuery('shift', body.Shift);
+
+        oeeGR.query();
+
+        var action = '';
+
+        if (oeeGR.next()) {
+            action = 'updated';
+        } else {
+            oeeGR.initialize();
+            oeeGR.machine_name = machineSysId;
+            oeeGR.date = body.Date;
+            oeeGR.shift = body.Shift;
+
+            action = 'created';
+        }
+        oeeGR.row_id = body.Row_ID;
+        oeeGR.actual_production = body.Actual_Production;
+        oeeGR.row_insert_time = body.Row_Insert_Time;
+        oeeGR.speed_loss = body.SPEED_LOSS;
+        oeeGR.rework_loss = body.REWORK_LOSS;
+        oeeGR.scm_andon = body.SCM_ANDON;
+        oeeGR.machine_id = body.Machine_ID;
+        oeeGR.line_id = body.Line_ID;
+        oeeGR.quality_downtime = body.QUALITY_DOWNTIME;
+        oeeGR.minor_stoppage_loss = body.MINOR_STOPPAGE_LOSS;
+        oeeGR.takt_time = body.Takt_Time;
+        oeeGR.material_downtime = body.MATERIAL_DOWNTIME;
+        oeeGR.management_loss = body.MANAGEMENT_LOSS;
+        oeeGR.machine_connectivity_loss = body.MACHINE_CONNECTIVITY_LOSS;
+        oeeGR.operating_time = body.Operating_Time;
+        oeeGR.sid = body.SID;
+        oeeGR.tool_change_loss = body.TOOL_CHANGE_LOSS;
+        oeeGR.target = body.Target;
+        oeeGR.total_loss = body.Total_Loss;
+        oeeGR.maintenance_downtime = body.MAINTENANCE_DOWNTIME;
+        oeeGR.shutdown_loss = body.SHUTDOWN_LOSS;
+        oeeGR.operating_loss = body.OPERATING_LOSS;
+        oeeGR.breakdown_loss = body.BREAKDOWN_LOSS;
+        oeeGR.production_downtime = body.PRODUCTION_DOWNTIME;
+        oeeGR.startup_loss = body.STARTUP_LOSS;
+        oeeGR.production_andon = body.PRODUCTION_ANDON;
+        oeeGR.maintenance_andon = body.MAINTENANCE_ANDON;
+        oeeGR.quality_andon = body.QUALITY_ANDON;
+        var recordSysId = '';
+
+        if (action === 'updated') {
+            oeeGR.update();
+            recordSysId = oeeGR.getUniqueValue();
+        } else {
+            recordSysId = oeeGR.insert();
+        }
+
+        response.setStatus(200);
+        response.setBody({
+            status: "success",
+            action: action,
+            machine_sys_id: machineSysId,
+            record_sys_id: recordSysId
+        });
+
+    } catch (ex) {
+
+        response.setStatus(500);
+        response.setBody({
+            status: "error",
+            message: ex.message
+        });
+    }
+
+})(request, response);]]></operation_script>
+        <operation_uri>/api/x_aenpl_ot_perfo_0/post_to_servicenow/updateDrillDown</operation_uri>
+        <produces>application/json,application/xml,text/xml</produces>
+        <produces_customized>false</produces_customized>
+        <relative_path>/updateDrillDown</relative_path>
+        <request_example/>
+        <requires_acl_authorization>true</requires_acl_authorization>
+        <requires_authentication>true</requires_authentication>
+        <requires_snc_internal_role>true</requires_snc_internal_role>
+        <short_description/>
+        <sys_class_name>sys_ws_operation</sys_class_name>
+        <sys_created_by>sneha.j</sys_created_by>
+        <sys_created_on>2026-05-07 12:20:58</sys_created_on>
+        <sys_id>123e5b00eb70cb90eb98f82000d0cd4e</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>Populate Drill Down</sys_name>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name>sys_ws_operation_123e5b00eb70cb90eb98f82000d0cd4e</sys_update_name>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-05-07 14:03:00</sys_updated_on>
+        <web_service_definition display_value="Post To ServiceNow ">f7fd5fcceb30cb90eb98f82000d0cd69</web_service_definition>
+        <web_service_version/>
+    </sys_ws_operation>
+</record_update>

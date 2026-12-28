@@ -1,0 +1,1082 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($scope, $element) {
+    var c = this;
+
+    c.currentView = 'dashboard';
+    c.selectedShift = '';
+    c.selectedMachine = '';
+    c.selectedBottleneck = '';
+    c.selectedBottleneckDisplay = '';
+
+    // Synchronize dynamic drop-down status selection values seamlessly with server
+    c.selectedLineTarget = c.data.lineQueryTarget || 'LOOP1';
+
+    c.selectedDateStr = c.data.selectedDate || new Date().toISOString().split('T')[0];
+
+    c.datePickerField = {
+        name: 'filterDate',
+        label: '',
+        value: c.selectedDateStr,
+        displayValue: c.selectedDateStr
+    };
+
+    /**
+     * Callback when date picker value changes
+     */
+    c.onDateChange = function(newValue) {
+        if (newValue) {
+            c.selectedDateStr = newValue;
+        }
+    };
+
+    c.applyLineFilter = function() {
+        console.log("Applying line filter target adjustment: ", c.selectedLineTarget);
+
+        c.data.action = 'change_line_filter';
+        c.data.machine = c.selectedLineTarget;
+        c.data.filterDate = c.datePickerField.value || c.selectedDateStr;
+
+        c.server.update().then(function(response) {
+            console.log("Dashboard metrics synchronized for new target line.");
+            c.currentView = 'dashboard';
+        });
+    };
+
+    /**
+     * Route execution context properties back into the server frame for drill down
+     */
+    c.handleMetricClick = function(shift, machineLine, bottleneckMachine, bottleneckDisplay) {
+        c.data.action = 'get_drilldown_data';
+        c.data.shift = shift;
+        c.data.machine = machineLine;
+        c.data.bottleneck = bottleneckMachine;
+        c.data.bottleneckDisplay = bottleneckDisplay;
+        c.data.filterDate = c.datePickerField.value || c.selectedDateStr;
+
+        c.server.update().then(function(response) {
+            c.selectedShift = shift;
+            c.selectedMachine = machineLine;
+            c.selectedBottleneck = bottleneckMachine;
+            c.selectedBottleneckDisplay = bottleneckDisplay;
+
+            c.currentView = 'drilldown';
+        });
+    };
+
+    /**
+     * Restore layout screens back to the standard shift views grid array
+     */
+    c.navigateToDashboard = function() {
+        c.data.action = 'change_line_filter';
+        c.data.machine = c.selectedLineTarget;
+        c.data.filterDate = c.datePickerField.value || c.selectedDateStr;
+
+        c.server.update().then(function(response) {
+            c.currentView = 'dashboard';
+            c.selectedShift = '';
+            c.selectedMachine = '';
+            c.selectedBottleneck = '';
+            c.selectedBottleneckDisplay = '';
+        });
+    };
+    c.lineDisplayNames = {
+        'LOOP1': 'LOOP 1',
+        'LOOP2': 'LOOP 2',
+        'GHL': 'LINE 1',
+        'GBL': 'LINE 2',
+        'DBL': 'LINE 3',
+        'MMHL': 'LINE 4'
+    };
+
+    // Synchronize initial selection
+    c.selectedLineTarget = c.data.lineQueryTarget || 'LOOP1';
+    c.selectedLineDisplay = c.lineDisplayNames[c.selectedLineTarget] || c.selectedLineTarget;
+
+    c.selectedDateStr = c.data.selectedDate || new Date().toISOString().split('T')[0];
+    c.datePickerField = {
+        name: 'filterDate',
+        label: '',
+        value: c.selectedDateStr,
+        displayValue: c.selectedDateStr
+    };
+
+    // Apply Filter Function
+    c.applyLineFilter = function() {
+        // 1. Set display name for UI heading
+        c.selectedLineDisplay = c.lineDisplayNames[c.selectedLineTarget] || c.selectedLineTarget;
+
+        // 2. Send value to server script without changing DB payload
+        c.server.get({
+            action: 'get_dashboard_data',
+            machine: c.selectedLineTarget,
+            filterDate: c.datePickerField.value
+        }).then(function(r) {
+            c.data = r.data;
+        });
+    };
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.widget-viewport-wrapper {&#13;
+  background-color: #0b0f19;&#13;
+  min-height: 100vh;&#13;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;&#13;
+  color: #e2e8f0;&#13;
+}&#13;
+&#13;
+.animate-fade {&#13;
+  animation: fadeIn 0.35s ease-in-out forwards;&#13;
+}&#13;
+@keyframes fadeIn {&#13;
+  from { opacity: 0; transform: translateY(4px); }&#13;
+  to { opacity: 1; transform: translateY(0); }&#13;
+}&#13;
+&#13;
+/* ==================== SCREEN 1: DASHBOARD COMPONENT STYLES ==================== */&#13;
+.ole-dashboard { padding: 0px 24px 24px 24px; background-color: #0b0f19; }&#13;
+.dashboard-card {&#13;
+  border: 1px solid #1e293b;&#13;
+  padding: 24px;&#13;
+  margin-bottom: 25px;&#13;
+  background: linear-gradient(180deg, #111827 0%, #030712 100%);&#13;
+  border-radius: 8px;&#13;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);&#13;
+}&#13;
+.section-title { color: #f8fafc; font-weight: 600; letter-spacing: 0.5px; margin-bottom: 20px; }&#13;
+.shift-title { color: #94a3b8; font-weight: 600; margin-bottom: 20px; border-bottom: 1px solid #1e293b; padding-bottom: 10px; }&#13;
+.highlight-text { color: #38bdf8; }&#13;
+.shift-grid-container { display: flex; gap: 24px; width: 100%; }&#13;
+.flex-child { flex: 1; min-width: 0; }&#13;
+.section-divider { border-top: 1px dashed #334155; margin: 25px 0; }&#13;
+&#13;
+.metric-row { margin-bottom: 16px; padding: 6px; border-radius: 4px; transition: all 0.2s ease; }&#13;
+.clickable-metric { cursor: pointer; background-color: rgba(255, 255, 255, 0.02); border: 1px dashed rgba(56, 189, 248, 0.25); }&#13;
+.clickable-metric:hover { background-color: rgba(56, 189, 248, 0.08); border-color: #38bdf8; }&#13;
+.metric-label { font-size: 13px; font-weight: 500; margin-bottom: 6px; color: #94a3b8; }&#13;
+.val-highlight { font-weight: bold; color: #ffffff; }&#13;
+&#13;
+.custom-progress { background-color: #1e293b !important; height: 14px !important; border-radius: 10px; overflow: hidden; padding: 2px; }&#13;
+.progress-bar.bg-red { background-color: #ff5252 !important; box-shadow: 0 0 8px rgba(255, 82, 82, 0.4); }&#13;
+.progress-bar.bg-yellow { background-color: #ffd600 !important; box-shadow: 0 0 8px rgba(255, 214, 0, 0.4); }&#13;
+.progress-bar.bg-green { background-color: #00e676 !important; box-shadow: 0 0 8px rgba(0, 230, 118, 0.4); }&#13;
+&#13;
+.display-flex { display: flex; align-items: center; }&#13;
+.flex-center { display: flex; flex-direction: column; align-items: center; justify-content: center; }&#13;
+.ole-badge {&#13;
+  background-color: #0288d1; color: #ffffff; font-weight: 600; padding: 6px 12px;&#13;
+  margin-bottom: 15px; font-size: 14px; text-align: center; border-radius: 4px; width: 100%; max-width: 140px;&#13;
+}&#13;
+&#13;
+/* Premium Dynamic 3D Donut Engine Styles */&#13;
+.donut-3d-wrapper { perspective: 600px; display: inline-block; margin-top: 5px; }&#13;
+.donut-chart-3d {&#13;
+  width: 120px; height: 120px; border-radius: 50%; position: relative;&#13;
+  transform: rotateX(32deg) rotateY(-10deg) translateZ(0px);&#13;
+  box-shadow: -4px 6px 0px #020617, -8px 12px 15px rgba(0,0,0,0.6), inset 2px 4px 6px rgba(255,255,255,0.1), inset -4px -4px 8px rgba(0,0,0,0.7);&#13;
+  transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);&#13;
+  will-change: transform, box-shadow;&#13;
+}&#13;
+.donut-3d-wrapper:hover .donut-chart-3d {&#13;
+  transform: rotateX(36deg) rotateY(-8deg) translateZ(12px);&#13;
+  box-shadow: -6px 9px 0px #020617, -14px 20px 25px rgba(0,0,0,0.75), inset 2px 4px 6px rgba(255,255,255,0.2), inset -4px -4px 8px rgba(0,0,0,0.6);&#13;
+}&#13;
+.donut-center-3d {&#13;
+  background: #0f172a; position: absolute; top: 24px; left: 24px; width: 72px; height: 72px; border-radius: 50%;&#13;
+  box-shadow: inset -2px 4px 8px rgba(0,0,0,0.8), 0px 2px 3px rgba(255,255,255,0.05);&#13;
+  transition: box-shadow 0.3s ease;&#13;
+}&#13;
+.donut-3d-wrapper:hover .donut-center-3d { box-shadow: inset -4px 6px 12px rgba(0,0,0,0.95), 0px 2px 3px rgba(255,255,255,0.1); }&#13;
+&#13;
+.metrics-table { background-color: #0f172a; margin-top: 18px; border-radius: 4px; overflow: hidden; }&#13;
+.metrics-table th { color: #64748b; font-size: 10px; font-weight: 600; padding: 6px !important; border: 1px solid #1e293b !important; text-align: center; background-color: #020617; }&#13;
+.metrics-table td { color: #f1f5f9; font-size: 12px; padding: 8px !important; border: 1px solid #1e293b !important; }&#13;
+.table-warn-head { background-color: #451a03 !important; color: #f59e0b !important; }&#13;
+.table-warn-cell { background-color: #291305 !important; color: #fbbf24 !important; }&#13;
+&#13;
+/* ==================== SCREEN 2: NEW 3D CUBE BAR DRILLDOWN STYLES ==================== */&#13;
+.dashboard-wrapper { background-color: #0b0f19; padding: 20px; min-height: 100vh; }&#13;
+.header-bar { display: flex; background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); color: #ffffff; border: 1px solid #334155; height: 60px; align-items: center; border-radius: 6px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4); }&#13;
+.title-box { width: 70%; text-align: left; font-weight: 600; font-size: 18px; letter-spacing: 0.5px; padding-left: 20px; color: #f8fafc; }&#13;
+.date-box { width: 30%; border-left: 1px solid #334155; font-size: 12px; padding-left: 20px; color: #cbd5e1; }&#13;
+.date-lbl { color: #64748b; font-weight: 600; }&#13;
+.action-bar { margin: 20px 0; }&#13;
+.btn-back { background-color: #d97706; color: #ffffff; border: none; font-weight: 600; padding: 8px 24px; font-size: 13px; cursor: pointer; border-radius: 4px; box-shadow: 0 2px 8px rgba(217, 119, 6, 0.3); transition: all 0.2s ease; }&#13;
+.btn-back:hover { background-color: #b45309; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(217, 119, 6, 0.4); }&#13;
+&#13;
+.graph-panel { border: 1px solid #1e293b; border-radius: 8px; padding: 30px 25px 150px 25px; background: linear-gradient(180deg, #111827 0%, #030712 100%); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); position: relative; }&#13;
+.machine-title { text-align: center; font-weight: 500; font-size: 15px; margin-bottom: 50px; color: #94a3b8; }&#13;
+.panel-tag { background-color: #1e293b; color: #38bdf8; padding: 2px 8px; font-size: 11px; font-weight: 600; border-radius: 3px; margin-right: 10px; }&#13;
+.chart-viewport { display: flex; height: 350px; position: relative; }&#13;
+.y-axis-container { display: flex; width: 80px; }&#13;
+.y-axis-title { writing-mode: vertical-rl; transform: rotate(180deg); font-weight: 600; font-size: 12px; text-align: center; margin-right: 15px; color: #64748b; letter-spacing: 1px; }&#13;
+.y-axis-ticks { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; padding-right: 15px; border-right: 1px solid #334155; font-weight: 600; font-size: 13px; color: #64748b; }&#13;
+.chart-bars-area { display: flex; flex: 1; justify-content: space-around; align-items: flex-end; border-bottom: 2px solid #475569; position: relative; padding-left: 20px; perspective: 800px; }&#13;
+.grid-line { position: absolute; left: 0; right: 0; border-top: 1px dashed rgba(71, 85, 105, 0.3); z-index: 1; pointer-events: none; }&#13;
+&#13;
+.bar-column { display: flex; flex-direction: column; align-items: center; width: 100%; height: 100%; position: relative; justify-content: flex-end; z-index: 2; }&#13;
+.bar-track { width: 40px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; position: relative; }&#13;
+.bar-3d-box { position: relative; width: 24px; transform-style: preserve-3d; transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); margin: 0 auto; }&#13;
+&#13;
+.cube-face { position: absolute; bottom: 0; left: 0; height: 100%; width: 100%; }&#13;
+.face-front { background: linear-gradient(to top, #1d4ed8, #3b82f6); transform: translateZ(6px); border-radius: 2px 2px 0 0; }&#13;
+.face-side { width: 12px; background: linear-gradient(to top, #1e40af, #1d4ed8); transform: rotateY(90deg) translateZ(18px); transform-origin: right center; }&#13;
+.face-top { height: 12px; width: 24px; background: #60a5fa; top: -12px; transform: rotateX(90deg) translateZ(6px); transform-origin: center bottom; }&#13;
+.bar-3d-box:hover { transform: translateZ(10px) scale(1.05); filter: brightness(1.15); }&#13;
+.bar-value-label { position: absolute; top: -32px; left: 50%; transform: translateX(-50%) translateZ(10px); color: #ffffff; font-weight: 700; font-size: 13px; text-shadow: 0 2px 4px rgba(0,0,0,0.8); }&#13;
+&#13;
+.drilldown-card {&#13;
+  position: absolute; left: 42px; bottom: 10px; width: 220px; background: rgba(15, 23, 42, 0.95); &#13;
+  border: 1px solid #334155; border-radius: 6px; padding: 12px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);&#13;
+  z-index: 999; text-align: left; pointer-events: none; transform: translateX(10px) translateZ(20px);&#13;
+  opacity: 0; visibility: hidden; transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;&#13;
+}&#13;
+.bar-3d-box:hover .drilldown-card { opacity: 1; visibility: visible; transform: translateX(0) translateZ(20px); }&#13;
+.tooltip-arrow { position: absolute; left: -6px; top: 45%; width: 0; height: 0; border-top: 6px solid transparent; border-bottom: 6px solid transparent; border-right: 6px solid #334155; }&#13;
+.micro-chart-box { display: flex; height: 40px; background: rgba(0, 0, 0, 0.3); border: 1px solid #1e293b; border-radius: 4px; margin-bottom: 10px; align-items: flex-end; justify-content: space-around; padding: 4px; }&#13;
+.micro-bar { width: 14%; background: #334155; border-radius: 1px 1px 0 0; }&#13;
+.micro-bar.active { background: #38bdf8; box-shadow: 0 0 8px rgba(56, 189, 248, 0.6); }&#13;
+&#13;
+.meta-row { font-size: 11px; line-height: 1.6; margin-bottom: 3px; }&#13;
+.meta-lbl { color: #64748b; font-weight: 600; }&#13;
+.meta-txt { color: #f1f5f9; font-weight: 600; margin-left: 4px; }&#13;
+.highlight-blue { color: #38bdf8; }&#13;
+.text-teal { color: #2dd4bf; }&#13;
+&#13;
+.x-axis-label-wrapper { position: absolute; bottom: -15px; left: 50%; transform: rotate(-45deg); transform-origin: right top; width: 140px; white-space: nowrap; text-align: right; margin-left: -145px; }&#13;
+.x-axis-text { font-size: 10px; font-weight: 500; color: #94a3b8; display: inline-block; padding-right: 8px; transition: color 0.2s; }&#13;
+.bar-column:hover .x-axis-text { color: #ffffff; }&#13;
+&#13;
+.no-data { text-align: center; padding: 60px; }&#13;
+.no-data-msg { color: #64748b; font-style: italic; font-size: 14px; }&#13;
+&#13;
+/* ==================== DROPDOWN FILTER LAYOUTS ==================== */&#13;
+.filter-bar-container {&#13;
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);&#13;
+  padding: 16px 24px;&#13;
+  border-radius: 6px;&#13;
+  border: 1px solid #334155;&#13;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);&#13;
+  margin: 24px;&#13;
+}&#13;
+.filter-label {&#13;
+  font-size: 11px;&#13;
+  font-weight: 600;&#13;
+  color: #94a3b8;&#13;
+  letter-spacing: 0.8px;&#13;
+  margin-bottom: 8px;&#13;
+  display: block;&#13;
+}&#13;
+.dark-select {&#13;
+  background-color: #0b0f19 !important;&#13;
+  color: #ffffff !important;&#13;
+  border: 1px solid #475569 !important;&#13;
+  border-radius: 4px;&#13;
+  height: 38px !important;&#13;
+  font-weight: 500;&#13;
+  transition: border-color 0.2s;&#13;
+}&#13;
+.dark-select:focus {&#13;
+  border-color: #38bdf8 !important;&#13;
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);&#13;
+}&#13;
+.btn-align-bottom {&#13;
+  display: flex;&#13;
+  align-items: flex-end;&#13;
+  height: 58px;&#13;
+}&#13;
+.btn-apply {&#13;
+  background: linear-gradient(135deg, #38bdf8 0%, #0288d1 100%) !important;&#13;
+  color: #ffffff !important;&#13;
+  border: none !important;&#13;
+  font-weight: 600 !important;&#13;
+  height: 38px;&#13;
+  width: 100%;&#13;
+  border-radius: 4px !important;&#13;
+  letter-spacing: 0.5px;&#13;
+  box-shadow: 0 2px 8px rgba(56, 189, 248, 0.3);&#13;
+  transition: all 0.2s ease-in-out !important;&#13;
+}&#13;
+.btn-apply:hover {&#13;
+  filter: brightness(1.1);&#13;
+  transform: translateY(-1px);&#13;
+  box-shadow: 0 4px 12px rgba(56, 189, 248, 0.45);&#13;
+}&#13;
+.btn-apply:active { transform: translateY(0); }&#13;
+.m-b-none { margin-bottom: 0px !important; }&#13;
+.flex-wrap { flex-wrap: wrap; }&#13;
+&#13;
+@media (max-width: 992px) { &#13;
+  .shift-grid-container { flex-direction: column; gap: 16px; } &#13;
+  .filter-bar-container { margin: 12px; }&#13;
+}&#13;
+&#13;
+/* Style ServiceNow sp-date-picker input to match dark theme */&#13;
+sp-date-picker .input-group input.form-control {&#13;
+  background-color: #0b0f19 !important;&#13;
+  color: #ffffff !important;&#13;
+  border: 1px solid #475569 !important;&#13;
+  height: 38px !important;&#13;
+  border-radius: 4px 0 0 4px !important;&#13;
+}&#13;
+&#13;
+sp-date-picker .input-group-addon {&#13;
+  background-color: #1e293b !important;&#13;
+  border: 1px solid #475569 !important;&#13;
+  border-left: none !important;&#13;
+  color: #38bdf8 !important;&#13;
+  border-radius: 0 4px 4px 0 !important;&#13;
+}&#13;
+&#13;
+/* Style datepicker dropdown popover */&#13;
+.dropdown-menu.datepicker {&#13;
+  background-color: #0f172a !important;&#13;
+  border: 1px solid #334155 !important;&#13;
+  color: #ffffff !important;&#13;
+}&#13;
+&#13;
+.dropdown-menu.datepicker button {&#13;
+  color: #f8fafc !important;&#13;
+  background: transparent !important;&#13;
+}&#13;
+&#13;
+.dropdown-menu.datepicker button:hover {&#13;
+  background-color: #1e293b !important;&#13;
+  color: #38bdf8 !important;&#13;
+}&#13;
+.date-range-badge {&#13;
+  position: absolute;&#13;
+  top: 18px;&#13;
+  right: 24px;&#13;
+  text-align: right;&#13;
+  font-size: 12px;&#13;
+  color: #cbd5e1;&#13;
+  background: rgba(15, 23, 42, 0.6);&#13;
+  border: 1px solid #1e293b;&#13;
+  padding: 6px 12px;&#13;
+  border-radius: 6px;&#13;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);&#13;
+}&#13;
+&#13;
+.date-range-badge .date-lbl {&#13;
+  color: #38bdf8;&#13;
+  font-weight: 600;&#13;
+  margin-right: 4px;&#13;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id/>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>OLE Dashboard</name>
+        <option_schema>[{"name":"line_name","default_value":"","section":"other","label":"Line Name Target","type":"string"}]</option_schema>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+    var lineQueryTarget = "LOOP1"; // System absolute fallback
+
+    // Prioritize client-driven menu interaction parameters over static schema choices
+    var urlMachine = $sp.getParameter('machine');
+    if (urlMachine) {
+        lineQueryTarget = urlMachine;
+    } else if (input && input.machine) {
+        lineQueryTarget = input.machine;
+    } else if (options && options.line_name) {
+        lineQueryTarget = options.line_name;
+    }
+
+    data.lineQueryTarget = lineQueryTarget;
+
+    // Handle incoming Date Filter parameter (YYYY-MM-DD)
+    var filterDate = "";
+    if (input && input.filterDate) {
+        filterDate = input.filterDate;
+    } else {
+        var gd = new GlideDate();
+        filterDate = gd.getValue(); // Defaults to Current System Date (YYYY-MM-DD)
+    }
+    data.selectedDate = filterDate;
+    data.selectedDateDisplay = filterDate;
+
+
+
+    //new loguc
+
+    var startCutoffStr = filterDate + " 06:35:00";
+
+    // Calculate Next Day using ServiceNow's GlideDateTime API
+    var gdt = new GlideDateTime(filterDate + " 00:00:00");
+    gdt.addDaysUTC(1);
+    var nextDayStr = gdt.getDate().getValue(); // Returns 'YYYY-MM-DD'
+    var endCutoffStr = nextDayStr + " 06:34:59";
+
+    // Dynamic Display Variables bound directly to HTML {{data.fromDateDisplay}} & {{data.toDateDisplay}}
+    data.fromDateDisplay = filterDate + " 06:30 AM";
+    data.toDateDisplay = nextDayStr + " 06:30 AM";
+
+    // Legacy aliases for drilldown header
+    data.fromDate = data.fromDateDisplay;
+    data.toDate = data.toDateDisplay;
+
+    // ==================== STATE ENGINE ROUTER ====================
+    if (input && input.action === 'get_drilldown_data' && input.bottleneck) {
+        var targetTable = 'x_aenpl_ot_perfo_0_ot_oee_drill_down';
+        var machineIdentifier = input.bottleneck;
+        var shift = input.shift;
+
+        // data.fromDate = filterDate + " 06:30 AM"; 
+        // data.toDate = "07/16/2026" + " 06:30 AM";
+
+
+
+
+        data.chartData = [];
+        data.yAxisTicks = [];
+        data.hasData = false;
+
+        var gr = new GlideRecord(targetTable);
+        // Robust filtering checks both internal tracking objects and external text displays
+        var machineFilter = gr.addQuery('machine_name', machineIdentifier);
+        machineFilter.addOrCondition('machine_name.name', machineIdentifier);
+        gr.addQuery('shift', shift);
+        gr.addQuery('date', 'ON', filterDate);
+
+        gr.orderByDesc('sys_updated_on');
+        gr.query();
+
+        if (gr.next()) {
+            data.hasData = true;
+            data.machineName = gr.getDisplayValue('machine_name') || machineIdentifier;
+
+            var fieldsToChart = [
+                'breakdown_loss',
+                'operating_loss',
+                'machine_connectivity_loss',
+                'management_loss',
+                'shutdown_loss',
+                'startup_loss',
+                'tool_change_loss',
+                'maintenance_downtime',
+                'material_downtime',
+                'minor_stoppage_loss',
+                'production_downtime',
+                'speed_loss',
+                'quality_downtime',
+                "rework_loss"
+
+            ];
+
+            // 1. Define custom label overrides for specific fields
+            var labelOverrides = {
+                'operating_loss': 'A_LINE_ORGANIZATION_LOSS',
+                'production_downtime': 'P_PRODUCTION_CALL', 
+                'quality_downtime': 'Q_QUALITYCALL',
+				'material_downtime' : 'P_MATERIAL_CALL',
+				'maintenance_downtime': 'P_MAINTENANCE_CALL'
+
+            };
+
+            var maxValMins = 0;
+            var valuesInMins = [];
+            var rawSecondsValues = [];
+
+            // 1. Convert all values to Minutes FIRST before determining the ceiling scale
+            fieldsToChart.forEach(function(fieldName) {
+                var rawSeconds = parseFloat(gr.getValue(fieldName)) || 0;
+                rawSecondsValues.push(rawSeconds);
+
+                var mins = rawSeconds;
+                /*rawSeconds > 0 ? parseFloat((rawSeconds / 60).toFixed(1)) : 0;*/
+                valuesInMins.push(mins);
+
+                if (mins > maxValMins) {
+                    maxValMins = mins;
+                }
+            });
+
+            // 2. Compute a clean scale range strictly based on the maximum Minutes value
+            var dataCeiling = Math.max(maxValMins, 20);
+            var roundingFactor = 5;
+            if (dataCeiling > 1000) {
+                roundingFactor = 100;
+            } else if (dataCeiling > 100) {
+                roundingFactor = 25;
+            } else if (dataCeiling > 50) {
+                roundingFactor = 10;
+            }
+
+            data.maxScaleValue = Math.ceil(dataCeiling / roundingFactor) * roundingFactor;
+
+            // 3. Generate dynamic visual ticks for the Y-Axis
+            var step = data.maxScaleValue / 4;
+            for (var i = 4; i >= 0; i--) {
+                data.yAxisTicks.push(Math.round(step * i));
+            }
+
+            // 4. Build chart payload coordinates using balanced minute ratios
+            fieldsToChart.forEach(function(fieldName, idx) {
+                var labelElement = gr.getElement(fieldName);
+                var rawLabel = (labelElement && typeof labelElement.getLabel === 'function') ?
+                    labelElement.getLabel().toUpperCase() :
+                    fieldName.replace('u_', '').replace(/_/g, ' ').toUpperCase();
+
+                //start hrer lables
+                rawLabel = rawLabel.replace(/ /g, '_');
+
+                var customPrefix = "";
+
+                switch (String(fieldName)) {
+                    // Availability Losses (A_)
+
+                    case 'breakdown_loss':
+                    case 'line_organization_loss':
+                    case 'machine_connectivity_loss':
+                    case 'management_loss':
+                    case 'shutdown_loss':
+                    case 'startup_loss':
+                    case 'tool_change_loss':
+
+                        customPrefix = "A_";
+                        break;
+
+                        // Performance Losses (P_)
+                    case 'maintenance_call':
+                    case 'material_call':
+                    case 'minor_stoppage_loss':
+                    case 'production_call':
+                    case 'speed_loss':
+                        customPrefix = "P_";
+                        break;
+
+                        // Quality Losses (Q_)
+                    case 'rework_loss':
+                    case 'qualitycall':
+                        customPrefix = "Q_";
+                        break;
+
+                }
+
+                var formattedLabel = customPrefix + rawLabel;
+
+                if (labelOverrides[fieldName]) {
+                    formattedLabel = labelOverrides[fieldName];
+                }
+
+                //ends here labels
+                var minsVal = valuesInMins[idx];
+                var secsVal = rawSecondsValues[idx];
+
+                // Calculate height percentage based uniformly on the maximum minutes scale ceiling
+                var heightPercentage = data.maxScaleValue > 0 ? (minsVal / data.maxScaleValue) * 100 : 0;
+
+                data.chartData.push({
+                    label: formattedLabel,
+                    value: minsVal, // Displays dynamic clean minutes value over the bars (e.g. 117.2)
+                    rawSeconds: secsVal, // Still passed just in case you want to trace it
+                    height: heightPercentage + '%',
+                    minsValue: minsVal
+                });
+            });
+        }
+        return;
+    }
+
+    /* ==================== SCREEN 1: DASHBOARD AGGREGATIONS ====================
+    data.shifts = [];
+    data.average = { availability: 0, performance: 0, quality: 0, ole: 0, gradient: '' };
+
+    var trackedShifts = {}; 
+    var totalShiftsCount = 0;
+    var accumAvailability = 0, accumPerformance = 0, accumQuality = 0, accumOle = 0;
+
+    var grOee = new GlideRecord('u_ot_oee_shift');
+    grOee.addQuery('u_line_name', lineQueryTarget);
+    grOee.addQuery('u_row_insert_time', 'STARTSWITH', filterDate);
+    grOee.orderByDesc('sys_updated_on'); 
+    grOee.query();
+
+    while (grOee.next()) {
+    	var rawShift = grOee.getDisplayValue('u_shift') || '';
+    	var shiftLetter = rawShift.indexOf('|') > -1 ? rawShift.split('|')[0].trim() : rawShift;
+    	var shiftName = 'Shift ' + shiftLetter;
+
+    	if (!trackedShifts[shiftName]) {
+    		trackedShifts[shiftName] = true;
+
+    		var avail = parseFloat(grOee.getValue('u_availability')) || 0;
+    		var perf = parseFloat(grOee.getValue('u_performance')) || 0;
+    		var qual = parseFloat(grOee.getValue('u_quality')) || 0;
+    		var oleVal = parseFloat(grOee.getValue('u_line_ole')) || 0;
+    	    
+    		var bottleNeckDisplay = grOee.getDisplayValue('u_bottle_neck_machine') || 'DHL_OP030_IM_WASHING';
+    		var bottleNeckSysId = grOee.getValue('u_bottle_neck_machine') || bottleNeckDisplay;
+    	    
+    		var shiftGradient = "conic-gradient(#00e676 0% " + oleVal + "%, #1e293b " + oleVal + "% 100%)";
+
+    		data.shifts.push({
+    			name: shiftName,
+    			rawShiftValue: shiftLetter, 
+    			lineName: lineQueryTarget,
+    			bottleNeckMachine: bottleNeckSysId, 
+    			bottleNeckDisplay: bottleNeckDisplay, 
+    			availability: avail.toFixed(1),
+    			performance: perf.toFixed(1),
+    			quality: qual.toFixed(1),
+    			ole: oleVal.toFixed(0),
+    			gradient: shiftGradient,
+    			takt: grOee.getValue('u_tack_time') || '0',
+    			setup: grOee.getValue('u_target') || '0', // Cleaned default variable target mapping path
+    			cum_output: grOee.getValue('u_cumulative_target') || '0',
+    			actual_output: grOee.getValue('u_quality_total') || '0',
+    			//prod_loss: grOee.getValue('u_total_loss') || '0',
+    						  prod_loss:  ((grOee.getValue('u_cumulative_target')) - (grOee.getValue('u_quality_total'))),
+    			qok_output: grOee.getValue('u_quality_ok') || '0',
+    			oper_time: grOee.getValue('u_operating_time') || '0',
+    			avail_loss: '0'
+    		});
+
+    		accumAvailability += avail;
+    		accumPerformance += perf;
+    		accumQuality += qual;
+    		accumOle += oleVal;
+    		totalShiftsCount++;
+    	}
+    }
+
+    data.shifts.sort(function(a, b) { return a.name.localeCompare(b.name); });
+
+    if (totalShiftsCount > 0) {
+    	data.average.availability = (accumAvailability / totalShiftsCount).toFixed(1);
+    	data.average.performance = (accumPerformance / totalShiftsCount).toFixed(1);
+    	data.average.quality = (accumQuality / totalShiftsCount).toFixed(1);
+        
+    	var avgOle = (accumOle / totalShiftsCount).toFixed(0);
+    	data.average.ole = avgOle;
+    	data.average.gradient = "conic-gradient(#00e676 0% " + avgOle + "%, #1e293b " + avgOle + "% 100%)";
+        
+    	data.average.lineName = lineQueryTarget;
+    	data.average.bottleNeckMachine = data.shifts[0] ? data.shifts[0].bottleNeckMachine : 'DHL_OP030_IM_WASHING'; 
+    	data.average.bottleNeckDisplay = data.shifts[0] ? data.shifts[0].bottleNeckDisplay : 'DHL_OP030_IM_WASHING'; 
+    }*/
+
+    // ==================== SCREEN 1: DASHBOARD AGGREGATIONS ====================
+
+    // 1. Pre-initialize default structures for Shift A, Shift B, Shift C with 0 values
+    var defaultShifts = {
+        'Shift A': {
+            name: 'Shift A',
+            rawShiftValue: 'A',
+            lineName: lineQueryTarget,
+            bottleNeckMachine: 'N/A',
+            bottleNeckDisplay: 'N/A',
+            availability: '0.0',
+            performance: '0.0',
+            quality: '0.0',
+            ole: '0',
+            gradient: 'conic-gradient(#1e293b 0% 100%)',
+            takt: '0',
+            setup: '0',
+            cum_output: '0',
+            actual_output: '0',
+            prod_loss: 0,
+            qok_output: '0',
+            oper_time: '0',
+            avail_loss: '0',
+            hasData: false
+        },
+        'Shift B': {
+            name: 'Shift B',
+            rawShiftValue: 'B',
+            lineName: lineQueryTarget,
+            bottleNeckMachine: 'N/A',
+            bottleNeckDisplay: 'N/A',
+            availability: '0.0',
+            performance: '0.0',
+            quality: '0.0',
+            ole: '0',
+            gradient: 'conic-gradient(#1e293b 0% 100%)',
+            takt: '0',
+            setup: '0',
+            cum_output: '0',
+            actual_output: '0',
+            prod_loss: 0,
+            qok_output: '0',
+            oper_time: '0',
+            avail_loss: '0',
+            hasData: false
+        },
+        'Shift C': {
+            name: 'Shift C',
+            rawShiftValue: 'C',
+            lineName: lineQueryTarget,
+            bottleNeckMachine: 'N/A',
+            bottleNeckDisplay: 'N/A',
+            availability: '0.0',
+            performance: '0.0',
+            quality: '0.0',
+            ole: '0',
+            gradient: 'conic-gradient(#1e293b 0% 100%)',
+            takt: '0',
+            setup: '0',
+            cum_output: '0',
+            actual_output: '0',
+            prod_loss: 0,
+            qok_output: '0',
+            oper_time: '0',
+            avail_loss: '0',
+            hasData: false
+        }
+    };
+
+    var grOee = new GlideRecord('x_aenpl_ot_perfo_0_ot_oee_shift');
+
+    // Filter by selected Line
+    grOee.addQuery('line_name', lineQueryTarget);
+
+    // Filter strictly by the Date portion (YYYY-MM-DD) of row_insert_time
+    if (filterDate) {
+        // Change 'u_row_insert_time' to your exact database field name if different (e.g. 'row_insert_time')
+        // grOee.addQuery('u_row_insert_time', 'STARTSWITH', filterDate);
+        if (filterDate) {
+            grOee.addQuery('row_insert_time', '>=', startCutoffStr);
+            grOee.addQuery('row_insert_time', '<=', endCutoffStr);
+        }
+    }
+
+    grOee.orderByDesc('sys_updated_on');
+    grOee.query();
+
+    var totalShiftsWithData = 0;
+    var accumAvailability = 0,
+        accumPerformance = 0,
+        accumQuality = 0,
+        accumOle = 0;
+
+    while (grOee.next()) {
+        var rawShift = grOee.getDisplayValue('shift') || '';
+        var shiftLetter = rawShift.indexOf('|') > -1 ? rawShift.split('|')[0].trim() : rawShift;
+        var shiftName = 'Shift ' + shiftLetter;
+
+        // Process only if it matches one of our expected shifts and hasn't been populated yet
+        if (defaultShifts[shiftName] && !defaultShifts[shiftName].hasData) {
+            var avail = parseFloat(grOee.getValue('availability')) || 0;
+            var perf = parseFloat(grOee.getValue('performance')) || 0;
+            var qual = parseFloat(grOee.getValue('quality')) || 0;
+            var oleVal = parseFloat(grOee.getValue('line_ole')) || 0;
+
+            var bottleNeckDisplay = grOee.getDisplayValue('bottle_neck_machine') || 'DHL_OP030_IM_WASHING';
+            var bottleNeckSysId = grOee.getValue('bottle_neck_machine') || bottleNeckDisplay;
+
+            var shiftGradient = "conic-gradient(#00e676 0% " + oleVal + "%, #1e293b " + oleVal + "% 100%)";
+
+            var cumTarget = parseFloat(grOee.getValue('cumulative_target') || 0);
+            var qualTotal = parseFloat(grOee.getValue('quality_total') || 0);
+
+            // Populate actual values from table
+            defaultShifts[shiftName] = {
+                name: shiftName,
+                rawShiftValue: shiftLetter,
+                lineName: lineQueryTarget,
+                bottleNeckMachine: bottleNeckSysId,
+                bottleNeckDisplay: bottleNeckDisplay,
+                availability: avail.toFixed(1),
+                performance: perf.toFixed(1),
+                quality: qual.toFixed(1),
+                ole: oleVal.toFixed(0),
+                gradient: shiftGradient,
+                takt: grOee.getValue('tack_time') || '0',
+                setup: grOee.getValue('target') || '0',
+                cum_output: grOee.getValue('cumulative_target') || '0',
+                actual_output: grOee.getValue('quality_total') || '0',
+                prod_loss: (cumTarget - qualTotal),
+                qok_output: grOee.getValue('quality_ok') || '0',
+                oper_time: grOee.getValue('operating_time') || '0',
+                avail_loss: '0',
+                hasData: true
+            };
+
+            accumAvailability += avail;
+            accumPerformance += perf;
+            accumQuality += qual;
+            accumOle += oleVal;
+            totalShiftsWithData++;
+        }
+    }
+
+    // Build array for HTML ng-repeat
+    data.shifts = [
+        defaultShifts['Shift A'],
+        defaultShifts['Shift B'],
+        defaultShifts['Shift C']
+    ];
+
+    // Compute Overall Average
+    data.average = {
+        availability: totalShiftsWithData > 0 ? (accumAvailability / totalShiftsWithData).toFixed(1) : '0.0',
+        performance: totalShiftsWithData > 0 ? (accumPerformance / totalShiftsWithData).toFixed(1) : '0.0',
+        quality: totalShiftsWithData > 0 ? (accumQuality / totalShiftsWithData).toFixed(1) : '0.0',
+        ole: totalShiftsWithData > 0 ? (accumOle / totalShiftsWithData).toFixed(0) : '0',
+        gradient: totalShiftsWithData > 0 ?
+            "conic-gradient(#00e676 0% " + (accumOle / totalShiftsWithData).toFixed(0) + "%, #1e293b " + (accumOle / totalShiftsWithData).toFixed(0) + "% 100%)" : "conic-gradient(#1e293b 0% 100%)",
+        lineName: lineQueryTarget,
+        bottleNeckMachine: data.shifts[0].bottleNeckMachine,
+        bottleNeckDisplay: data.shifts[0].bottleNeckDisplay
+    };
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-07-28 12:29:53</sys_created_on>
+        <sys_id>6474f92a3bd6cf108ff7ceb643e45af0</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_name>OLE Dashboard</sys_name>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name>sp_widget_6474f92a3bd6cf108ff7ceb643e45af0</sys_update_name>
+        <sys_updated_by>hiten.d</sys_updated_by>
+        <sys_updated_on>2026-09-15 11:47:36</sys_updated_on>
+        <template><![CDATA[<div class="widget-viewport-wrapper">
+
+  <div ng-if="c.currentView === 'dashboard'" class="filter-bar-container m-b-lg">
+    <div class="row display-flex flex-wrap">
+      <div class="col-xs-12 col-sm-4">
+        <div class="form-group select-wrapper m-b-none">
+          <label for="lineSelect" class="filter-label text-uppercase">Select Production Line</label>
+          <select id="lineSelect" 
+                  class="form-control dark-select" 
+                  ng-model="c.selectedLineTarget">
+            <option value="LOOP1">LOOP 1</option>
+            <option value="LOOP2">LOOP 2</option>
+             <option value="GHL">LINE 1</option>
+            <option value="GBL">LINE 2</option>
+            <option value="DBL">LINE 3</option>
+            <option value="MMHL">LINE 4</option>
+            <!-- <option value="GHL">GHL</option>
+            <option value="GBL">GBL</option>
+            <option value="DBL">DBL</option>
+            <option value="MMHL">MMHL</option>-->
+          </select>
+        </div>
+      </div>
+      <!-- Date Filter -->
+<!-- Date Picker Directive -->
+<div class="col-xs-12 col-sm-4">
+  <div class="form-group select-wrapper m-b-none">
+    <label for="dateSelect" class="filter-label text-uppercase">Select Date</label>
+    <sp-date-picker field="c.datePickerField" 
+                    sn-change="c.onDateChange(c.datePickerField.value)" 
+                    sn-include-time="false">
+    </sp-date-picker>
+  </div>
+</div>
+      <div class="col-xs-12 col-sm-2 btn-align-bottom">
+        <button type="button" 
+                class="btn btn-apply text-uppercase" 
+                ng-click="c.applyLineFilter()">
+          Apply
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div ng-if="c.currentView === 'dashboard'" class="ole-dashboard"> 
+ 
+    <div class="dashboard-card main-avg animate-fade">
+      
+      <div class="date-range-badge">
+    <div><span class="date-lbl">From :</span> {{data.fromDateDisplay}}</div>
+    <div><span class="date-lbl">To :</span> {{data.toDateDisplay}}</div>
+  </div>
+      
+      <!--<h3 class="text-center section-title text-uppercase">
+        Average Daywise <br> <span class="highlight-text">{{data.shifts[0].lineName || c.selectedLineTarget}} Engine Assembly OLE</span>
+      </h3>-->
+      <h3 class="text-center section-title text-uppercase">
+        Average Daywise <br> <span class="highlight-text">
+  {{ c.selectedLineDisplay || data.shifts[0].lineName || c.selectedLineTarget }} Engine Assembly OLE
+</span>
+      </h3>
+      <div class="row display-flex">
+        <div class="col-xs-7">
+          
+          <div class="metric-row clickable-metric">
+            <div class="metric-label">Availability <span class="pull-right val-highlight">{{data.average.availability}}%</span></div>
+            <div class="progress custom-progress">
+              <div class="progress-bar" ng-class="data.average.availability &lt; 50 ? 'bg-red' : (data.average.availability &lt;= 90 ? 'bg-yellow' : 'bg-green')" role="progressbar" ng-style="{'width': data.average.availability + '%'}"></div>
+            </div>
+          </div>
+          
+          <div class="metric-row">
+            <div class="metric-label">Performance <span class="pull-right val-highlight">{{data.average.performance}}%</span></div>
+            <div class="progress custom-progress">
+              <div class="progress-bar" ng-class="data.average.performance &lt; 50 ? 'bg-red' : (data.average.performance &lt;= 90 ? 'bg-yellow' : 'bg-green')" role="progressbar" ng-style="{'width': data.average.performance + '%'}"></div>
+            </div>
+          </div>
+          
+          <div class="metric-row">
+            <div class="metric-label">Quality <span class="pull-right val-highlight">{{data.average.quality}}%</span></div>
+            <div class="progress custom-progress">
+              <div class="progress-bar" ng-class="data.average.quality &lt; 50 ? 'bg-red' : (data.average.quality &lt;= 90 ? 'bg-yellow' : 'bg-green')" role="progressbar" ng-style="{'width': data.average.quality + '%'}"></div>
+            </div>
+          </div>
+          
+        </div>
+        <div class="col-xs-5 text-center flex-center">
+          <div class="ole-badge">OLE: {{data.average.ole}} %</div>
+          <div class="donut-3d-wrapper">
+            <div class="donut-chart-3d" ng-style="{'background': data.average.gradient}">
+              <div class="donut-center-3d"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="section-divider" />
+
+    <div class="shift-grid-container">
+      <div ng-repeat="shift in data.shifts" class="dashboard-card flex-child animate-fade">
+        <h3 class="text-center shift-title text-uppercase">{{shift.name}}</h3>
+        <div class="row display-flex">
+          <div class="col-xs-7">
+            
+            <div class="metric-row clickable-metric" ng-click="c.handleMetricClick(shift.rawShiftValue, shift.lineName, shift.bottleNeckMachine, shift.bottleNeckDisplay)">
+              <div class="metric-label">Availability <span class="pull-right val-highlight">{{shift.availability}}%</span></div>
+              <div class="progress custom-progress">
+                <div class="progress-bar" ng-class="shift.availability &lt; 50 ? 'bg-red' : (shift.availability &lt;= 90 ? 'bg-yellow' : 'bg-green')" role="progressbar" ng-style="{'width': shift.availability + '%'}"></div>
+              </div>
+            </div>
+            
+            <div class="metric-row">
+              <div class="metric-label">Performance <span class="pull-right val-highlight">{{shift.performance}}%</span></div>
+              <div class="progress custom-progress">
+                <div class="progress-bar" ng-class="shift.performance &lt; 50 ? 'bg-red' : (shift.performance &lt;= 90 ? 'bg-yellow' : 'bg-green')" role="progressbar" ng-style="{'width': shift.performance + '%'}"></div>
+              </div>
+            </div>
+            
+            <div class="metric-row">
+              <div class="metric-label">Quality <span class="pull-right val-highlight">{{shift.quality}}%</span></div>
+              <div class="progress custom-progress">
+                <div class="progress-bar" ng-class="shift.quality &lt; 50 ? 'bg-red' : (shift.quality &lt;= 90 ? 'bg-yellow' : 'bg-green')" role="progressbar" ng-style="{'width': shift.quality + '%'}"></div>
+              </div>
+            </div>
+            
+          </div>
+          <div class="col-xs-5 text-center flex-center">
+            <div class="ole-badge">OLE: {{shift.ole}} %</div>
+            <div class="donut-3d-wrapper">
+              <div class="donut-chart-3d" ng-style="{'background': shift.gradient}">
+                <div class="donut-center-3d"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-responsive m-t-md">
+          <table class="table table-bordered metrics-table text-center">
+            <thead>
+              <tr>
+                <th>TAKT</th>
+                <th>SETUP</th>
+                <th>CUM. OUT</th>
+                <th>ACT. OUT</th>
+                <th class="table-warn-head">PROD. LOSS</th>
+                <th>QOK OUT</th>
+                <th>OPER. TIME</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>{{shift.takt}}</td>
+                <td>{{shift.setup}}</td>
+                <td>{{shift.cum_output}}</td>
+                <td>{{shift.actual_output}}</td>
+                <td class="table-warn-cell font-weight-bold">{{shift.prod_loss}}</td>
+                <td>{{shift.qok_output}}</td>
+                <td>{{shift.oper_time}}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div ng-if="c.currentView === 'drilldown'" class="dashboard-wrapper animate-fade">
+    <div class="header-bar">
+      <div class="title-box">
+        LOSS CATEGORY VS LOSS TIME (MINS)
+      </div>
+     <div class="date-box">
+        <div><span class="date-lbl">From :</span> {{data.fromDate}}</div>
+        <div><span class="date-lbl">To :</span> {{data.toDate}}</div>
+      </div>
+    </div>
+
+    <div class="action-bar">
+      <button class="btn-back" ng-click="c.navigateToDashboard()">
+        <span class="glyphicon glyphicon-arrow-left"></span> BACK
+      </button>
+    </div>
+
+    <div class="graph-panel" ng-if="data.hasData">
+      <div class="machine-title">
+        <span class="panel-tag">SHIFT: {{c.selectedShift}}</span> MACHINE/LINE NAME : <span class="highlight-text">{{c.selectedMachine}}</span> | BOTTLENECK NODE: <span class="highlight-text">{{c.selectedBottleneckDisplay}}</span>
+      </div>
+      
+      <div class="chart-viewport">
+        <div class="y-axis-container">
+          <div class="y-axis-title">LOSSES (MINS)</div>
+          <div class="y-axis-ticks">
+            <span ng-repeat="tick in data.yAxisTicks track by $index">{{tick}}</span>
+          </div>
+        </div>
+        
+        <div class="chart-bars-area">
+          <div class="grid-line" style="top: 0%;"></div>
+          <div class="grid-line" style="top: 25%;"></div>
+          <div class="grid-line" style="top: 50%;"></div>
+          <div class="grid-line" style="top: 75%;"></div>
+          
+          <div class="bar-column" ng-repeat="item in data.chartData" style="position: relative; display: flex; flex-direction: column; align-items: center;">
+            <div class="bar-track">
+              <div class="bar-3d-box" ng-style="{'height': item.height}">
+                <span class="bar-value-label">{{item.value}}</span>
+                <div class="cube-face face-front"></div>
+                <div class="cube-face face-side"></div>
+                <div class="cube-face face-top"></div>
+                
+                <div class="drilldown-card">
+                  <div class="tooltip-arrow"></div>
+                  <div class="micro-chart-box">
+                    <div class="micro-bar" style="height: 25%;"></div>
+                    <div class="micro-bar active" ng-style="{'height': item.height}"></div>
+                    <div class="micro-bar" style="height: 45%;"></div>
+                  </div>
+                  <div class="meta-row"><span class="meta-lbl">CATEGORY:</span> <span class="meta-txt">{{item.label}}</span></div>
+                  <div class="meta-row"><span class="meta-lbl">VALUE:</span> <span class="meta-txt highlight-blue">{{item.value}} Mins </span></div>
+                </div>
+              </div>
+            </div>
+            <div class="x-axis-label-wrapper">
+              <span class="x-axis-text">{{item.label}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="graph-panel no-data" ng-if="!data.hasData">
+      <div class="no-data-msg">No machine loss historical records found for target bottleneck node: <strong>{{c.selectedBottleneckDisplay || c.selectedBottleneck}}</strong></div>
+    </div>
+  </div>
+</div>]]></template>
+    </sp_widget>
+</record_update>

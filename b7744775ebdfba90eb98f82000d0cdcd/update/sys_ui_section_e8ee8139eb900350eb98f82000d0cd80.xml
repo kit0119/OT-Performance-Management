@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_section caption="" section_id="e8ee8139eb900350eb98f82000d0cd80" sys_domain="global" table="x_aenpl_ot_perfo_0_line_oee" version="3" view="">
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.begin_split</element>
+            <position>0</position>
+            <sys_created_by>kamlesh.k</sys_created_by>
+            <sys_created_on>2026-04-17 15:42:00</sys_created_on>
+            <sys_id>aceec139eb900350eb98f82000d0cda9</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_aenpl_ot_perfo_0_line_oee" sys_domain="global" view="Default view">e8ee8139eb900350eb98f82000d0cd80</sys_ui_section>
+            <sys_updated_by>kamlesh.k</sys_updated_by>
+            <sys_updated_on>2026-04-17 15:42:00</sys_updated_on>
+            <sys_user/>
+            <type>.begin_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>overall_oee</element>
+            <position>1</position>
+            <sys_created_by>kamlesh.k</sys_created_by>
+            <sys_created_on>2026-04-17 15:42:00</sys_created_on>
+            <sys_id>a4eec139eb900350eb98f82000d0cdab</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_aenpl_ot_perfo_0_line_oee" sys_domain="global" view="Default view">e8ee8139eb900350eb98f82000d0cd80</sys_ui_section>
+            <sys_updated_by>kamlesh.k</sys_updated_by>
+            <sys_updated_on>2026-04-17 15:42:00</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>total_assets_in_error</element>
+            <position>2</position>
+            <sys_created_by>kamlesh.k</sys_created_by>
+            <sys_created_on>2026-04-17 15:42:00</sys_created_on>
+            <sys_id>24eec139eb900350eb98f82000d0cdac</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_aenpl_ot_perfo_0_line_oee" sys_domain="global" view="Default view">e8ee8139eb900350eb98f82000d0cd80</sys_ui_section>
+            <sys_updated_by>kamlesh.k</sys_updated_by>
+            <sys_updated_on>2026-04-17 15:42:00</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>target_achievement</element>
+            <position>3</position>
+            <sys_created_by>kamlesh.k</sys_created_by>
+            <sys_created_on>2026-04-17 15:42:00</sys_created_on>
+            <sys_id>a0eec139eb900350eb98f82000d0cdad</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_aenpl_ot_perfo_0_line_oee" sys_domain="global" view="Default view">e8ee8139eb900350eb98f82000d0cd80</sys_ui_section>
+            <sys_updated_by>kamlesh.k</sys_updated_by>
+            <sys_updated_on>2026-04-17 15:42:00</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>average_uptime</element>
+            <position>4</position>
+            <sys_created_by>kamlesh.k</sys_created_by>
+            <sys_created_on>2026-04-17 15:42:00</sys_created_on>
+            <sys_id>20eec139eb900350eb98f82000d0cdae</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_aenpl_ot_perfo_0_line_oee" sys_domain="global" view="Default view">e8ee8139eb900350eb98f82000d0cd80</sys_ui_section>
+            <sys_updated_by>kamlesh.k</sys_updated_by>
+            <sys_updated_on>2026-04-17 15:42:00</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>quality_pass_rate</element>
+            <position>5</position>
+            <sys_created_by>kamlesh.k</sys_created_by>
+            <sys_created_on>2026-04-17 15:42:00</sys_created_on>
+            <sys_id>aceec139eb900350eb98f82000d0cdae</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_aenpl_ot_perfo_0_line_oee" sys_domain="global" view="Default view">e8ee8139eb900350eb98f82000d0cd80</sys_ui_section>
+            <sys_updated_by>kamlesh.k</sys_updated_by>
+            <sys_updated_on>2026-04-17 15:42:00</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>active_machines</element>
+            <position>6</position>
+            <sys_created_by>kamlesh.k</sys_created_by>
+            <sys_created_on>2026-04-17 15:42:00</sys_created_on>
+            <sys_id>2ceec139eb900350eb98f82000d0cdaf</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_aenpl_ot_perfo_0_line_oee" sys_domain="global" view="Default view">e8ee8139eb900350eb98f82000d0cd80</sys_ui_section>
+            <sys_updated_by>kamlesh.k</sys_updated_by>
+            <sys_updated_on>2026-04-17 15:42:00</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>site</element>
+            <position>7</position>
+            <sys_created_by>kamlesh.k</sys_created_by>
+            <sys_created_on>2026-04-17 15:42:00</sys_created_on>
+            <sys_id>a8eec139eb900350eb98f82000d0cdb0</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_aenpl_ot_perfo_0_line_oee" sys_domain="global" view="Default view">e8ee8139eb900350eb98f82000d0cd80</sys_ui_section>
+            <sys_updated_by>kamlesh.k</sys_updated_by>
+            <sys_updated_on>2026-04-17 15:42:00</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.split</element>
+            <position>8</position>
+            <sys_created_by>kamlesh.k</sys_created_by>
+            <sys_created_on>2026-04-17 15:42:00</sys_created_on>
+            <sys_id>28eec139eb900350eb98f82000d0cdb1</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_aenpl_ot_perfo_0_line_oee" sys_domain="global" view="Default view">e8ee8139eb900350eb98f82000d0cd80</sys_ui_section>
+            <sys_updated_by>kamlesh.k</sys_updated_by>
+            <sys_updated_on>2026-04-17 15:42:00</sys_updated_on>
+            <sys_user/>
+            <type>.split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>production_rate</element>
+            <position>9</position>
+            <sys_created_by>kamlesh.k</sys_created_by>
+            <sys_created_on>2026-04-17 15:42:00</sys_created_on>
+            <sys_id>a4eec139eb900350eb98f82000d0cdb2</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_aenpl_ot_perfo_0_line_oee" sys_domain="global" view="Default view">e8ee8139eb900350eb98f82000d0cd80</sys_ui_section>
+            <sys_updated_by>kamlesh.k</sys_updated_by>
+            <sys_updated_on>2026-04-17 15:42:00</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>reject_rate</element>
+            <position>10</position>
+            <sys_created_by>kamlesh.k</sys_created_by>
+            <sys_created_on>2026-04-17 15:42:00</sys_created_on>
+            <sys_id>24eec139eb900350eb98f82000d0cdb3</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_aenpl_ot_perfo_0_line_oee" sys_domain="global" view="Default view">e8ee8139eb900350eb98f82000d0cd80</sys_ui_section>
+            <sys_updated_by>kamlesh.k</sys_updated_by>
+            <sys_updated_on>2026-04-17 15:42:00</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>sub_assembly_area</element>
+            <position>11</position>
+            <sys_created_by>kamlesh.k</sys_created_by>
+            <sys_created_on>2026-04-17 15:42:01</sys_created_on>
+            <sys_id>b0eec139eb900350eb98f82000d0cdb4</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_aenpl_ot_perfo_0_line_oee" sys_domain="global" view="Default view">e8ee8139eb900350eb98f82000d0cd80</sys_ui_section>
+            <sys_updated_by>kamlesh.k</sys_updated_by>
+            <sys_updated_on>2026-04-17 15:42:01</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>line</element>
+            <position>12</position>
+            <sys_created_by>kamlesh.k</sys_created_by>
+            <sys_created_on>2026-04-17 15:42:01</sys_created_on>
+            <sys_id>30eec139eb900350eb98f82000d0cdb5</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_aenpl_ot_perfo_0_line_oee" sys_domain="global" view="Default view">e8ee8139eb900350eb98f82000d0cd80</sys_ui_section>
+            <sys_updated_by>kamlesh.k</sys_updated_by>
+            <sys_updated_on>2026-04-17 15:42:01</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>pending_alerts</element>
+            <position>13</position>
+            <sys_created_by>kamlesh.k</sys_created_by>
+            <sys_created_on>2026-04-17 15:42:01</sys_created_on>
+            <sys_id>bceec139eb900350eb98f82000d0cdb5</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_aenpl_ot_perfo_0_line_oee" sys_domain="global" view="Default view">e8ee8139eb900350eb98f82000d0cd80</sys_ui_section>
+            <sys_updated_by>kamlesh.k</sys_updated_by>
+            <sys_updated_on>2026-04-17 15:42:01</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>total_production</element>
+            <position>14</position>
+            <sys_created_by>kamlesh.k</sys_created_by>
+            <sys_created_on>2026-04-17 15:42:01</sys_created_on>
+            <sys_id>3ceec139eb900350eb98f82000d0cdb6</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_aenpl_ot_perfo_0_line_oee" sys_domain="global" view="Default view">e8ee8139eb900350eb98f82000d0cd80</sys_ui_section>
+            <sys_updated_by>kamlesh.k</sys_updated_by>
+            <sys_updated_on>2026-04-17 15:42:01</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.end_split</element>
+            <position>15</position>
+            <sys_created_by>kamlesh.k</sys_created_by>
+            <sys_created_on>2026-04-17 15:42:01</sys_created_on>
+            <sys_id>b8eec139eb900350eb98f82000d0cdb7</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_aenpl_ot_perfo_0_line_oee" sys_domain="global" view="Default view">e8ee8139eb900350eb98f82000d0cd80</sys_ui_section>
+            <sys_updated_by>kamlesh.k</sys_updated_by>
+            <sys_updated_on>2026-04-17 15:42:01</sys_updated_on>
+            <sys_user/>
+            <type>.end_split</type>
+        </sys_ui_element>
+        <sys_ui_section action="INSERT_OR_UPDATE">
+            <caption/>
+            <header>false</header>
+            <name>x_aenpl_ot_perfo_0_line_oee</name>
+            <roles/>
+            <sys_class_name>sys_ui_section</sys_class_name>
+            <sys_created_by>kamlesh.k</sys_created_by>
+            <sys_created_on>2026-04-17 15:42:00</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>e8ee8139eb900350eb98f82000d0cd80</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_aenpl_ot_perfo_0_line_oee</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+            <sys_update_name>sys_ui_section_e8ee8139eb900350eb98f82000d0cd80</sys_update_name>
+            <sys_updated_by>kamlesh.k</sys_updated_by>
+            <sys_updated_on>2026-04-17 15:42:00</sys_updated_on>
+            <sys_user/>
+            <title>true</title>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_section>
+    </sys_ui_section>
+</record_update>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sysevent_email_action">
+    <sysevent_email_action action="INSERT_OR_UPDATE">
+        <action_insert>true</action_insert>
+        <action_update>false</action_update>
+        <active>true</active>
+        <advanced_condition/>
+        <affected_field_on_event/>
+        <category display_value="Uncategorized" name="Uncategorized">c97d83137f4432005f58108c3ffa917a</category>
+        <collection>wm_order</collection>
+        <condition table="wm_order">cmdb_ci.sys_class_name=cmdb_ci_oe^EQ<item display_value="Operational Equipment" endquery="false" field="cmdb_ci.sys_class_name" goto="false" newquery="false" operator="=" or="false" value="cmdb_ci_oe"/>
+            <item endquery="true" field="" goto="false" newquery="false" operator="=" or="false" value=""/>
+        </condition>
+        <content_type>text/html</content_type>
+        <default_digest>false</default_digest>
+        <default_interval/>
+        <description/>
+        <digest_from/>
+        <digest_html/>
+        <digest_reply_to/>
+        <digest_separator_html><![CDATA[<p>&nbsp;</p>
+<hr>
+<p>&nbsp;</p>]]></digest_separator_html>
+        <digest_separator_text><![CDATA[\n--------------------------------------------------------------------------------\n]]></digest_separator_text>
+        <digest_subject/>
+        <digest_template/>
+        <digest_text/>
+        <digest_type>single</digest_type>
+        <digestable>false</digestable>
+        <enable_dynamic_translation>false</enable_dynamic_translation>
+        <event_name>activate.life.cycle.migration</event_name>
+        <event_parm_1>false</event_parm_1>
+        <event_parm_2>false</event_parm_2>
+        <exclude_delegates>false</exclude_delegates>
+        <force_delivery>false</force_delivery>
+        <from/>
+        <generation_type>engine</generation_type>
+        <importance/>
+        <include_attachments>false</include_attachments>
+        <item>event.parm1</item>
+        <item_table/>
+        <mandatory>false</mandatory>
+        <message/>
+        <message_html><![CDATA[<p><strong><span style="font-size: 12pt;">Hi Team,</span></strong></p>
+<p><span style="font-size: 12pt;">Important: <strong>Tool Tip Change / Replacement Required for "${cmdb_ci}"</strong></span></p>
+<p><span style="font-size: 12pt;">This is to notify that the tool tip associated with the below machine requires change/replacement based on its current usage and lifecycle status.</span></p>
+<p><span style="font-size: 12pt;">]]>🔍<![CDATA[<strong> Details:</strong></span></p>
+<ul style="list-style-position: inside;">
+<li><span style="font-size: 12pt;">Machine Name:<strong> ${cmdb_ci}</strong></span></li>
+<li><span style="font-size: 12pt;">Caller: <strong>${caller}</strong></span></li>
+<li><span style="font-size: 12pt;">Location:<strong> ${location}</strong></span></li>
+<li><span style="font-size: 12pt;">Short description:<strong> ${short_description}</strong></span></li>
+<li><span style="font-size: 12pt;">Description: <strong>${description}</strong></span></li>
+</ul>
+<p><span style="font-size: 12pt;">]]>🔗<![CDATA[ <strong>More Information:</strong></span><br><span style="font-size: 12pt;">Please review additional details at the link below:</span><br><span style="font-size: 12pt;"><a title="Click Here" href="https://otsmmahindraautogenaipov.service-now.com/now/mfg/record/wm_order/${sys_id}">https://otsmmahindraautogenaipov.service-now.com/now/mfg/record/wm_order/${sys_id}</a></span></p>
+<p>&nbsp;</p>
+<p><span style="font-size: 12pt;">Kindly proceed with the tool tip change or replacement and update the system accordingly after completion.</span></p>
+<p>&nbsp;</p>
+<p><span style="font-size: 12pt;">Regards,</span><br><span style="font-size: 12pt;">ServiceNow Team</span></p>
+<p>&nbsp;</p>
+<hr>
+<p><span style="font-size: 12pt;"><em>This is a system-generated email. Please do not reply to this message.</em></span></p>]]></message_html>
+        <message_list/>
+        <message_text/>
+        <name>Work Order Notification</name>
+        <omit_watermark>false</omit_watermark>
+        <order>100</order>
+        <push_message_only>false</push_message_only>
+        <recipient_fields/>
+        <recipient_groups name="Mahindra Tool Tip Technician Group">0cc4be653b6c4350d324867e53e45a02</recipient_groups>
+        <recipient_users/>
+        <reply_to/>
+        <send_self>true</send_self>
+        <sms_alternate/>
+        <style/>
+        <subject>Robot Tool Tip Change Request</subject>
+        <subscribable>false</subscribable>
+        <sys_class_name>sysevent_email_action</sys_class_name>
+        <sys_created_by>kunal.kumar</sys_created_by>
+        <sys_created_on>2026-04-29 14:45:26</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>0b42b6e93b2c4350d324867e53e45ab3</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_name>Work Order Notification</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name>sysevent_email_action_0b42b6e93b2c4350d324867e53e45ab3</sys_update_name>
+        <sys_updated_by>kunal.kumar</sys_updated_by>
+        <sys_updated_on>2026-04-30 08:00:49</sys_updated_on>
+        <sys_version>2</sys_version>
+        <template display_value="Mahindra treshold breach notification">a1c493a93b948bd0d324867e53e45a1d</template>
+        <type>email</type>
+        <weight>0</weight>
+    </sysevent_email_action>
+</record_update>

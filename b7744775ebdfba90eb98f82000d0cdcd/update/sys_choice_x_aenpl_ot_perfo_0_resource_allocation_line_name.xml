@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_choice action="INSERT_OR_UPDATE" field="line_name" table="x_aenpl_ot_perfo_0_resource_allocation" version="3">
+        <sys_choice_set action="INSERT_OR_UPDATE">
+            <element>line_name</element>
+            <name>x_aenpl_ot_perfo_0_resource_allocation</name>
+            <sys_class_name>sys_choice_set</sys_class_name>
+            <sys_created_by>hiten.d</sys_created_by>
+            <sys_created_on>2026-07-15 13:40:10</sys_created_on>
+            <sys_id>f778871a3bce03d08ff7ceb643e45a35</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>line_name</sys_name>
+            <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+            <sys_update_name>sys_choice_x_aenpl_ot_perfo_0_resource_allocation_line_name</sys_update_name>
+            <sys_updated_by>hiten.d</sys_updated_by>
+            <sys_updated_on>2026-07-15 13:40:10</sys_updated_on>
+        </sys_choice_set>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>line_name</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>MB Buffer</label>
+            <language>en</language>
+            <name>x_aenpl_ot_perfo_0_resource_allocation</name>
+            <sequence/>
+            <synonyms/>
+            <sys_created_by>hiten.d</sys_created_by>
+            <sys_created_on>2026-07-15 13:40:34</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>9388835a3bce03d08ff7ceb643e45aee</sys_id>
+            <sys_mod_count>1</sys_mod_count>
+            <sys_updated_by>hiten.d</sys_updated_by>
+            <sys_updated_on>2026-07-15 13:40:37</sys_updated_on>
+            <value>MB Buffer</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>line_name</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Paint Shop</label>
+            <language>en</language>
+            <name>x_aenpl_ot_perfo_0_resource_allocation</name>
+            <sequence/>
+            <synonyms/>
+            <sys_created_by>hiten.d</sys_created_by>
+            <sys_created_on>2026-07-15 13:41:59</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>48e80b9a3bce03d08ff7ceb643e45a8d</sys_id>
+            <sys_mod_count>1</sys_mod_count>
+            <sys_updated_by>hiten.d</sys_updated_by>
+            <sys_updated_on>2026-07-15 13:42:01</sys_updated_on>
+            <value>Paint Shop</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>line_name</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>W201 TCF AXEL</label>
+            <language>en</language>
+            <name>x_aenpl_ot_perfo_0_resource_allocation</name>
+            <sequence/>
+            <synonyms/>
+            <sys_created_by>hiten.d</sys_created_by>
+            <sys_created_on>2026-07-15 13:42:17</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>e0f84f9a3bce03d08ff7ceb643e45a40</sys_id>
+            <sys_mod_count>1</sys_mod_count>
+            <sys_updated_by>hiten.d</sys_updated_by>
+            <sys_updated_on>2026-07-15 13:42:20</sys_updated_on>
+            <value>W201 TCF AXEL</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>line_name</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>W201 TCF CAI</label>
+            <language>en</language>
+            <name>x_aenpl_ot_perfo_0_resource_allocation</name>
+            <sequence/>
+            <synonyms/>
+            <sys_created_by>hiten.d</sys_created_by>
+            <sys_created_on>2026-07-15 13:40:10</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>b1784f1a3bce03d08ff7ceb643e45aa1</sys_id>
+            <sys_mod_count>1</sys_mod_count>
+            <sys_updated_by>hiten.d</sys_updated_by>
+            <sys_updated_on>2026-07-15 13:40:19</sys_updated_on>
+            <value>W201 TCF CAI</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>line_name</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>W201 TCF DL</label>
+            <language>en</language>
+            <name>x_aenpl_ot_perfo_0_resource_allocation</name>
+            <sequence/>
+            <synonyms/>
+            <sys_created_by>hiten.d</sys_created_by>
+            <sys_created_on>2026-07-15 13:40:25</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>3b784f1a3bce03d08ff7ceb643e45aa6</sys_id>
+            <sys_mod_count>1</sys_mod_count>
+            <sys_updated_by>hiten.d</sys_updated_by>
+            <sys_updated_on>2026-07-15 13:40:28</sys_updated_on>
+            <value>W201 TCF DL</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>line_name</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>W201 TCF ENG</label>
+            <language>en</language>
+            <name>x_aenpl_ot_perfo_0_resource_allocation</name>
+            <sequence/>
+            <synonyms/>
+            <sys_created_by>hiten.d</sys_created_by>
+            <sys_created_on>2026-07-15 13:41:01</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>c2a80b5a3bce03d08ff7ceb643e45a16</sys_id>
+            <sys_mod_count>1</sys_mod_count>
+            <sys_updated_by>hiten.d</sys_updated_by>
+            <sys_updated_on>2026-07-15 13:41:04</sys_updated_on>
+            <value>W201 TCF ENG</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>line_name</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>W201 TCF EOL</label>
+            <language>en</language>
+            <name>x_aenpl_ot_perfo_0_resource_allocation</name>
+            <sequence/>
+            <synonyms/>
+            <sys_created_by>hiten.d</sys_created_by>
+            <sys_created_on>2026-07-15 13:41:29</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>bcc80f5a3bce03d08ff7ceb643e45ac6</sys_id>
+            <sys_mod_count>1</sys_mod_count>
+            <sys_updated_by>hiten.d</sys_updated_by>
+            <sys_updated_on>2026-07-15 13:41:33</sys_updated_on>
+            <value>W201 TCF EOL</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>line_name</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>W201 TCF FEM</label>
+            <language>en</language>
+            <name>x_aenpl_ot_perfo_0_resource_allocation</name>
+            <sequence/>
+            <synonyms/>
+            <sys_created_by>hiten.d</sys_created_by>
+            <sys_created_on>2026-07-15 13:40:52</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>e398071a3bce03d08ff7ceb643e45a5d</sys_id>
+            <sys_mod_count>1</sys_mod_count>
+            <sys_updated_by>hiten.d</sys_updated_by>
+            <sys_updated_on>2026-07-15 13:40:55</sys_updated_on>
+            <value>W201 TCF FEM</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>line_name</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>W201 TCF TL1</label>
+            <language>en</language>
+            <name>x_aenpl_ot_perfo_0_resource_allocation</name>
+            <sequence/>
+            <synonyms/>
+            <sys_created_by>hiten.d</sys_created_by>
+            <sys_created_on>2026-07-15 13:40:42</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>6d98075a3bce03d08ff7ceb643e45a93</sys_id>
+            <sys_mod_count>1</sys_mod_count>
+            <sys_updated_by>hiten.d</sys_updated_by>
+            <sys_updated_on>2026-07-15 13:40:45</sys_updated_on>
+            <value>W201 TCF TL1</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>line_name</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>W201 TCF TL2</label>
+            <language>en</language>
+            <name>x_aenpl_ot_perfo_0_resource_allocation</name>
+            <sequence/>
+            <synonyms/>
+            <sys_created_by>hiten.d</sys_created_by>
+            <sys_created_on>2026-07-15 13:42:09</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>8ee88b9a3bce03d08ff7ceb643e45ad3</sys_id>
+            <sys_mod_count>1</sys_mod_count>
+            <sys_updated_by>hiten.d</sys_updated_by>
+            <sys_updated_on>2026-07-15 13:42:11</sys_updated_on>
+            <value>W201 TCF TL2</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>line_name</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>W201 TCF UB1</label>
+            <language>en</language>
+            <name>x_aenpl_ot_perfo_0_resource_allocation</name>
+            <sequence/>
+            <synonyms/>
+            <sys_created_by>hiten.d</sys_created_by>
+            <sys_created_on>2026-07-15 13:41:50</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>79d8879a3bce03d08ff7ceb643e45ac4</sys_id>
+            <sys_mod_count>1</sys_mod_count>
+            <sys_updated_by>hiten.d</sys_updated_by>
+            <sys_updated_on>2026-07-15 13:41:52</sys_updated_on>
+            <value>W201 TCF UB1</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>line_name</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>W201 TCF UB2</label>
+            <language>en</language>
+            <name>x_aenpl_ot_perfo_0_resource_allocation</name>
+            <sequence/>
+            <synonyms/>
+            <sys_created_by>hiten.d</sys_created_by>
+            <sys_created_on>2026-07-15 13:41:20</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>2ab80f5a3bce03d08ff7ceb643e45abc</sys_id>
+            <sys_mod_count>1</sys_mod_count>
+            <sys_updated_by>hiten.d</sys_updated_by>
+            <sys_updated_on>2026-07-15 13:41:23</sys_updated_on>
+            <value>W201 TCF UB2</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>line_name</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>W601 TA MAINLINE</label>
+            <language>en</language>
+            <name>x_aenpl_ot_perfo_0_resource_allocation</name>
+            <sequence/>
+            <synonyms/>
+            <sys_created_by>hiten.d</sys_created_by>
+            <sys_created_on>2026-07-15 13:41:41</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>07c8079a3bce03d08ff7ceb643e45a8c</sys_id>
+            <sys_mod_count>1</sys_mod_count>
+            <sys_updated_by>hiten.d</sys_updated_by>
+            <sys_updated_on>2026-07-15 13:41:44</sys_updated_on>
+            <value>W601 TA MAINLINE</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>line_name</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>W601 TA TESTLINE</label>
+            <language>en</language>
+            <name>x_aenpl_ot_perfo_0_resource_allocation</name>
+            <sequence/>
+            <synonyms/>
+            <sys_created_by>hiten.d</sys_created_by>
+            <sys_created_on>2026-07-15 13:41:11</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>d4b84b5a3bce03d08ff7ceb643e45ad6</sys_id>
+            <sys_mod_count>1</sys_mod_count>
+            <sys_updated_by>hiten.d</sys_updated_by>
+            <sys_updated_on>2026-07-15 13:41:14</sys_updated_on>
+            <value>W601 TA TESTLINE</value>
+        </sys_choice>
+    </sys_choice>
+</record_update>

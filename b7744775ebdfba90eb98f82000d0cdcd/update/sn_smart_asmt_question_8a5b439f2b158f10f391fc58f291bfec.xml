@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sn_smart_asmt_question">
+    <sn_smart_asmt_question action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <allow_multiselect>false</allow_multiselect>
+        <assessment_template display_value="Copy of test check 1">b95b439f2b158f10f391fc58f291bf79</assessment_template>
+        <attachment_mandatory>false</attachment_mandatory>
+        <columns_to_display/>
+        <condition/>
+        <data_type>text</data_type>
+        <default_score/>
+        <display_field/>
+        <enable_attachment>false</enable_attachment>
+        <enable_default_score>false</enable_default_score>
+        <enable_justification>false</enable_justification>
+        <enable_preferred_answer>false</enable_preferred_answer>
+        <enable_response_automation>false</enable_response_automation>
+        <enable_scoring>false</enable_scoring>
+        <enable_time>false</enable_time>
+        <enable_visibility_condition>false</enable_visibility_condition>
+        <guidance_statement/>
+        <guidance_text/>
+        <justification_mandatory>false</justification_mandatory>
+        <label>system check done?</label>
+        <mandatory>true</mandatory>
+        <max_characters>1000</max_characters>
+        <maximum_number>1000</maximum_number>
+        <minimum_number>0</minimum_number>
+        <multiline>false</multiline>
+        <order>1</order>
+        <question_type display_value="Checkbox">fb759e8b7771211058119a372e5a99b3</question_type>
+        <readonly_response>false</readonly_response>
+        <response_layout>vertical</response_layout>
+        <section display_value="System check">795b439f2b158f10f391fc58f291bfe7</section>
+        <sys_class_name>sn_smart_asmt_question</sys_class_name>
+        <sys_created_by>sneha.j</sys_created_by>
+        <sys_created_on>2026-06-11 09:39:27</sys_created_on>
+        <sys_id>8a5b439f2b158f10f391fc58f291bfec</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>system check done?</sys_name>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name>sn_smart_asmt_question_8a5b439f2b158f10f391fc58f291bfec</sys_update_name>
+        <sys_updated_by>sneha.j</sys_updated_by>
+        <sys_updated_on>2026-06-25 10:21:25</sys_updated_on>
+        <table/>
+        <weight>1</weight>
+    </sn_smart_asmt_question>
+    <sys_translated_text action="delete_multiple" query="documentkey=8a5b439f2b158f10f391fc58f291bfec"/>
+</record_update>

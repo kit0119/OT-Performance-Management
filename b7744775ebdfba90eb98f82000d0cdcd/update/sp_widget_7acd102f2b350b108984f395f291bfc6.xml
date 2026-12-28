@@ -1,0 +1,1418 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($rootScope) {
+
+    var c = this;
+
+
+    /*
+     * ============================================================
+     * LISTEN FOR EQUIPMENT MODEL ENTITY SELECTION
+     * ============================================================
+     */
+
+    $rootScope.$on(
+        'ot.plant.changed',
+        function(event, data) {
+
+
+            if (
+                !data ||
+                !data.plantSysId
+            ) {
+
+                return;
+
+            }
+
+
+            console.log(
+                'FLEET POSTURE - Received Equipment Model Entity: ' +
+                data.plantSysId
+            );
+
+
+            /*
+             * ====================================================
+             * CALL SERVER
+             * ====================================================
+             */
+
+            c.server.get({
+
+                action:
+                    'get_managed_assets',
+
+                plantSysId:
+                    data.plantSysId
+
+            }).then(
+                function(response) {
+
+
+                    console.log(
+                        'FLEET POSTURE - Server Response:',
+                        response.data
+                    );
+
+
+                    if (
+                        !response.data ||
+                        !response.data.kpis
+                    ) {
+
+                        return;
+
+                    }
+
+
+                    var kpis =
+                        response.data.kpis;
+
+
+                    /*
+                     * =================================================
+                     * MANAGED ASSETS
+                     * =================================================
+                     */
+
+                    c.data.kpis.managedAssets =
+                        kpis.managedAssets;
+
+
+                    c.data.kpis.managedAssetsUrl =
+                        kpis.managedAssetsUrl;
+
+
+                    /*
+                     * =================================================
+                     * EOL
+                     * =================================================
+                     */
+
+                    c.data.kpis.assetsNearEOL =
+                        kpis.assetsNearEOL;
+
+
+                    c.data.kpis.assetsNearEOLUrl =
+                        kpis.assetsNearEOLUrl;
+
+
+                    /*
+                     * =================================================
+                     * MAINTENANCE
+                     * =================================================
+                     */
+
+                    c.data.kpis.maintenanceDue =
+                        kpis.maintenanceDue;
+
+
+                    c.data.kpis.maintenanceDueUrl =
+                        kpis.maintenanceDueUrl;
+
+
+                    /*
+                     * =================================================
+                     * HIGH RISK
+                     * =================================================
+                     */
+
+                    c.data.kpis.highRiskAssets =
+                        kpis.highRiskAssets;
+
+
+                    /*
+                     * =================================================
+                     * INCIDENTS
+                     * =================================================
+                     */
+
+                    c.data.kpis.incidentCount =
+                        kpis.incidentCount;
+
+
+                    c.data.kpis.incidentsUrl =
+                        kpis.incidentsUrl;
+
+
+                    /*
+                     * =================================================
+                     * CHANGE REQUESTS
+                     * =================================================
+                     */
+
+                    c.data.kpis.changeRequestCount =
+                        kpis.changeRequestCount;
+
+
+                    c.data.kpis.changeRequestsUrl =
+                        kpis.changeRequestsUrl;
+
+
+                    /*
+                     * =================================================
+                     * VULNERABILITIES
+                     * =================================================
+                     */
+
+                    c.data.kpis.vulnerabilityCount =
+                        kpis.vulnerabilityCount;
+
+
+                    c.data.kpis.vulnerabilitiesUrl =
+                        kpis.vulnerabilitiesUrl;
+
+
+                    console.log(
+                        'FLEET POSTURE - KPIs updated successfully'
+                    );
+
+                }
+            );
+
+        }
+    );
+
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.fleet-posture {&#13;
+&#13;
+    background: #ffffff;&#13;
+&#13;
+    border: 1px solid #E4E4E4;&#13;
+&#13;
+    border-radius: 18px;&#13;
+&#13;
+    padding: 22px;&#13;
+&#13;
+    width: 100%;&#13;
+&#13;
+    box-sizing: border-box;&#13;
+&#13;
+    box-shadow: 0 1px 3px rgba(0,0,0,.05);&#13;
+&#13;
+}&#13;
+&#13;
+&#13;
+/* ========================= */&#13;
+/* HEADER */&#13;
+/* ========================= */&#13;
+&#13;
+.fleet-header {&#13;
+&#13;
+    display: flex;&#13;
+&#13;
+    justify-content: space-between;&#13;
+&#13;
+    align-items: flex-start;&#13;
+&#13;
+    margin-bottom: 24px;&#13;
+&#13;
+}&#13;
+&#13;
+&#13;
+.section-title {&#13;
+&#13;
+    color: #005C72;&#13;
+&#13;
+    font-size: 13px;&#13;
+&#13;
+    letter-spacing: 2px;&#13;
+&#13;
+    text-transform: uppercase;&#13;
+&#13;
+    font-weight: 600;&#13;
+&#13;
+    margin-bottom: 8px;&#13;
+&#13;
+}&#13;
+&#13;
+&#13;
+.fleet-header h2 {&#13;
+&#13;
+    margin: 0;&#13;
+&#13;
+    font-size: 18px;&#13;
+&#13;
+    font-weight: 700;&#13;
+&#13;
+    color: #1B1B1B;&#13;
+&#13;
+}&#13;
+&#13;
+&#13;
+.status-badge {&#13;
+&#13;
+    background: #EAF4F6;&#13;
+&#13;
+    color: #005C72;&#13;
+&#13;
+    border: 1px solid #C9E1E5;&#13;
+&#13;
+    border-radius: 20px;&#13;
+&#13;
+    padding: 6px 12px;&#13;
+&#13;
+    font-size: 12px;&#13;
+&#13;
+    font-weight: 600;&#13;
+&#13;
+    white-space: nowrap;&#13;
+&#13;
+}&#13;
+&#13;
+/* ========================= */&#13;
+/* KPI CONTAINER */&#13;
+/* ========================= */&#13;
+&#13;
+.kpi-container {&#13;
+    display: flex;&#13;
+    flex-direction: column;&#13;
+    gap: 14px;&#13;
+    width: 100%;&#13;
+}&#13;
+&#13;
+&#13;
+/* ========================= */&#13;
+/* KPI CARD */&#13;
+/* ========================= */&#13;
+&#13;
+.kpi-card {&#13;
+    width: 100%;&#13;
+    box-sizing: border-box;&#13;
+&#13;
+    border: 1px solid #E5E5E5;&#13;
+    border-radius: 14px;&#13;
+&#13;
+    padding: 18px;&#13;
+&#13;
+    background: #ffffff;&#13;
+&#13;
+    min-height: 140px;&#13;
+&#13;
+    transition: all .25s ease;&#13;
+}&#13;
+&#13;
+&#13;
+.kpi-card:hover {&#13;
+    box-shadow: 0 4px 12px rgba(0,0,0,.08);&#13;
+    transform: translateY(-2px);&#13;
+}&#13;
+&#13;
+&#13;
+/* ========================= */&#13;
+/* KPI TITLE */&#13;
+/* ========================= */&#13;
+&#13;
+.kpi-title {&#13;
+    font-size: 13px;&#13;
+    font-weight: 500;&#13;
+&#13;
+    color: #555555;&#13;
+&#13;
+    line-height: 1.4;&#13;
+&#13;
+    margin-bottom: 12px;&#13;
+}&#13;
+&#13;
+&#13;
+/* ========================= */&#13;
+/* KPI VALUE */&#13;
+/* ========================= */&#13;
+&#13;
+.kpi-value {&#13;
+    font-size: 32px;&#13;
+    line-height: 1;&#13;
+&#13;
+    font-weight: 700;&#13;
+&#13;
+    color: #111111;&#13;
+&#13;
+    margin-bottom: 12px;&#13;
+}&#13;
+&#13;
+&#13;
+.kpi-link {&#13;
+    color: #111111;&#13;
+    text-decoration: none;&#13;
+    cursor: pointer;&#13;
+}&#13;
+&#13;
+&#13;
+.kpi-link:hover {&#13;
+    color: #006F8F;&#13;
+    text-decoration: underline;&#13;
+}&#13;
+&#13;
+&#13;
+/* ========================= */&#13;
+/* KPI DESCRIPTION */&#13;
+/* ========================= */&#13;
+&#13;
+.kpi-description {&#13;
+    font-size: 12px;&#13;
+    line-height: 1.5;&#13;
+&#13;
+    color: #777777;&#13;
+}&#13;
+&#13;
+&#13;
+/* ========================= */&#13;
+/* RISK LINKS */&#13;
+/* ========================= */&#13;
+&#13;
+.risk-link {&#13;
+    color: #006F8F;&#13;
+    text-decoration: none;&#13;
+    cursor: pointer;&#13;
+    font-size: 12px;&#13;
+}&#13;
+&#13;
+&#13;
+.risk-link:hover {&#13;
+    text-decoration: underline;&#13;
+}&#13;
+&#13;
+&#13;
+.risk-separator {&#13;
+    color: #777777;&#13;
+    margin: 0 3px;&#13;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>true</has_preview>
+        <id>fleet_posture</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>Fleet Posture Widget</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+
+    /*
+     * ============================================================
+     * INITIAL DATA
+     * ============================================================
+     */
+
+    data.kpis = {
+
+        managedAssets: 0,
+        managedAssetsUrl: '#',
+
+        assetsNearEOL: 0,
+        assetsNearEOLUrl: '#',
+
+        maintenanceDue: 0,
+        maintenanceDueUrl: '#',
+
+        highRiskAssets: 0,
+
+        incidentCount: 0,
+        incidentsUrl: '#',
+
+        changeRequestCount: 0,
+        changeRequestsUrl: '#',
+
+        vulnerabilityCount: 0,
+        vulnerabilitiesUrl: '#'
+
+    };
+
+
+    /*
+     * ============================================================
+     * ONLY PROCESS REQUEST FROM CLIENT
+     * ============================================================
+     */
+
+    if (
+        !input ||
+        input.action != 'get_managed_assets'
+    ) {
+
+        return;
+
+    }
+
+
+    /*
+     * ============================================================
+     * GET SELECTED EQUIPMENT MODEL ENTITY
+     * ============================================================
+     */
+
+    var plantSysId =
+        input.plantSysId;
+
+
+    if (!plantSysId) {
+
+        gs.info(
+            'FLEET POSTURE - No Equipment Model Entity received'
+        );
+
+        return;
+
+    }
+
+
+    var equipmentEntity =
+        new GlideRecord(
+            'cmdb_ci_ot_isa_entity'
+        );
+
+
+    if (
+        !equipmentEntity.get(
+            plantSysId
+        )
+    ) {
+
+        gs.info(
+            'FLEET POSTURE - Equipment Model Entity not found: ' +
+            plantSysId
+        );
+
+        return;
+
+    }
+
+
+    /*
+     * ============================================================
+     * RESOLVE SITE
+     * ============================================================
+     */
+
+    var equipmentEntityName =
+        equipmentEntity.getDisplayValue(
+            'name'
+        );
+
+
+    var siteSysId =
+        equipmentEntity.getValue(
+            'isa_entity_site'
+        );
+
+
+    var siteName =
+        equipmentEntity.getDisplayValue(
+            'isa_entity_site'
+        );
+
+
+    if (!siteSysId) {
+
+        gs.info(
+            'FLEET POSTURE - No site found for Equipment Model Entity: ' +
+            equipmentEntityName
+        );
+
+        return;
+
+    }
+
+
+    gs.info(
+        'FLEET POSTURE - Selected Equipment Model Entity: ' +
+        equipmentEntityName +
+        ' | Site: ' +
+        siteName +
+        ' | Site Sys ID: ' +
+        siteSysId
+    );
+
+
+    /*
+     * ============================================================
+     * 1. MANAGED ASSETS
+     *
+     * cmdb_ot_entity
+     *     isa_entity_site = selected site
+     * ============================================================
+     */
+
+    var otGA =
+        new GlideAggregate(
+            'cmdb_ot_entity'
+        );
+
+
+    otGA.addQuery(
+        'isa_entity_site',
+        siteSysId
+    );
+
+
+    otGA.addAggregate(
+        'COUNT'
+    );
+
+
+    otGA.query();
+
+
+    var managedAssetCount = 0;
+
+
+    if (otGA.next()) {
+
+        managedAssetCount =
+            parseInt(
+                otGA.getAggregate('COUNT'),
+                10
+            ) || 0;
+
+    }
+
+
+    data.kpis.managedAssets =
+        managedAssetCount;
+
+
+    var managedAssetsQuery =
+        'isa_entity_site=' +
+        siteSysId;
+
+
+    data.kpis.managedAssetsUrl =
+        '/cmdb_ot_entity_list.do?sysparm_query=' +
+        encodeURIComponent(
+            managedAssetsQuery
+        );
+
+
+    /*
+     * ============================================================
+     * 2. ASSETS NEAR EOL
+     *
+     * End of useful life:
+     * Today -> Next 12 months
+     * ============================================================
+     */
+
+    var today =
+        new GlideDateTime();
+
+
+    var oneYearFromNow =
+        new GlideDateTime();
+
+
+    oneYearFromNow.addYearsLocalTime(
+        1
+    );
+
+
+    var eolGA =
+        new GlideAggregate(
+            'cmdb_ot_entity'
+        );
+
+
+    eolGA.addQuery(
+        'isa_entity_site',
+        siteSysId
+    );
+
+
+    eolGA.addNotNullQuery(
+        'cmn_end_of_useful_life'
+    );
+
+
+    eolGA.addQuery(
+        'cmn_end_of_useful_life',
+        '>=',
+        today.getValue()
+    );
+
+
+    eolGA.addQuery(
+        'cmn_end_of_useful_life',
+        '<=',
+        oneYearFromNow.getValue()
+    );
+
+
+    eolGA.addAggregate(
+        'COUNT'
+    );
+
+
+    eolGA.query();
+
+
+    var assetsNearEOL = 0;
+
+
+    if (eolGA.next()) {
+
+        assetsNearEOL =
+            parseInt(
+                eolGA.getAggregate('COUNT'),
+                10
+            ) || 0;
+
+    }
+
+
+    data.kpis.assetsNearEOL =
+        assetsNearEOL;
+
+
+    var eolQuery =
+        'isa_entity_site=' +
+        siteSysId +
+        '^cmn_end_of_useful_life>=' +
+        today.getValue() +
+        '^cmn_end_of_useful_life<=' +
+        oneYearFromNow.getValue();
+
+
+    data.kpis.assetsNearEOLUrl =
+        '/cmdb_ot_entity_list.do?sysparm_query=' +
+        encodeURIComponent(
+            eolQuery
+        );
+
+
+    /*
+     * ============================================================
+     * 3. GET ACTUAL CI SYS IDS
+     *
+     * Relationship:
+     *
+     * cmdb_ot_entity
+     *      |
+     *      | ot_asset
+     *      v
+     * Actual CI
+     *
+     * Vulnerability:
+     *
+     * sn_vul_vulnerable_item.cmdb_ci
+     * ============================================================
+     */
+
+    var ciSysIds = [];
+
+    var ciMap = {};
+
+
+    var otEntityGR =
+        new GlideRecord(
+            'cmdb_ot_entity'
+        );
+
+
+    otEntityGR.addQuery(
+        'isa_entity_site',
+        siteSysId
+    );
+
+
+    otEntityGR.addNotNullQuery(
+        'ot_asset'
+    );
+
+
+    otEntityGR.query();
+
+
+    while (
+        otEntityGR.next()
+    ) {
+
+        var ciSysId =
+            otEntityGR.getValue(
+                'ot_asset'
+            );
+
+
+        if (
+            ciSysId &&
+            !ciMap[ciSysId]
+        ) {
+
+            ciMap[ciSysId] = true;
+
+            ciSysIds.push(
+                ciSysId
+            );
+
+        }
+
+    }
+
+
+    gs.info(
+        'FLEET POSTURE - Actual CI Count: ' +
+        ciSysIds.length
+    );
+
+
+    /*
+     * ============================================================
+     * 4. MAINTENANCE DUE
+     *
+     * TABLE:
+     * wm_order
+     *
+     * CONDITIONS:
+     *
+     * cmdb_ci = one of the selected site's actual CIs
+     *
+     * work_start < NOW
+     *
+     * state NOT IN:
+     * 3 = Closed Complete
+     * 4 = Closed Incomplete
+     * 7 = Cancelled
+     * ============================================================
+     */
+
+    var maintenanceCount = 0;
+
+    var maintenanceQuery =
+        'sys_idISEMPTY';
+
+
+    if (
+        ciSysIds.length > 0
+    ) {
+
+
+        /*
+         * IMPORTANT:
+         *
+         * Do NOT use:
+         *
+         * gs.nowDateTime()
+         *
+         * because this is a scoped application.
+         *
+         * Use GlideDateTime instead.
+         */
+
+        var currentDateTime =
+            new GlideDateTime();
+
+
+        /*
+         * Query used when user clicks
+         * Maintenance Due count.
+         */
+
+        maintenanceQuery =
+            'cmdb_ciIN' +
+            ciSysIds.join(',') +
+            '^work_start<' +
+            currentDateTime.getValue() +
+            '^stateNOT IN3,4,7';
+
+
+        /*
+         * Count Work Orders.
+         */
+
+        var maintenanceGA =
+            new GlideAggregate(
+                'wm_order'
+            );
+
+
+        /*
+         * Only Work Orders belonging
+         * to the selected plant's
+         * actual CIs.
+         */
+
+        maintenanceGA.addQuery(
+            'cmdb_ci',
+            'IN',
+            ciSysIds.join(',')
+        );
+
+
+        /*
+         * Work start must be in the past.
+         */
+
+        maintenanceGA.addQuery(
+            'work_start',
+            '<',
+            currentDateTime
+        );
+
+
+        /*
+         * Exclude:
+         *
+         * 3 = Closed Complete
+         * 4 = Closed Incomplete
+         * 7 = Cancelled
+         */
+
+        maintenanceGA.addQuery(
+            'state',
+            'NOT IN',
+            '3,4,7'
+        );
+
+
+        maintenanceGA.addAggregate(
+            'COUNT'
+        );
+
+
+        maintenanceGA.query();
+
+
+        if (
+            maintenanceGA.next()
+        ) {
+
+            maintenanceCount =
+                parseInt(
+                    maintenanceGA.getAggregate(
+                        'COUNT'
+                    ),
+                    10
+                ) || 0;
+
+        }
+
+    }
+
+
+    /*
+     * Store Maintenance KPI.
+     */
+
+    data.kpis.maintenanceDue =
+        maintenanceCount;
+
+
+    /*
+     * URL opened when clicking
+     * Maintenance Due count.
+     */
+
+    data.kpis.maintenanceDueUrl =
+        '/wm_order_list.do?sysparm_query=' +
+        encodeURIComponent(
+            maintenanceQuery
+        );
+
+
+    gs.info(
+        'FLEET POSTURE - Maintenance Work Order Count: ' +
+        maintenanceCount
+    );
+
+
+    /*
+     * ============================================================
+     * 5. OT INCIDENTS
+     * ============================================================
+     */
+
+    var incidentGA =
+        new GlideAggregate(
+            'sn_ot_incident'
+        );
+
+
+    incidentGA.addQuery(
+        'isa_entity_site',
+        siteSysId
+    );
+
+
+    incidentGA.addAggregate(
+        'COUNT'
+    );
+
+
+    incidentGA.query();
+
+
+    var incidentCount = 0;
+
+
+    if (
+        incidentGA.next()
+    ) {
+
+        incidentCount =
+            parseInt(
+                incidentGA.getAggregate(
+                    'COUNT'
+                ),
+                10
+            ) || 0;
+
+    }
+
+
+    data.kpis.incidentCount =
+        incidentCount;
+
+
+    var incidentQuery =
+        'isa_entity_site=' +
+        siteSysId;
+
+
+    data.kpis.incidentsUrl =
+        '/sn_ot_incident_list.do?sysparm_query=' +
+        encodeURIComponent(
+            incidentQuery
+        );
+
+
+    /*
+     * ============================================================
+     * 6. OT CHANGE REQUESTS
+     * ============================================================
+     */
+
+    var changeGA =
+        new GlideAggregate(
+            'sn_ot_change_request'
+        );
+
+
+    changeGA.addQuery(
+        'isa_entity_site',
+        siteSysId
+    );
+
+
+    changeGA.addAggregate(
+        'COUNT'
+    );
+
+
+    changeGA.query();
+
+
+    var changeRequestCount = 0;
+
+
+    if (
+        changeGA.next()
+    ) {
+
+        changeRequestCount =
+            parseInt(
+                changeGA.getAggregate(
+                    'COUNT'
+                ),
+                10
+            ) || 0;
+
+    }
+
+
+    data.kpis.changeRequestCount =
+        changeRequestCount;
+
+
+    var changeRequestQuery =
+        'isa_entity_site=' +
+        siteSysId;
+
+
+    data.kpis.changeRequestsUrl =
+        '/sn_ot_change_request_list.do?sysparm_query=' +
+        encodeURIComponent(
+            changeRequestQuery
+        );
+
+
+    /*
+     * ============================================================
+     * 7. VULNERABILITIES
+     *
+     * Relationship:
+     *
+     * cmdb_ot_entity.ot_asset
+     *             |
+     *             v
+     *          Actual CI
+     *             |
+     *             v
+     * sn_vul_vulnerable_item.cmdb_ci
+     * ============================================================
+     */
+
+    var vulnerabilityCount = 0;
+
+    var vulnerabilityQuery =
+        'sys_idISEMPTY';
+
+
+    if (
+        ciSysIds.length > 0
+    ) {
+
+
+        vulnerabilityQuery =
+            'cmdb_ciIN' +
+            ciSysIds.join(',');
+
+
+        var vulnerabilityGA =
+            new GlideAggregate(
+                'sn_vul_vulnerable_item'
+            );
+
+
+        vulnerabilityGA.addQuery(
+            'cmdb_ci',
+            'IN',
+            ciSysIds.join(',')
+        );
+
+
+        vulnerabilityGA.addAggregate(
+            'COUNT'
+        );
+
+
+        vulnerabilityGA.query();
+
+
+        if (
+            vulnerabilityGA.next()
+        ) {
+
+            vulnerabilityCount =
+                parseInt(
+                    vulnerabilityGA.getAggregate(
+                        'COUNT'
+                    ),
+                    10
+                ) || 0;
+
+        }
+
+    }
+
+
+    data.kpis.vulnerabilityCount =
+        vulnerabilityCount;
+
+
+    data.kpis.vulnerabilitiesUrl =
+        '/sn_vul_vulnerable_item_list.do?sysparm_query=' +
+        encodeURIComponent(
+            vulnerabilityQuery
+        );
+
+
+    /*
+     * ============================================================
+     * 8. HIGH-RISK TOTAL
+     * ============================================================
+     */
+
+    data.kpis.highRiskAssets =
+        incidentCount +
+        changeRequestCount +
+        vulnerabilityCount;
+
+
+    /*
+     * ============================================================
+     * LOGGING
+     * ============================================================
+     */
+
+    gs.info(
+        '============================================'
+    );
+
+    gs.info(
+        'FLEET POSTURE FINAL RESULT'
+    );
+
+    gs.info(
+        'Equipment Model Entity: ' +
+        equipmentEntityName
+    );
+
+    gs.info(
+        'Site: ' +
+        siteName
+    );
+
+    gs.info(
+        'Site Sys ID: ' +
+        siteSysId
+    );
+
+    gs.info(
+        'Assigned OT Entities: ' +
+        managedAssetCount
+    );
+
+    gs.info(
+        'Actual CIs: ' +
+        ciSysIds.length
+    );
+
+    gs.info(
+        'Assets Near EOL: ' +
+        assetsNearEOL
+    );
+
+    gs.info(
+        'Maintenance Due: ' +
+        maintenanceCount
+    );
+
+    gs.info(
+        'OT Incidents: ' +
+        incidentCount
+    );
+
+    gs.info(
+        'OT Change Requests: ' +
+        changeRequestCount
+    );
+
+    gs.info(
+        'Vulnerabilities: ' +
+        vulnerabilityCount
+    );
+
+    gs.info(
+        'HIGH-RISK TOTAL: ' +
+        data.kpis.highRiskAssets
+    );
+
+    gs.info(
+        '============================================'
+    );
+
+
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>sneha.j</sys_created_by>
+        <sys_created_on>2026-07-06 12:11:55</sys_created_on>
+        <sys_id>7acd102f2b350b108984f395f291bfc6</sys_id>
+        <sys_mod_count>26</sys_mod_count>
+        <sys_name>Fleet Posture Widget</sys_name>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name>sp_widget_7acd102f2b350b108984f395f291bfc6</sys_update_name>
+        <sys_updated_by>kirti.k</sys_updated_by>
+        <sys_updated_on>2026-09-03 12:09:30</sys_updated_on>
+        <template><![CDATA[<div class="fleet-posture">
+
+    <div class="fleet-header">
+
+        <div>
+            <div class="section-title">
+                FLEET POSTURE
+            </div>
+
+            <h2>
+                What the main page should emphasize
+            </h2>
+        </div>
+
+        <span class="status-badge">
+            Action-oriented
+        </span>
+
+    </div>
+
+
+    <div class="kpi-container">
+
+
+        <!-- ========================= -->
+        <!-- MANAGED ASSETS -->
+        <!-- ========================= -->
+
+        <div class="kpi-card">
+
+            <div class="kpi-title">
+                Managed assets (Assigned OT Devices)
+            </div>
+
+            <div class="kpi-value">
+
+                <a
+                    ng-if="data.kpis.managedAssets > 0"
+                    ng-href="{{data.kpis.managedAssetsUrl}}"
+                    target="_blank"
+                    class="kpi-link">
+
+                    {{data.kpis.managedAssets}}
+
+                </a>
+
+                <span ng-if="data.kpis.managedAssets == 0">
+                    0
+                </span>
+
+            </div>
+
+            <div class="kpi-description">
+                Assigned OT devices for selected plant
+            </div>
+
+        </div>
+
+
+        <!-- ========================= -->
+        <!-- ASSETS NEAR EOL -->
+        <!-- ========================= -->
+
+        <div class="kpi-card">
+
+            <div class="kpi-title">
+                Assets near EOL
+            </div>
+
+            <div class="kpi-value">
+
+                <a
+                    ng-if="data.kpis.assetsNearEOL > 0"
+                    ng-href="{{data.kpis.assetsNearEOLUrl}}"
+                    target="_blank"
+                    class="kpi-link">
+
+                    {{data.kpis.assetsNearEOL}}
+
+                </a>
+
+                <span ng-if="data.kpis.assetsNearEOL == 0">
+                    0
+                </span>
+
+            </div>
+
+            <div class="kpi-description">
+                Need refresh planning within 12 months
+            </div>
+
+        </div>
+
+
+        <!-- ========================= -->
+        <!-- MAINTENANCE DUE -->
+        <!-- ========================= -->
+
+        <div class="kpi-card">
+
+            <div class="kpi-title">
+                Maintenance due
+            </div>
+
+            <div class="kpi-value">
+
+                <a
+                    ng-if="data.kpis.maintenanceDue > 0"
+                    ng-href="{{data.kpis.maintenanceDueUrl}}"
+                    target="_blank"
+                    class="kpi-link">
+
+                    {{data.kpis.maintenanceDue}}
+
+                </a>
+
+                <span ng-if="data.kpis.maintenanceDue == 0">
+                    0
+                </span>
+
+            </div>
+
+            <div class="kpi-description">
+                Open work orders with a past work start date
+            </div>
+
+        </div>
+
+
+        <!-- ========================= -->
+        <!-- HIGH RISK ASSETS -->
+        <!-- ========================= -->
+
+        <div class="kpi-card">
+
+            <div class="kpi-title">
+                High-risk assets
+            </div>
+
+            <div class="kpi-value">
+                {{data.kpis.highRiskAssets}}
+            </div>
+
+            <div class="kpi-description">
+
+                <a
+                    ng-href="{{data.kpis.incidentsUrl}}"
+                    target="_blank"
+                    class="risk-link">
+
+                    View OT Incidents
+                    ({{data.kpis.incidentCount}})
+
+                </a>
+
+                <span class="risk-separator">
+                    |
+                </span>
+
+                <a
+                    ng-href="{{data.kpis.changeRequestsUrl}}"
+                    target="_blank"
+                    class="risk-link">
+
+                    View OT Change Requests
+                    ({{data.kpis.changeRequestCount}})
+
+                </a>
+
+                <span class="risk-separator">
+                    |
+                </span>
+
+                <a
+                    ng-href="{{data.kpis.vulnerabilitiesUrl}}"
+                    target="_blank"
+                    class="risk-link">
+
+                    View Vulnerabilities
+                    ({{data.kpis.vulnerabilityCount}})
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</div>]]></template>
+    </sp_widget>
+</record_update>

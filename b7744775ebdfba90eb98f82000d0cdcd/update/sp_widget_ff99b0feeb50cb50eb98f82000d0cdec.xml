@@ -1,0 +1,1033 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller= function ($scope, spUtil) {
+  var c = this;
+
+  c.state = {
+    view: c.data.dashboard.activeView || 'oee',
+    plant: c.data.dashboard.activePlant,
+    area: c.data.dashboard.activeArea,
+    line: c.data.dashboard.activeLine
+  };
+
+  c.menu = null;
+  c.menuContext = null;
+
+  c.setView = function(view) {
+    c.state.view = (c.state.view === view) ? 'oee' : view;
+    c.refresh();
+  };
+
+  c.refresh = function() {
+    c.server.update({
+      activeView: c.state.view,
+      plant: c.state.plant,
+      area: c.state.area,
+      line: c.state.line
+    });
+  };
+
+  c.toggleMenu = function(menuName, evt, context) {
+    evt.stopPropagation();
+    c.menu = (c.menu === menuName) ? null : menuName;
+    c.menuContext = context || null;
+  };
+
+  c.closeMenu = function() {
+    c.menu = null;
+    c.menuContext = null;
+  };
+
+  c.menuAction = function(action) {
+    c.menu = null;
+    if (action === 'export_pdf') spUtil.addInfoMessage('PDF export triggered');
+    if (action === 'export_excel') spUtil.addInfoMessage('Excel export triggered');
+    if (action === 'export_png') spUtil.addInfoMessage('PNG export triggered');
+    if (action === 'export_email') spUtil.addInfoMessage('Email report triggered');
+    c.refresh();
+  };
+
+  $scope.$on('sp.widget.refresh', function () {
+    c.refresh();
+  });
+	
+	c.barClick = function(index, label) {
+  var payload = {
+    label: label,
+    actual: c.data.dashboard.report.oee.actual[index],
+    target: c.data.dashboard.report.oee.target[index]
+  };
+	$scope.$root.$broadcast('oee.bar.clicked', payload);
+  //$scope.$broadcast('oee.bar.clicked', payload);
+};
+	
+	spUtil.recordWatch($scope, "x_aenpl_ot_perfo_0_line_oee", "", function(response) {
+
+  if (!response.data) return;
+
+  var op = response.data.operation;
+
+  if (op === "update") {
+    c.refresh();
+  }
+});
+}]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.ot-shell {
+  min-height: 100vh;
+  background: #0f1020;
+  color: #eff2ff;
+  padding: 12px;
+  font-family: Inter, Segoe UI, Arial, sans-serif;
+}
+
+.ot-top {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr auto;
+  gap: 12px;
+  align-items: center;
+  background: #14162a;
+  border: 1px solid rgba(120,130,255,.10);
+  border-radius: 18px;
+  padding: 10px 12px;
+  box-shadow: 0 10px 26px rgba(0,0,0,.35);
+}
+
+.ot-filters {
+  display: flex;
+  gap: 10px;
+}
+
+.ot-filters select {
+  height: 42px;
+  min-width: 170px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: #171a31;
+  color: #e9edff;
+  border: 1px solid rgba(255,255,255,.08);
+  outline: none;
+}
+
+.ot-chips {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.ot-chip {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #171a31;
+  color: #9ca4ce;
+  border: 1px solid rgba(255,255,255,.08);
+}
+
+.ot-chip.active {
+  background: rgba(76,255,181,.12);
+  border-color: rgba(76,255,181,.35);
+  color: #73ffbe;
+}
+
+.ot-export-wrap { position: relative; }
+
+.ot-export {
+  height: 42px;
+  padding: 0 16px;
+  border-radius: 12px;
+  background: #e8d4ff;
+  color: #171322;
+  font-weight: 700;
+  border: none;
+}
+
+.ot-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 312px;
+  gap: 14px;
+  margin-top: 14px;
+  align-items: start;
+}
+
+.ot-left {
+  min-width: 0;
+}
+
+.ot-right {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ot-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 12px;
+}
+
+.ot-heading h1 {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1;
+}
+
+.ot-heading p {
+  margin: 8px 0 0;
+  color: #9ca4ce;
+}
+
+.ot-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ot-tabs button {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #171a31;
+  border: 1px solid rgba(255,255,255,.08);
+  color: #dbe0ff;
+}
+
+.ot-tabs button.active {
+  background: rgba(76,255,181,.12);
+  border-color: rgba(76,255,181,.32);
+  color: #73ffbe;
+}
+
+.ot-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.ot-kpi {
+  background: #171a31;
+  border-radius: 16px;
+  padding: 14px;
+  min-height: 92px;
+  border: 1px solid rgba(255,255,255,.08);
+}
+
+.ot-kpi.neutral { border-color: rgba(113,125,255,.18); }
+.ot-kpi.good { border-color: rgba(76,255,181,.35); }
+.ot-kpi.critical { border-color: rgba(255,79,126,.45); }
+
+.ot-kpi-title { color: #a7aecd; font-size: 12px; }
+.ot-kpi-value { font-size: 30px; font-weight: 700; margin-top: 8px; }
+.ot-kpi-trend { color: #7dffbf; margin-top: 4px; font-size: 12px; }
+
+.ot-secondary-row {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.ot-mini {
+  background: #171a31;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 14px;
+  padding: 10px 12px;
+  min-height: 64px;
+}
+
+.ot-mini .label { font-size: 10px; color: #99a0c7; letter-spacing: .4px; }
+.ot-mini .value { font-size: 18px; font-weight: 700; margin-top: 5px; }
+.ot-mini .trend { font-size: 11px; color: #7dffbf; }
+.ot-mini .trend.down { color: #ff6f95; }
+
+.ot-card {
+  margin-top: 12px;
+  background: #16192d;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,.08);
+  padding: 14px;
+  overflow: hidden;
+}
+
+.ot-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ot-card-head h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.ot-legend {
+  display: flex;
+  gap: 12px;
+  color: #b7bfdc;
+  font-size: 12px;
+}
+
+.ot-legend i {
+  width: 8px;
+  height: 8px;
+  display: inline-block;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+.ot-legend i.actual { background: #ff4f7f; }
+.ot-legend i.target { background: #27f2a5; }
+
+.ot-chart-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 10px 0 12px;
+  color: #dfe4ff;
+}
+
+.ot-chart-stats div {
+  text-align: center;
+}
+
+.ot-chart-stats small {
+  display: block;
+  color: #9ca4ce;
+  margin-bottom: 4px;
+}
+
+.ot-chart-stats strong {
+  font-size: 18px;
+  display: block;
+}
+
+.ot-chart-stats span {
+  font-size: 11px;
+  color: #9ca4ce;
+}
+
+.ot-bar-chart {
+  height: 190px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #1a1d33, #15182a);
+  border: 1px solid rgba(255,255,255,.06);
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 16px 12px;
+}
+
+.bar-group {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  align-items: center;
+  gap: 6px;
+}
+
+.bar-group .bar {
+  width: 24px;
+  border-radius: 7px 7px 0 0;
+}
+
+.bar.actual { background: #ff4f7f; }
+.bar.target { background: #28f0a6; opacity: .95; }
+
+.bar-group span {
+  font-size: 10px;
+  color: #98a0c6;
+}
+
+.ot-downtime-panel {
+  display: grid;
+  grid-template-columns: 1.3fr .9fr;
+  gap: 12px;
+}
+
+.ot-downtime-left,
+.ot-downtime-right {
+  background: #171a31;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,.08);
+  padding: 12px;
+}
+
+.ot-pareto-row {
+  display: grid;
+  grid-template-columns: 120px 1fr 34px;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.ot-pareto-row .reason, .machine-row span, .defect-row span {
+  color: #dfe4ff;
+  font-size: 12px;
+}
+
+.track {
+  height: 8px;
+  background: #232743;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ff4f7f, #ff8fb0);
+  border-radius: 999px;
+}
+
+.num {
+  color: #dfe4ff;
+  font-size: 12px;
+  text-align: right;
+}
+
+.ot-section {
+  margin: 14px 0 10px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.ot-assets {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.ot-asset {
+  background: #16192d;
+  border-radius: 14px;
+  padding: 12px;
+  min-height: 176px;
+  border: 1px solid rgba(255,255,255,.08);
+}
+
+.ot-asset.critical { border-color: rgba(255,79,126,.55); }
+.ot-asset.good { border-color: rgba(53,255,172,.35); }
+.ot-asset.warning { border-color: rgba(53,214,255,.35); }
+
+.ot-asset-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+}
+
+.ot-asset-head h3 {
+  margin: 0;
+  font-size: 15px;
+  max-width: 180px;
+}
+
+.dot-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #1d2140;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.08);
+}
+
+.ot-asset-body {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 12px;
+  margin-top: 12px;
+}
+
+.ot-asset-body small,
+.quality-top span {
+  display: block;
+  color: #94a0c7;
+  font-size: 10px;
+}
+
+.ot-asset-body strong,
+.quality-top strong {
+  display: block;
+  margin-top: 3px;
+  font-size: 15px;
+}
+
+.ot-right {
+  display: grid;
+  gap: 12px;
+}
+
+.ot-side-card {
+  background: #16192d;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,.08);
+  padding: 14px;
+}
+
+.side-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.side-head h3, .ot-side-card h3 {
+  margin: 0 0 12px 0;
+  font-size: 20px;
+}
+
+.side-head a {
+  color: #57d5a3;
+  text-decoration: none;
+  font-size: 12px;
+}
+
+.alert-row {
+  display: grid;
+  grid-template-columns: 10px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+
+.alert-row:last-child { border-bottom: 0; }
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-top: 5px;
+}
+
+.dot.critical { background: #ff4f7f; }
+.dot.warning { background: #51d3ff; }
+.dot.good { background: #48ffb3; }
+.dot.neutral { background: #8c93c4; }
+
+.alert-row strong { display: block; font-size: 13px; }
+.alert-row p { margin: 4px 0 3px; color: #a2aacc; font-size: 12px; }
+.alert-row span { color: #7f89b6; font-size: 11px; }
+.ack {
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 999px;
+  background: #202447;
+  color: #e9edff;
+  padding: 6px 10px;
+  font-size: 11px;
+  align-self: center;
+}
+
+.shift-card {
+  background: #171a31;
+  border-radius: 16px;
+  padding: 12px;
+  border: 1px solid rgba(255,255,255,.08);
+  margin-bottom: 10px;
+}
+
+.shift-card.live { border-color: rgba(77,255,183,.35); }
+
+.shift-top {
+  display: flex;
+  justify-content: space-between;
+  color: #a0a8cc;
+  font-size: 11px;
+}
+
+.shift-main {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.shift-main .eff {
+  font-size: 26px;
+  font-weight: 700;
+  min-width: 70px;
+}
+
+.shift-foot {
+  margin-top: 8px;
+  color: #a0a8cc;
+  font-size: 12px;
+  border-top: 1px solid rgba(255,255,255,.06);
+  padding-top: 8px;
+}
+
+.quality-top {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.quality-top &gt; div {
+  background: #1a1d38;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.defect-row {
+  display: grid;
+  grid-template-columns: 110px 1fr 24px;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.defect-row .track {
+  height: 6px;
+}
+
+.ot-menu {
+  position: absolute;
+  top: 56px;
+  right: 0;
+  min-width: 180px;
+  background: #15182b;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.08);
+  z-index: 40;
+}
+
+.ot-menu button {
+  width: 100%;
+  text-align: left;
+  padding: 11px 14px;
+  background: transparent;
+  color: #eef2ff;
+  border: 0;
+}
+
+.ot-menu button:hover {
+  background: rgba(255,255,255,.06);
+}
+
+.ot-menu.floating {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+}
+
+@media (max-width: 1200px) {
+  .ot-grid { grid-template-columns: 1fr; }
+  .ot-assets { grid-template-columns: repeat(2, 1fr); }
+  .ot-secondary-row { grid-template-columns: repeat(3, 1fr); }
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>true</has_preview>
+        <id/>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>Copy of OT Figma</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function () {
+  data.dashboard = {
+    title: "Line OEE",
+    subtitle: "Comprehensive downtime tracking and root cause analysis",
+    activeView: (input && input.activeView) ? input.activeView : "oee",
+    activePlant: (input && input.plant) ? input.plant : "Plant 1",
+    activeArea: (input && input.area) ? input.area : "Sub Assembly Area",
+    activeLine: (input && input.line) ? input.line : "Subsystem Line 2",
+    filters: {
+      plants: [
+        { sys_id: "p1", label: "Jaipur" },
+        { sys_id: "p2", label: "Plant 2" }
+      ],
+      areas: [
+        { sys_id: "a1", label: "PCB Fabrication (SMT)" },
+        { sys_id: "a2", label: "Final Assembly Area" }
+      ],
+      lines: [
+        { sys_id: "l1", label: "SMT Line 1" },
+        { sys_id: "l2", label: "Subsystem Line 3" }
+      ],
+      chips: [
+        { key: "running", label: "Running", active: true },
+        { key: "idle", label: "Idle", active: false },
+        { key: "error", label: "Error", active: false }
+      ]
+    },
+    menus: {
+      exportReport: [
+        { label: "PDF", action: "export_pdf" },
+        { label: "Excel", action: "export_excel" },
+        { label: "PNG", action: "export_png" },
+        { label: "Email", action: "export_email" }
+      ],
+      cardMenu: [
+        { label: "View Trend", action: "view_trend" },
+        { label: "Open Details", action: "open_details" },
+        { label: "Show Root Cause", action: "show_rca" },
+        { label: "Compare Shift", action: "compare_shift" }
+      ]
+    },
+    kpis: [
+      { label: "Overall OEE", value: "85%", severity: "neutral" },
+      { label: "Total Assets in Error", value: "1", severity: "critical" },
+      { label: "Average Uptime", value: "96%", severity: "good" },
+      { label: "Total Production", value: "1,247", severity: "neutral" }
+    ],
+    report: {
+      oee: {
+        title: "Production Trend (Last 8 Hours)",
+        labels: ["00:00","01:00","02:00","03:00","04:00","05:00","06:00","07:00"],
+        actual: [10, 42, 61, 47, 66, 27, 58, 51],
+        target: [60, 60, 60, 60, 60, 60, 60, 60],
+        stats: { total: 327, target: 320, efficiency: "102.2%", downtime: "17" }
+      },
+      downtime: {
+        title: "Downtime Analysis",
+        reasons: ["Material Delay", "Tool Change", "Operator Idle", "Quality Hold", "Maintenance"],
+        values: [42, 28, 18, 11, 7],
+        machineLoss: [
+          { name: "Laser Cutting MC1", value: 17 },
+          { name: "Milling MC1", value: 12 },
+          { name: "Lathe MC2", value: 9 }
+        ]
+      },
+      asset: {
+        title: "Asset Monitoring"
+      }
+    },
+    assets: [
+      { name: "Laser Cutting MC1", status: "critical", duration: "1.8 Hr", produced: "55", ng: "3", trend: "97%", quality: "95%", oee: "92%" },
+      { name: "Milling MC1", status: "good", duration: "4.5 Hr", produced: "55", ng: "3", trend: "94%", quality: "94%", oee: "77%" },
+      { name: "Lathe MC2", status: "good", duration: "1.3 Hr", produced: "0", ng: "0", trend: "0%", quality: "0", oee: "0" },
+      { name: "Grinding MC2", status: "good", duration: "4.5 Hr", produced: "115", ng: "1", trend: "90%", quality: "80%", oee: "77%" },
+      { name: "Grinding MC3", status: "warning", duration: "0.3 Hr", produced: "0", ng: "0", trend: "100% Quality", quality: "0", oee: "0" },
+      { name: "CNC Mill MC4", status: "good", duration: "2.1 Hr", produced: "42", ng: "1", trend: "95% Quality", quality: "70%", oee: "72%" },
+      { name: "Lathe MC1", status: "good", duration: "3.2 Hr", produced: "68", ng: "5", trend: "97%", quality: "73%", oee: "73%" },
+      { name: "Grinding MC4", status: "warning", duration: "0.8 Hr", produced: "0", ng: "0", trend: "100% Quality", quality: "0", oee: "0" },
+      { name: "Milling MC2", status: "good", duration: "2.5 Hr", produced: "61", ng: "1", trend: "80%", quality: "71%", oee: "73%" }
+    ],
+    alerts: [
+      { severity: "critical", title: "Laser Cutting MC1", subtitle: "Vibration levels exceeding threshold", age: "7 min ago" },
+      { severity: "warning", title: "Grinding MC2", subtitle: "Temperature approaching upper limit", age: "15 min ago" },
+      { severity: "good", title: "Lathe MC2", subtitle: "Maintenance window approaching", age: "1 hour ago" },
+      { severity: "neutral", title: "CNC Mill MC4", subtitle: "Tool wear detected - schedule replacement", age: "2 hours ago" }
+    ],
+    shift: {
+      current: { label: "06:00 - 14:00", eff: "88.2%", operator: "Team A", prod: "847", target: "960" },
+      previous: { label: "22:00 - 06:00", eff: "95%", operator: "Team C", prod: "912", target: "960" }
+    },
+    quality: {
+      passed: 1207,
+      rejected: 40,
+      rate: "96.8%",
+      defects: [
+        { label: "Surface Defect", value: 18 },
+        { label: "Dimensional", value: 12 },
+        { label: "Material Issue", value: 7 },
+        { label: "Other", value: 3 }
+      ]
+    }
+  };
+
+  
+  var gr = new GlideRecord('x_aenpl_ot_perfo_0_line_oee');
+  //gr.addQuery('u_line', data.dashboard.activeLine);
+  gr.orderByDesc('sys_created_on');
+  gr.query();
+  if (gr.next()) {
+    data.dashboard.kpis[0].value = gr.getValue('overall_oee') + '%';
+    data.dashboard.kpis[1].value = gr.getValue('total_assets_in_error');
+	data.dashboard.kpis[2].value = gr.getValue('average_uptime') + '%';
+    data.dashboard.kpis[3].value = gr.getValue('total_production');
+	data.dashboard.prod_rate = gr.getValue('production_rate');
+	data.dashboard.targ_ach = gr.getValue('target_achievement');
+	data.dashboard.quality_pass = gr.getValue('quality_pass_rate');
+	data.dashboard.reject_rate = gr.getValue('reject_rate');
+	data.dashboard.active_machines = gr.getValue('active_machines');
+	data.dashboard.pending_alerts = gr.getValue('pending_alerts');
+  }
+  
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>kamlesh.k</sys_created_by>
+        <sys_created_on>2026-04-20 16:43:02</sys_created_on>
+        <sys_id>ff99b0feeb50cb50eb98f82000d0cdec</sys_id>
+        <sys_mod_count>13</sys_mod_count>
+        <sys_name>Copy of OT Figma</sys_name>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name>sp_widget_ff99b0feeb50cb50eb98f82000d0cdec</sys_update_name>
+        <sys_updated_by>shikha.kushwaha</sys_updated_by>
+        <sys_updated_on>2026-04-21 11:29:45</sys_updated_on>
+        <template><![CDATA[<div class="ot-shell" ng-click="c.closeMenu()">
+  <div class="ot-top">
+    <div class="ot-filters">
+      <select ng-model="c.state.plant" ng-change="c.refresh()">
+        <option ng-repeat="p in c.data.dashboard.filters.plants" value="{{p.label}}">{{p.label}}</option>
+      </select>
+
+      <select ng-model="c.state.area" ng-change="c.refresh()">
+        <option ng-repeat="a in c.data.dashboard.filters.areas" value="{{a.label}}">{{a.label}}</option>
+      </select>
+
+      <select ng-model="c.state.line" ng-change="c.refresh()">
+        <option ng-repeat="l in c.data.dashboard.filters.lines" value="{{l.label}}">{{l.label}}</option>
+      </select>
+    </div>
+
+    <div class="ot-chips">
+      <button class="ot-chip" ng-repeat="chip in c.data.dashboard.filters.chips" ng-class="{active: chip.active}">
+        {{chip.label}}
+      </button>
+    </div>
+
+    <div class="ot-export-wrap">
+      <button class="ot-export" ng-click="c.toggleMenu('export', $event)">Export Report</button>
+      <div class="ot-menu" ng-if="c.menu === 'export'" ng-click="$event.stopPropagation()">
+        <button ng-repeat="m in c.data.dashboard.menus.exportReport" ng-click="c.menuAction(m.action)">{{m.label}}</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="ot-grid">
+    <div class="ot-left">
+      <div class="ot-heading">
+        <div>
+          <h1>{{c.data.dashboard.title}}</h1>
+          <p>{{c.data.dashboard.subtitle}}</p>
+        </div>
+
+        <div class="ot-tabs">
+          <button ng-class="{active: c.state.view === 'asset'}" ng-click="c.setView('asset')">
+            Asset Monitoring
+          </button>
+          <button ng-class="{active: c.state.view === 'downtime'}" ng-click="c.setView('downtime')">
+            Downtime Analysis
+          </button>
+          <button ng-class="{active: c.state.view === 'oee'}" ng-click="c.setView('oee')">
+            Performance & OEE
+          </button>
+        </div>
+      </div>
+
+      <div class="ot-kpi-row">
+        <div class="ot-kpi" ng-repeat="k in c.data.dashboard.kpis" ng-class="k.severity">
+          <div class="ot-kpi-title">{{k.label}}</div>
+          <div class="ot-kpi-value">{{k.value}}</div>
+          <div class="ot-kpi-trend">{{k.trend}}</div>
+        </div>
+      </div>
+
+      <div class="ot-secondary-row">
+        <div class="ot-mini">
+          <div class="label">PRODUCTION RATE</div>
+          <div class="value">{{c.data.dashboard.prod_rate}}</div>
+          <div class="trend">+8%</div>
+        </div>
+        <div class="ot-mini">
+          <div class="label">TARGET ACHIEVEMENT</div>
+          <div class="value">{{c.data.dashboard.targ_ach}}%</div>
+          <div class="trend">+2.5%</div>
+        </div>
+        <div class="ot-mini">
+          <div class="label">QUALITY PASS RATE</div>
+          <div class="value">{{c.data.dashboard.quality_pass}}%</div>
+          <div class="trend down">-1.2%</div>
+        </div>
+        <div class="ot-mini">
+          <div class="label">REJECT RATE</div>
+          <div class="value">{{c.data.dashboard.reject_rate}}%</div>
+          <div class="trend">+1.2%</div>
+        </div>
+        <div class="ot-mini">
+          <div class="label">ACTIVE MACHINES</div>
+          <div class="value">{{c.data.dashboard.active_machines}}</div>
+          <div class="trend">●</div>
+        </div>
+        <div class="ot-mini">
+          <div class="label">PENDING ALERTS</div>
+          <div class="value">{{c.data.dashboard.pending_alerts}}</div>
+          <div class="trend">●</div>
+        </div>
+      </div>
+
+      <div class="ot-card">
+        <div class="ot-card-head">
+          <h2 ng-if="c.state.view === 'oee'">{{c.data.dashboard.report.oee.title}}</h2>
+          <h2 ng-if="c.state.view === 'downtime'">{{c.data.dashboard.report.downtime.title}}</h2>
+          <h2 ng-if="c.state.view === 'asset'">Asset Monitoring</h2>
+
+          <div class="ot-legend" ng-if="c.state.view === 'oee'">
+            <span><i class="actual"></i>Actual</span>
+            <span><i class="target"></i>Target</span>
+          </div>
+        </div>
+
+        <div class="ot-oee-panel" ng-if="c.state.view === 'oee'">
+          <div class="ot-chart-stats">
+            <div>
+              <small>Total Output</small>
+              <strong>327</strong>
+              <span>units</span>
+            </div>
+            <div>
+              <small>Target</small>
+              <strong>320</strong>
+              <span>units</span>
+            </div>
+            <div>
+              <small>Avg Efficiency</small>
+              <strong>102.2%</strong>
+            </div>
+            <div>
+              <small>Downtime</small>
+              <strong>17</strong>
+              <span>minutes</span>
+            </div>
+          </div>
+
+          <div class="ot-bar-chart">
+            <div class="bar-group" ng-repeat="x in c.data.dashboard.report.oee.labels track by $index"  ng-click="c.barClick($index, x)">
+              <div class="bar actual" ng-style="{'height': c.data.dashboard.report.oee.actual[$index] + '%'}"></div>
+              <div class="bar target" ng-style="{'height': c.data.dashboard.report.oee.target[$index] + '%'}"></div>
+              <span>{{x}}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ot-downtime-panel" ng-if="c.state.view === 'downtime'">
+          <div class="ot-downtime-left">
+            <div class="ot-pareto-row" ng-repeat="r in c.data.dashboard.report.downtime.reasons track by $index">
+              <div class="reason">{{r}}</div>
+              <div class="track">
+                <div class="fill" ng-style="{'width': c.data.dashboard.report.downtime.values[$index] + '%'}"></div>
+              </div>
+              <div class="num">{{c.data.dashboard.report.downtime.values[$index]}}</div>
+            </div>
+          </div>
+
+          <div class="ot-downtime-right">
+            <h3>Machine Impact</h3>
+            <div class="machine-row" ng-repeat="m in c.data.dashboard.report.downtime.machineLoss">
+              <span>{{m.name}}</span>
+              <strong>{{m.value}}m</strong>
+            </div>
+          </div>
+        </div>
+
+        <div ng-if="c.state.view === 'asset'">
+          <div class="ot-asset-view-note">
+            Asset Monitoring view is active.
+          </div>
+        </div>
+      </div>
+
+      <div class="ot-section">Asset Status Grid</div>
+      <div class="ot-assets">
+        <div class="ot-asset" ng-repeat="a in c.data.dashboard.assets" ng-class="a.status">
+          <div class="ot-asset-head">
+            <h3>{{a.name}}</h3>
+            <button class="dot-btn" ng-click="c.toggleMenu('card', $event, a)">⋯</button>
+          </div>
+
+          <div class="ot-asset-body">
+            <div><small>Duration</small><strong>{{a.duration}}</strong></div>
+            <div><small>Qty Produced</small><strong>{{a.produced}}</strong></div>
+            <div><small>NG QTY</small><strong>{{a.ng}}</strong></div>
+            <div><small>Performance Trend</small><strong>{{a.trend}}</strong></div>
+            <div><small>Quality</small><strong>{{a.quality}}</strong></div>
+            <div><small>OEE</small><strong>{{a.oee}}</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ot-right">
+      <div class="ot-side-card">
+        <div class="side-head">
+          <h3>Recent Alerts</h3>
+          <a href="javascript:void(0)">View All</a>
+        </div>
+
+        <div class="alert-row" ng-repeat="al in c.data.dashboard.alerts">
+          <div class="dot" ng-class="al.severity"></div>
+          <div>
+            <strong>{{al.title}}</strong>
+            <p>{{al.subtitle}}</p>
+            <span>{{al.age}}</span>
+          </div>
+          <button class="ack">Acknowledge</button>
+        </div>
+      </div>
+
+      <div class="ot-side-card">
+        <h3>Shift Performance</h3>
+
+        <div class="shift-card live">
+          <div class="shift-top">
+            <span>Current Shift</span>
+            <strong>LIVE</strong>
+          </div>
+          <div class="shift-main">
+            <div class="eff">{{c.data.dashboard.shift.current.eff}}</div>
+            <div class="meta">
+              <div>{{c.data.dashboard.shift.current.label}}</div>
+              <div>{{c.data.dashboard.shift.current.operator}}</div>
+            </div>
+          </div>
+          <div class="shift-foot">{{c.data.dashboard.shift.current.prod}} / {{c.data.dashboard.shift.current.target}}</div>
+        </div>
+
+        <div class="shift-card">
+          <div class="shift-top">
+            <span>Previous Shift</span>
+            <strong>95%</strong>
+          </div>
+          <div class="shift-main">
+            <div class="eff">95%</div>
+            <div class="meta">
+              <div>{{c.data.dashboard.shift.previous.label}}</div>
+              <div>{{c.data.dashboard.shift.previous.operator}}</div>
+            </div>
+          </div>
+          <div class="shift-foot">{{c.data.dashboard.shift.previous.prod}} / {{c.data.dashboard.shift.previous.target}}</div>
+        </div>
+      </div>
+
+      <div class="ot-side-card">
+        <h3>Quality Metrics</h3>
+        <div class="quality-top">
+          <div><span>Passed</span><strong>{{c.data.dashboard.quality.passed}}</strong></div>
+          <div><span>Rejected</span><strong>{{c.data.dashboard.quality.rejected}}</strong></div>
+          <div><span>Pass Rate</span><strong>{{c.data.dashboard.quality.rate}}</strong></div>
+        </div>
+
+        <div class="defect-row" ng-repeat="d in c.data.dashboard.quality.defects">
+          <span>{{d.label}}</span>
+          <div class="track">
+            <div class="fill" ng-style="{'width': (d.value * 4) + '%'}"></div>
+          </div>
+          <strong>{{d.value}}</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ot-menu floating" ng-if="c.menu === 'card'" ng-click="$event.stopPropagation()">
+    <button ng-repeat="m in c.data.dashboard.menus.cardMenu" ng-click="c.menuAction(m.action)">{{m.label}}</button>
+  </div>
+</div>]]></template>
+    </sp_widget>
+</record_update>

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sysevent_email_action">
+    <sysevent_email_action action="INSERT_OR_UPDATE">
+        <action_insert>true</action_insert>
+        <action_update>true</action_update>
+        <active>true</active>
+        <advanced_condition/>
+        <affected_field_on_event/>
+        <category display_value="Uncategorized" name="Uncategorized">c97d83137f4432005f58108c3ffa917a</category>
+        <collection>x_aenpl_ot_perfo_0_cbm</collection>
+        <condition table="x_aenpl_ot_perfo_0_cbm">actual_valueGT_OR_EQUALS_FIELDwarning_max_val^EQ<item endquery="false" field="actual_value" goto="false" newquery="false" operator="GT_OR_EQUALS_FIELD" or="false" value="warning_max_val"/>
+            <item endquery="true" field="" goto="false" newquery="false" operator="=" or="false" value=""/>
+        </condition>
+        <content_type>text/html</content_type>
+        <default_digest>false</default_digest>
+        <default_interval/>
+        <description/>
+        <digest_from/>
+        <digest_html/>
+        <digest_reply_to/>
+        <digest_separator_html><![CDATA[<p>&nbsp;</p>
+<hr>
+<p>&nbsp;</p>]]></digest_separator_html>
+        <digest_separator_text><![CDATA[\n--------------------------------------------------------------------------------\n]]></digest_separator_text>
+        <digest_subject/>
+        <digest_template/>
+        <digest_text/>
+        <digest_type>single</digest_type>
+        <digestable>false</digestable>
+        <enable_dynamic_translation>false</enable_dynamic_translation>
+        <event_name>activate.life.cycle.migration</event_name>
+        <event_parm_1>false</event_parm_1>
+        <event_parm_2>false</event_parm_2>
+        <exclude_delegates>false</exclude_delegates>
+        <force_delivery>false</force_delivery>
+        <from/>
+        <generation_type>engine</generation_type>
+        <importance/>
+        <include_attachments>false</include_attachments>
+        <item>event.parm1</item>
+        <item_table/>
+        <mandatory>false</mandatory>
+        <message/>
+        <message_html><![CDATA[<p><span style="font-size: 12pt;">Hi Team,</span></p>
+<p><span style="font-size: 12pt;"><strong>Important: Immediate Action Required &ndash; CBM Threshold Level 2 Breach Detected</strong></span></p>
+<p><span style="font-size: 12pt;">The device "${machine_name}" has reached or exceeded its predefined threshold limit.</span></p>
+<h3><span style="font-size: 12pt;">]]>🔍<![CDATA[ Details:</span></h3>
+<ul style="list-style-position: inside;">
+<li><span style="font-size: 12pt;">Machine Name: <strong>${machine_name}</strong></span></li>
+<li><span style="font-size: 12pt;">Machine Parameter:<strong> ${machine_parameter}</strong></span></li>
+<li><span style="font-size: 12pt;">Actual Value:<strong> ${actual_value}</strong></span></li>
+<li><span style="font-size: 12pt;">Minimum Value: <strong>${min_val}</strong></span></li>
+<li><span style="font-size: 12pt;">Maximum Value: <strong>${max_val}</strong></span></li>
+<li><span style="font-size: 12pt;">Green Min Value:<strong> ${green_min_val}</strong></span></li>
+<li><span style="font-size: 12pt;">Green Max Value:<strong> ${green_max_val}</strong></span></li>
+<li><span style="font-size: 12pt;">Warning Max Value: <strong>${warning_max_val}</strong></span></li>
+<li><span style="font-size: 12pt;">Warning Min Value:<strong> ${warning_min_val}</strong></span></li>
+<li><span style="font-size: 12pt;">Active Work Order: <strong>${active_work_order}</strong></span></li>
+</ul>
+<h3><span style="font-size: 12pt;">]]>🔗<![CDATA[ More Information:</span></h3>
+<p><span style="font-size: 12pt;">Please review additional details at the link below:</span><br><span style="font-size: 12pt;"><a title="Click Here" href="https://otsmmahindraautogenaipov.service-now.com/now/mfg/record/x_aenpl_ot_perfo_0_cbm/${sys_id}">https://otsmmahindraautogenaipov.service-now.com/now/mfg/record/x_aenpl_ot_perfo_0_cbm/${sys_id}</a></span></p>
+<p>&nbsp;</p>
+<p><span style="font-size: 12pt;">Kindly review the current logs and take the necessary corrective action at the earliest.</span></p>
+<p>&nbsp;</p>
+<p><span style="font-size: 12pt;">Regards,</span><br><span style="font-size: 12pt;">ServiceNow Team</span></p>
+<p>&nbsp;</p>
+<hr>
+<p><span style="font-size: 12pt;"><em>This is a system-generated email. Please do not reply to this message.</em></span></p>]]></message_html>
+        <message_list/>
+        <message_text/>
+        <name>Threshold Breach at Warning Max</name>
+        <omit_watermark>false</omit_watermark>
+        <order>100</order>
+        <push_message_only>false</push_message_only>
+        <recipient_fields>escalation_2</recipient_fields>
+        <recipient_groups/>
+        <recipient_users/>
+        <reply_to/>
+        <send_self>true</send_self>
+        <sms_alternate/>
+        <style/>
+        <subject>CBM : Action Required Threshold Breach</subject>
+        <subscribable>false</subscribable>
+        <sys_class_name>sysevent_email_action</sys_class_name>
+        <sys_created_by>kunal.kumar</sys_created_by>
+        <sys_created_on>2026-04-17 05:35:58</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>e6a30f253bd08bd0d324867e53e45a03</sys_id>
+        <sys_mod_count>19</sys_mod_count>
+        <sys_name>Threshold Breach at Warning Max</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name>sysevent_email_action_e6a30f253bd08bd0d324867e53e45a03</sys_update_name>
+        <sys_updated_by>kunal.kumar</sys_updated_by>
+        <sys_updated_on>2026-04-30 07:47:42</sys_updated_on>
+        <sys_version>2</sys_version>
+        <template display_value="Mahindra treshold breach notification">a1c493a93b948bd0d324867e53e45a1d</template>
+        <type>email</type>
+        <weight>0</weight>
+    </sysevent_email_action>
+</record_update>

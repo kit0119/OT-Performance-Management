@@ -1,0 +1,584 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($scope) {
+    var c = this;
+
+    c.allRecords = angular.copy(c.data.records || []);
+    c.filteredRecords = angular.copy(c.data.filteredRecords || []);
+    c.summary = angular.copy(c.data.summary || {});
+    c.filters = {
+        date: new Date(),
+        shopName: '',
+        shift: '',
+        lineName: '',
+        source: ''
+    };
+
+    // Pagination state
+    c.currentPage = 1;
+    c.pageSize = 10;
+    c.pageSizeOptions = [10, 25, 50, 100];
+    c.pagedRecords = [];
+    c.totalPages = 1;
+    c.pageStart = 0;
+    c.pageEnd = 0;
+
+    function toDateStr(d) {
+        if (!d) return '';
+        if (typeof d === 'string') return d.substring(0, 10);
+        var yyyy = d.getFullYear();
+        var mm = ('0' + (d.getMonth() + 1)).slice(-2);
+        var dd = ('0' + d.getDate()).slice(-2);
+        return yyyy + '-' + mm + '-' + dd;
+    }
+
+    c.onSourceChange = function() {
+        if (c.filters.source === 'Oracle') {
+            c.filters.lineName = '';
+        }
+    };
+
+    c.applyFilters = function() {
+        var formattedDate = toDateStr(c.filters.date);
+
+        // Fetch fresh data from server for the selected date
+        c.server.get({
+            selectedDate: formattedDate
+        }).then(function(r) {
+            c.allRecords = r.data.records || [];
+
+            // Apply remaining client filters (Shop, Shift, Line, etc.)
+            c.filteredRecords = c.allRecords.filter(function(rec) {
+                if (rec.source !== 'Oracle' && rec.rowInsertTime.indexOf('00:00:00') !== -1) return false;
+                if (c.filters.shopName && rec.shopName !== c.filters.shopName) return false;
+                if (c.filters.shift && rec.shift !== c.filters.shift) return false;
+                if (c.filters.source && rec.source !== c.filters.source) return false;
+
+                if (c.filters.source !== 'Oracle') {
+                    if (c.filters.lineName && rec.lineName !== c.filters.lineName) return false;
+                }
+                return true;
+            });
+
+            c.currentPage = 1;
+            c.updateSummary();
+            c.updatePagination();
+            c.renderChart();
+        });
+    };
+
+    c.resetFilters = function() {
+        c.filters = {
+            date: new Date(),
+            shopName: '',
+            shift: '',
+            lineName: '',
+            source: ''
+        };
+        c.applyFilters();
+    };
+
+    c.updateSummary = function() {
+        if (c.filteredRecords.length) {
+            var last = c.filteredRecords[0];
+            c.summary = {
+                shiftTarget: last.shiftTarget,
+                cumulativeTarget: last.cumulativeTarget,
+                gapKPH: last.gapKPH,
+                qualityOK: last.qualityOK,
+                qualityTotal: last.qualityTotal
+            };
+        } else {
+            c.summary = {
+                shiftTarget: 0,
+                cumulativeTarget: 0,
+                gapKPH: 0,
+                qualityOK: 0,
+                qualityTotal: 0
+            };
+        }
+    };
+
+    c.updatePagination = function() {
+        var total = c.filteredRecords.length;
+        c.totalPages = Math.max(1, Math.ceil(total / c.pageSize));
+
+        if (c.currentPage > c.totalPages) c.currentPage = c.totalPages;
+        if (c.currentPage < 1) c.currentPage = 1;
+
+        var startIndex = (c.currentPage - 1) * c.pageSize;
+        var endIndex = Math.min(startIndex + c.pageSize, total);
+
+        c.pagedRecords = c.filteredRecords.slice(startIndex, endIndex);
+        c.pageStart = total ? startIndex + 1 : 0;
+        c.pageEnd = endIndex;
+    };
+
+    c.goToPage = function(pageNum) {
+        if (pageNum < 1 || pageNum > c.totalPages) return;
+        c.currentPage = pageNum;
+        c.updatePagination();
+    };
+
+    c.onPageSizeChange = function() {
+        c.currentPage = 1;
+        c.updatePagination();
+    };
+
+    c.renderChart = function() {
+        if (typeof Chart === 'undefined') return;
+
+        var canvas = document.getElementById('otChart');
+        if (!canvas) return;
+
+        var ctx = canvas.getContext('2d');
+        if (c.chart) c.chart.destroy();
+
+        var labels = c.filteredRecords.map(function(r) {
+            var parts = r.rowInsertTime.split(' ');
+            return parts.length > 1 ? parts[1] : r.rowInsertTime;
+        }).reverse();
+
+        var shiftTarget = c.filteredRecords.map(function(r) {
+            return r.shiftTarget;
+        }).reverse();
+        var cumulativeTarget = c.filteredRecords.map(function(r) {
+            return r.cumulativeTarget;
+        }).reverse();
+        var qualityTotal = c.filteredRecords.map(function(r) {
+            return r.qualityTotal;
+        }).reverse();
+
+        c.chart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                        label: 'Shift Target',
+                        data: shiftTarget,
+                        borderColor: '#1f77b4',
+                        backgroundColor: 'transparent',
+                        tension: 0.3
+                    },
+                    {
+                        label: 'Cumulative Target',
+                        data: cumulativeTarget,
+                        borderColor: '#ff7f0e',
+                        backgroundColor: 'transparent',
+                        tension: 0.3
+                    },
+                    {
+                        label: 'Actual Production',
+                        data: qualityTotal,
+                        borderColor: '#2ca02c',
+                        backgroundColor: 'transparent',
+                        tension: 0.3
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top'
+                    }
+                },
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Time'
+                        }
+                    },
+                    y: {
+                        title: {
+                            display: true,
+                            text: 'Value'
+                        }
+                    }
+                }
+            }
+        });
+    };
+
+    setTimeout(function() {
+        c.applyFilters();
+    }, 100);
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.ot-dashboard .filter-row label {&#13;
+  font-weight: 600;&#13;
+  margin-bottom: 4px;&#13;
+}&#13;
+.ot-dashboard .filter-actions {&#13;
+  padding-top: 25px;&#13;
+}&#13;
+.ot-dashboard .kpi-row {&#13;
+  margin-top: 15px;&#13;
+  margin-bottom: 15px;&#13;
+}&#13;
+.ot-dashboard .kpi-box {&#13;
+  background: #f9fafc;&#13;
+  border: 1px solid #dde3ea;&#13;
+  border-radius: 8px;&#13;
+  padding: 12px;&#13;
+  text-align: center;&#13;
+  min-height: 80px;&#13;
+}&#13;
+.ot-dashboard .kpi-label {&#13;
+  font-size: 12px;&#13;
+  color: #666;&#13;
+  margin-bottom: 6px;&#13;
+}&#13;
+.ot-dashboard .kpi-value {&#13;
+  font-size: 22px;&#13;
+  font-weight: 700;&#13;
+  color: #1f2937;&#13;
+}&#13;
+.ot-dashboard .table-wrap {&#13;
+  margin-top: 18px;&#13;
+}&#13;
+.ot-dashboard .chart-box {&#13;
+  margin-top: 22px;&#13;
+  height: 340px;&#13;
+  background: #fff;&#13;
+  border: 1px solid #dde3ea;&#13;
+  border-radius: 8px;&#13;
+  padding: 12px;&#13;
+}&#13;
+&#13;
+.ot-dashboard .pagination-bar {&#13;
+  display: flex;&#13;
+  justify-content: space-between;&#13;
+  align-items: center;&#13;
+  flex-wrap: wrap;&#13;
+  margin-top: 10px;&#13;
+  padding: 8px 4px;&#13;
+}&#13;
+.ot-dashboard .pagination-info {&#13;
+  font-size: 13px;&#13;
+  color: #666;&#13;
+}&#13;
+.ot-dashboard .pagination-controls {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  gap: 6px;&#13;
+}&#13;
+.ot-dashboard .pagination-page-label {&#13;
+  font-size: 13px;&#13;
+  color: #333;&#13;
+  margin: 0 6px;&#13;
+  white-space: nowrap;&#13;
+}&#13;
+.ot-dashboard .page-size-select {&#13;
+  width: auto;&#13;
+  display: inline-block;&#13;
+  margin-left: 10px;&#13;
+  height: 30px;&#13;
+  padding: 2px 6px;&#13;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id/>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>production</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+    data.records = [];
+    data.filteredRecords = [];
+    data.summary = {};
+    data.shopOptions = [];
+    data.shiftOptions = [];
+    data.lineOptions = [];
+    data.sourceOptions = [];
+
+    data.filters = {
+        date: "",
+        shopName: "",
+        shift: "",
+        lineName: "",
+        source: ""
+    };
+
+	var lineNameMap = {
+        'LOOP1': 'LOOP 1',
+        'LOOP2': 'LOOP 2',
+        'GHL': 'LINE 1',
+        'GBL': 'LINE 2',
+        'DBL': 'LINE 3',
+        'MMHL': 'LINE 4',
+        'DHL': 'LINE 5'
+    }; //this line added by Kunal
+
+    var records = [];
+    var selectedDate = (input && input.selectedDate) ? input.selectedDate : '';
+
+    var gr = new GlideRecord('x_aenpl_ot_perfo_0_ot_productions');
+
+    if (selectedDate) {
+        gr.addQuery('rowinserttime', 'STARTSWITH', selectedDate);
+    }
+    gr.orderByDesc('rowinserttime');
+    gr.setLimit(2000);
+    gr.query();
+
+    while (gr.next()) {
+		var rawLineName = gr.getValue('linename') || '';  //this line added
+        records.push({
+            shopName: gr.getValue('shopname') || '',
+            shift: gr.getDisplayValue('shift') || '',
+            lineName: gr.getValue('linename') || '',
+			displayLineName: lineNameMap[rawLineName] || rawLineName,  //this line added
+            source: gr.getValue('source') || '',
+            rowInsertTime: gr.getDisplayValue('rowinserttime') || '',
+            shiftTarget: parseInt(gr.getValue('shifttarget'), 10) || 0,
+            cumulativeTarget: parseInt(gr.getValue('cumulativetarget'), 10) || 0,
+            gapKPH: parseFloat(gr.getValue('jph')) || 0,
+            qualityOK: parseInt(gr.getValue('qualityok'), 10) || 0,
+            qualityTotal: parseInt(gr.getValue('qualitytotal'), 10) || 0
+        });
+    }
+
+    data.records = records;
+
+    // data.filteredRecords = records.filter(function (r) {
+    // 	return r.rowInsertTime.indexOf('00:00:00') === -1;
+    // });
+
+    data.filteredRecords = records.filter(function(r) {
+        if (r.source !== 'Oracle' && r.rowInsertTime.indexOf('00:00:00') !== -1) {
+            return false;
+        }
+        return true;
+    });
+
+    function getDistinctValues(field, isChoiceField) {
+        var ga = new GlideAggregate('x_aenpl_ot_perfo_0_ot_productions');
+        ga.groupBy(field);
+        ga.query();
+
+        var out = [];
+        while (ga.next()) {
+            var v = isChoiceField ? ga.getDisplayValue(field) : ga.getValue(field);
+            if (v) out.push(v);
+        }
+        return out;
+    }
+
+    data.shopOptions = getDistinctValues('shopname', false);
+    data.shiftOptions = getDistinctValues('shift', true);
+    data.lineOptions = getDistinctValues('linename', false);
+    data.sourceOptions = getDistinctValues('source', true);
+
+    data.summary = {
+        shiftTarget: data.filteredRecords.length ? data.filteredRecords[0].shiftTarget : 0,
+        cumulativeTarget: data.filteredRecords.length ? data.filteredRecords[0].cumulativeTarget : 0,
+        gapKPH: data.filteredRecords.length ? data.filteredRecords[0].gapKPH : 0,
+        qualityOK: data.filteredRecords.length ? data.filteredRecords[0].qualityOK : 0,
+        qualityTotal: data.filteredRecords.length ? data.filteredRecords[0].qualityTotal : 0
+    };
+
+
+    // var lineNameMap = {
+    //     'LOOP1': 'LOOP 1',
+    //     'LOOP2': 'LOOP 2',
+    //     'GHL': 'LINE 1',
+    //     'GBL': 'LINE 2',
+    //     'DBL': 'LINE 3',
+    //     'MMHL': 'LINE 4',
+    //     'DHL': 'LINE 5'
+    // };moved abovvew 
+
+    // 2. Fetch distinct line values from backend
+    var rawLines = getDistinctValues('linename', false); // returns ['LOOP1', 'GHL', ...]
+
+    // 3. Map values for display in dropdown
+    data.lineOptions = rawLines.map(function(line) {
+        return {
+            value: line, // Backend value used for filtering
+            label: lineNameMap[line] || line // Display label in dropdown
+        };
+    });
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>hiten.d</sys_created_by>
+        <sys_created_on>2026-07-28 12:31:11</sys_created_on>
+        <sys_id>f22575ea3bd6cf108ff7ceb643e45a58</sys_id>
+        <sys_mod_count>20</sys_mod_count>
+        <sys_name>production</sys_name>
+        <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
+        <sys_update_name>sp_widget_f22575ea3bd6cf108ff7ceb643e45a58</sys_update_name>
+        <sys_updated_by>Kunal.K</sys_updated_by>
+        <sys_updated_on>2026-09-18 08:48:39</sys_updated_on>
+        <template><![CDATA[<div class="ot-dashboard">
+  <div class="panel panel-default">
+    <div class="panel-heading">
+      <strong>MHEL_OLE Production Dashboard</strong>
+    </div>
+    <div class="panel-body">
+      <div class="row filter-row">
+        <div class="col-md-2">
+          <label>Date</label>
+          <input type="date" class="form-control" ng-model="c.filters.date">
+        </div>
+        <!--<div class="col-md-2">
+          <label>Source</label>
+          <select class="form-control" ng-model="c.filters.source"
+                  ng-change="c.onSourceChange()"
+                  ng-options="x for x in c.data.sourceOptions">
+            <option value="">All</option>
+          </select>
+        </div>-->
+        <div class="col-md-2">
+          <label>Shop Name</label>
+          <select class="form-control" ng-model="c.filters.shopName"
+                  ng-options="x for x in c.data.shopOptions">
+            <option value="">All</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <label>Shift</label>
+          <select class="form-control" ng-model="c.filters.shift"
+                  ng-options="x for x in c.data.shiftOptions">
+            <option value="">All</option>
+          </select>
+        </div>
+        <div class="col-md-2" ng-if="c.filters.source !== 'Oracle'">
+          <label>Line Name</label>
+          <select class="form-control" ng-model="c.filters.lineName"
+                  ng-options="opt.value as opt.label for opt in c.data.lineOptions">
+                  <!--ng-options="x for x in c.data.lineOptions"> -->
+            
+            <option value="">All</option>
+          </select>
+        </div>
+        <div class="col-md-2 filter-actions">
+          <label>&nbsp;</label>
+          <div>
+            <button class="btn btn-primary" ng-click="c.applyFilters()">Apply</button>
+            <button class="btn btn-default" ng-click="c.resetFilters()">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row kpi-row">
+        <div class="col-md-2">
+          <div class="kpi-box">
+            <div class="kpi-label">Shift Target</div>
+            <div class="kpi-value">{{c.summary.shiftTarget}}</div>
+          </div>
+        </div>
+        <div class="col-md-2">
+          <div class="kpi-box">
+            <div class="kpi-label">Cumulative Target</div>
+            <div class="kpi-value">{{c.summary.cumulativeTarget}}</div>
+          </div>
+        </div>
+        <div class="col-md-2">
+          <div class="kpi-box">
+            <div class="kpi-label">JPH</div>
+            <div class="kpi-value">{{c.summary.gapKPH}}</div>
+          </div>
+        </div>
+       <!-- <div class="col-md-2">
+          <div class="kpi-box">
+            <div class="kpi-label">Quality OK</div>
+            <div class="kpi-value">{{c.summary.qualityOK}}</div>
+          </div>
+        </div>-->
+        <div class="col-md-2">
+          <div class="kpi-box">
+            <div class="kpi-label">Actual Production</div>
+            <div class="kpi-value">{{c.summary.qualityTotal}}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-responsive table-wrap">
+        <table class="table table-striped table-hover">
+          <thead>
+            <tr>
+              <th>Row Insert Time</th>
+              <th>Shop Name</th>
+              <th>Shift</th>
+              <th>Line Name</th>
+              <th>Shift Target</th>
+              <th>Cumulative Target</th>
+              <th>JPH</th>
+              <!--<th>Quality OK</th>-->
+              <th>Actual Production</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="r in c.pagedRecords">
+              <td>{{r.rowInsertTime}}</td>
+              <td>{{r.shopName}}</td>
+              <td>{{r.shift}}</td>
+              <!--<td>{{r.lineName}}</td>-->
+              <td>{{r.displayLineName}}</td>
+              <td>{{r.shiftTarget}}</td>
+              <td>{{r.cumulativeTarget}}</td>
+              <td>{{r.gapKPH}}</td>
+              <!--<td>{{r.qualityOK}}</td>-->
+              <td>{{r.qualityTotal}}</td>
+            </tr>
+            <tr ng-if="!c.pagedRecords.length">
+              <td colspan="9" class="text-center text-muted">No records found</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="pagination-bar" ng-if="c.filteredRecords.length">
+          <div class="pagination-info">
+            Showing {{c.pageStart}}–{{c.pageEnd}} of {{c.filteredRecords.length}}
+          </div>
+          <div class="pagination-controls">
+            <button class="btn btn-default btn-sm"
+                    ng-disabled="c.currentPage === 1"
+                    ng-click="c.goToPage(1)">&laquo;</button>
+            <button class="btn btn-default btn-sm"
+                    ng-disabled="c.currentPage === 1"
+                    ng-click="c.goToPage(c.currentPage - 1)">&lsaquo;</button>
+
+            <span class="pagination-page-label">
+              Page {{c.currentPage}} of {{c.totalPages}}
+            </span>
+
+            <button class="btn btn-default btn-sm"
+                    ng-disabled="c.currentPage === c.totalPages"
+                    ng-click="c.goToPage(c.currentPage + 1)">&rsaquo;</button>
+            <button class="btn btn-default btn-sm"
+                    ng-disabled="c.currentPage === c.totalPages"
+                    ng-click="c.goToPage(c.totalPages)">&raquo;</button>
+
+            <select class="form-control input-sm page-size-select"
+                    ng-model="c.pageSize"
+                    ng-change="c.onPageSizeChange()"
+                    ng-options="s for s in c.pageSizeOptions">
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-box">
+        <canvas id="otChart"></canvas>
+      </div>
+    </div>
+  </div>
+</div>]]></template>
+    </sp_widget>
+</record_update>
