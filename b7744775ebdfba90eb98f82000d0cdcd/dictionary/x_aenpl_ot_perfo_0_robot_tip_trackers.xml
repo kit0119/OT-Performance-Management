@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element audit="true" db_object_id="a2a21327eb544790eb98f82000d0cde0" label="Robot Tip Trackers" max_length="40" name="x_aenpl_ot_perfo_0_robot_tip_trackers" type="collection">
+        <element label="Red Min" max_length="20" name="red_min" type="decimal"/>
+        <element label="Unique Identifier" max_length="40" name="unique_identifier" type="string"/>
+        <element label="Threshold Count" max_length="20" name="threshold_count" type="decimal"/>
+        <element label="ID" max_length="32" name="id" reference="cmdb_ci_oe" type="reference"/>
+        <element audit="true" label="Actual Value" max_length="20" name="actual_value" type="decimal"/>
+        <element label="Yellow Max" max_length="20" name="yellow_max" type="decimal"/>
+        <element label="Status" max_length="40" name="status" type="user_image"/>
+        <element choice="1" label="Station Name" max_length="40" name="station_name" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="UB30" value="UB30"/>
+                <element inactive_on_update="false" label="UB60" value="UB60"/>
+                <element inactive_on_update="false" label="UB20" value="UB20"/>
+                <element inactive_on_update="false" label="UB40" value="UB40"/>
+                <element inactive_on_update="false" label="UB50" value="UB50"/>
+            </choice>
+        </element>
+        <element label="Gap" max_length="15" name="gap" type="decimal"/>
+        <element label="Green Min" max_length="20" name="green_min" type="decimal"/>
+        <element label="Yellow Min" max_length="20" name="yellow_min" type="decimal"/>
+        <element label="Green Max" max_length="20" name="green_max" type="decimal"/>
+        <element attributes="edge_encryption_enabled=true" label="Test Timestamp" max_length="40" name="test_timestamp" type="glide_date_time"/>
+        <element label="Gun Name" max_length="40" name="gun_name" type="string"/>
+        <element label="Line Name" max_length="40" name="line_name" type="string"/>
+        <element label="Active Work Order" max_length="40" name="active_work_order" type="boolean"/>
+        <element label="Robot Name" max_length="40" name="robot_name" type="string"/>
+        <element label="Previous Tip Life" max_length="20" name="previous_tip_life" type="decimal"/>
+        <element audit="true" label="Recent Refresh" max_length="40" name="recent_refresh" type="glide_date_time"/>
+        <element label="Tip Changed" max_length="40" name="tip_changed" type="glide_date_time"/>
+        <element label="Previous Tip Consumed" max_length="15" name="previous_tip_consumed" type="percent_complete"/>
+        <index name="index">
+            <element name="id"/>
+        </index>
+    </element>
+</database>

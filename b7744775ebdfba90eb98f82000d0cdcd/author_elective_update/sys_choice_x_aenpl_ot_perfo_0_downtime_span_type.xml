@@ -6,7 +6,6 @@
             <sys_class_name>sys_choice_set</sys_class_name>
             <sys_created_by>Kunal.K</sys_created_by>
             <sys_created_on>2026-02-27 07:21:53</sys_created_on>
-            <sys_id>34860bb5ebdfba90eb98f82000d0cd2a</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_name>span_type</sys_name>
             <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
@@ -30,7 +29,6 @@
             <sys_created_on>2026-02-27 07:21:53</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
-            <sys_id>d6764bf9ebdfba90eb98f82000d0cde9</sys_id>
             <sys_mod_count>2</sys_mod_count>
             <sys_updated_by>Kunal.K</sys_updated_by>
             <sys_updated_on>2026-02-27 11:05:10</sys_updated_on>
@@ -50,7 +48,6 @@
             <sys_created_on>2026-02-27 11:05:10</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
-            <sys_id>6799bf392b57b2d0f391fc58f291bff7</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_updated_by>Kunal.K</sys_updated_by>
             <sys_updated_on>2026-02-27 11:05:10</sys_updated_on>
@@ -70,7 +67,6 @@
             <sys_created_on>2026-02-27 07:22:02</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
-            <sys_id>fc868bf9ebdfba90eb98f82000d0cd68</sys_id>
             <sys_mod_count>2</sys_mod_count>
             <sys_updated_by>Kunal.K</sys_updated_by>
             <sys_updated_on>2026-02-27 11:05:10</sys_updated_on>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element audit="true" db_object_id="bdd0b7542bca47508984f395f291bfd5" label="OT Productions" max_length="40" name="x_aenpl_ot_perfo_0_ot_productions" type="collection">
+        <element choice="1" label="Shift" max_length="40" name="shift" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="C" value="3"/>
+                <element inactive_on_update="false" label="B" value="2"/>
+                <element inactive_on_update="false" label="A" value="1"/>
+            </choice>
+        </element>
+        <element label="ShopName" max_length="40" name="shopname" type="string"/>
+        <element label="LineName" max_length="40" name="linename" type="string"/>
+        <element label="QualityTotal" max_length="20" name="qualitytotal" type="decimal"/>
+        <element label="Gap" max_length="40" name="gap" type="string"/>
+        <element label="RowInserttime" max_length="40" name="rowinserttime" type="glide_date_time"/>
+        <element label="JPH" max_length="20" name="jph" type="decimal"/>
+        <element label="CumulativeTarget" max_length="20" name="cumulativetarget" type="decimal"/>
+        <element label="ShiftTarget" max_length="20" name="shifttarget" type="decimal"/>
+        <element choice="1" label="Source" max_length="40" name="source" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="SQL Server" value="SQL Server"/>
+                <element inactive_on_update="false" label="Oracle" value="Oracle"/>
+            </choice>
+        </element>
+        <element label="QualityOK" max_length="20" name="qualityok" type="decimal"/>
+        <element label="TackTime" max_length="20" name="tacktime" type="decimal"/>
+    </element>
+</database>

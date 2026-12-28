@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="6a231693eb1c4390eb98f82000d0cd2f" label="OT OEE Drill Down" max_length="40" name="x_aenpl_ot_perfo_0_ot_oee_drill_down" type="collection">
+        <element label="QUALITY_ANDON" max_length="40" name="quality_andon" type="string"/>
+        <element label="SHUTDOWN_LOSS" max_length="40" name="shutdown_loss" type="string"/>
+        <element label="MAINTENANCE_ANDON" max_length="40" name="maintenance_andon" type="string"/>
+        <element label="STARTUP_LOSS" max_length="40" name="startup_loss" type="string"/>
+        <element label="Takt Time" max_length="40" name="takt_time" type="string"/>
+        <element label="Row ID" max_length="40" name="row_id" type="string"/>
+        <element label="MANAGEMENT_LOSS" max_length="40" name="management_loss" type="string"/>
+        <element label="Operating Time" max_length="40" name="operating_time" type="string"/>
+        <element label="Actual Production" max_length="40" name="actual_production" type="string"/>
+        <element label="REWORK_LOSS" max_length="40" name="rework_loss" type="string"/>
+        <element label="BREAKDOWN_LOSS" max_length="40" name="breakdown_loss" type="string"/>
+        <element label="OPERATING_LOSS" max_length="40" name="operating_loss" type="string"/>
+        <element label="Total Loss" max_length="40" name="total_loss" type="string"/>
+        <element label="TOOL_CHANGE_LOSSTOOL_CHANGE_LOSS" max_length="40" name="tool_change_losstool_change_loss" type="string"/>
+        <element label="MATERIAL_DOWNTIME" max_length="40" name="material_downtime" type="string"/>
+        <element label="MINOR_STOPPAGE_LOSS" max_length="40" name="minor_stoppage_loss" type="string"/>
+        <element label="Date" max_length="40" name="date" type="glide_date"/>
+        <element label="PRODUCTION_DOWNTIME" max_length="40" name="production_downtime" type="string"/>
+        <element label="MAINTENANCE_DOWNTIME" max_length="40" name="maintenance_downtime" type="string"/>
+        <element label="MACHINE_CONNECTIVITY_LOSS" max_length="40" name="machine_connectivity_loss" type="string"/>
+        <element label="QUALITY_DOWNTIME" max_length="40" name="quality_downtime" type="string"/>
+        <element label="Machine ID" max_length="40" name="machine_id" type="string"/>
+        <element label="SID" max_length="40" name="sid" type="string"/>
+        <element label="Actual Production 1" max_length="20" name="actual_production_1" type="decimal"/>
+        <element label="SPEED_LOSS" max_length="40" name="speed_loss" type="string"/>
+        <element label="Row Insert time" max_length="40" name="row_insert_time" type="string"/>
+        <element label="SCM_ANDON" max_length="40" name="scm_andon" type="string"/>
+        <element label="Machine Name" max_length="32" name="machine_name" reference="cmdb_ci_hardware" type="reference"/>
+        <element label="Shift" max_length="40" name="shift" type="string"/>
+        <element label="Line ID" max_length="40" name="line_id" type="string"/>
+        <element label="Target  1" max_length="20" name="target_1" type="decimal"/>
+        <element label="Target" max_length="40" name="target" type="string"/>
+        <element label="PRODUCTION_ANDON" max_length="40" name="production_andon" type="string"/>
+        <index name="index">
+            <element name="machine_name"/>
+        </index>
+    </element>
+</database>

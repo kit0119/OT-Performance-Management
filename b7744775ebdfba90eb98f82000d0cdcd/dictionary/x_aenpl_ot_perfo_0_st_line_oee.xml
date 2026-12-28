@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="fd504dbdebdccf10eb98f82000d0cdbc" label="Line OEE" max_length="40" name="x_aenpl_ot_perfo_0_st_line_oee" type="collection">
+        <element label="Overall OEE" max_length="40" name="overall_oee" type="string"/>
+        <element label="Target Achievement" max_length="40" name="target_achievement" type="string"/>
+        <element label="Active Machines" max_length="40" name="active_machines" type="string"/>
+        <element label="Production rate" max_length="40" name="production_rate" type="string"/>
+        <element label="Total Assets in Error" max_length="40" name="total_assets_in_error" type="string"/>
+        <element label="Quality Pass Rate" max_length="40" name="quality_pass_rate" type="string"/>
+        <element label="Site" max_length="32" name="site" reference="cmdb_ci_ot_isa_entity" type="reference"/>
+        <element label="Average Uptime" max_length="40" name="average_uptime" type="string"/>
+        <element label="Reject Rate" max_length="40" name="reject_rate" type="string"/>
+        <element label="Pending Alerts" max_length="40" name="pending_alerts" type="string"/>
+        <element label="Line" max_length="32" name="line" reference="cmdb_ci_ot_isa_entity" type="reference"/>
+        <element label="Total Production" max_length="40" name="total_production" type="string"/>
+        <element label="Sub Assembly Area" max_length="32" name="sub_assembly_area" reference="cmdb_ci_ot_isa_entity" type="reference"/>
+        <index name="index">
+            <element name="line"/>
+        </index>
+        <index name="index2">
+            <element name="site"/>
+        </index>
+        <index name="index3">
+            <element name="sub_assembly_area"/>
+        </index>
+    </element>
+</database>

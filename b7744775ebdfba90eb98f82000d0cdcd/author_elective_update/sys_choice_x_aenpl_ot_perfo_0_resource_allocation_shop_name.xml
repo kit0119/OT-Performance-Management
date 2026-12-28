@@ -6,7 +6,6 @@
             <sys_class_name>sys_choice_set</sys_class_name>
             <sys_created_by>hiten.d</sys_created_by>
             <sys_created_on>2026-07-15 13:39:14</sys_created_on>
-            <sys_id>b148431a3bce03d08ff7ceb643e45aad</sys_id>
             <sys_mod_count>0</sys_mod_count>
             <sys_name>shop_name</sys_name>
             <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
@@ -30,7 +29,6 @@
             <sys_created_on>2026-07-15 13:39:23</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
-            <sys_id>3548431a3bce03d08ff7ceb643e45ab7</sys_id>
             <sys_mod_count>2</sys_mod_count>
             <sys_updated_by>kamlesh.k</sys_updated_by>
             <sys_updated_on>2026-09-15 10:01:36</sys_updated_on>
@@ -50,7 +48,6 @@
             <sys_created_on>2026-07-15 13:39:32</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
-            <sys_id>9858871a3bce03d08ff7ceb643e45a31</sys_id>
             <sys_mod_count>2</sys_mod_count>
             <sys_updated_by>kamlesh.k</sys_updated_by>
             <sys_updated_on>2026-09-15 10:02:08</sys_updated_on>
@@ -70,7 +67,6 @@
             <sys_created_on>2026-07-15 13:39:14</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
-            <sys_id>8b384fd63bce03d08ff7ceb643e45a88</sys_id>
             <sys_mod_count>1</sys_mod_count>
             <sys_updated_by>hiten.d</sys_updated_by>
             <sys_updated_on>2026-07-15 13:39:17</sys_updated_on>
@@ -90,7 +86,6 @@
             <sys_created_on>2026-07-15 13:39:41</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
-            <sys_id>6e58871a3bce03d08ff7ceb643e45af0</sys_id>
             <sys_mod_count>3</sys_mod_count>
             <sys_updated_by>kamlesh.k</sys_updated_by>
             <sys_updated_on>2026-09-15 10:01:59</sys_updated_on>

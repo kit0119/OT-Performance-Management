@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="10e48fb5ebdfba90eb98f82000d0cd31" label="Downtime" max_length="40" name="x_aenpl_ot_perfo_0_downtime" type="collection">
+        <element label="End Time" max_length="40" name="end_time" type="glide_date_time"/>
+        <element label="Start Time" max_length="40" name="start_time" type="glide_date_time"/>
+        <element label="Error Code" max_length="40" name="error_code" type="string"/>
+        <element label="Duration Percentage" max_length="20" name="duration_percentage" read_only="true" type="decimal"/>
+        <element label="Downtime Reason" max_length="200" name="downtime_reason" type="string"/>
+        <element label="Site" max_length="32" name="site" reference="cmdb_ci_ot_isa_entity" reference_qual="parentISEMPTY^EQ" reference_qual_condition="parentISEMPTY^EQ" type="reference"/>
+        <element display="true" label="OT Device" max_length="32" name="asset" reference="cmdb_ot_entity" type="reference"/>
+        <element label="Affected Duration" max_length="40" name="affected_duration" type="glide_duration"/>
+        <element label="Date" max_length="40" name="date" type="glide_date"/>
+        <element choice="1" label="Span Type" max_length="40" name="span_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Idle" sequence="1" value="Idle"/>
+                <element inactive_on_update="false" label="Running" sequence="0" value="Running"/>
+                <element inactive_on_update="false" label="Error" sequence="2" value="Error"/>
+            </choice>
+        </element>
+        <index name="index">
+            <element name="asset"/>
+        </index>
+        <index name="index2">
+            <element name="site"/>
+        </index>
+    </element>
+</database>

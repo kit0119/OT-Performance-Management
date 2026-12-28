@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element audit="true" db_object_id="ec47bd93ebd44390eb98f82000d0cdf3" label="CBM" max_length="40" name="x_aenpl_ot_perfo_0_cbm" type="collection">
+        <element label="Machine Name" max_length="32" name="machine_name" reference="cmdb_ci_oe" type="reference"/>
+        <element label="Green Max Val" max_length="20" name="green_max_val" type="decimal"/>
+        <element label="Min Val" max_length="20" name="min_val" type="decimal"/>
+        <element label="Escalation Group 2" max_length="32" name="escalation_group_2" reference="sys_user_group" type="reference"/>
+        <element label="Denominator" max_length="20" name="denominator" type="decimal"/>
+        <element label="Machine Parameter" max_length="32" name="machine_parameter" reference="cmdb_ci_oe" type="reference"/>
+        <element label="Warning Max Val" max_length="20" name="warning_max_val" type="decimal"/>
+        <element label="Warning Min Val" max_length="20" name="warning_min_val" type="decimal"/>
+        <element label="Escalation Group 1" max_length="32" name="escalation_group_1" reference="sys_user_group" type="reference"/>
+        <element choice="1" label="Category" max_length="40" name="category" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Current" value="Current"/>
+                <element inactive_on_update="false" label="Torque" value="Torque"/>
+                <element inactive_on_update="false" label="Voltage" value="Voltage"/>
+                <element inactive_on_update="false" label="Vibration" value="Vibration"/>
+                <element inactive_on_update="false" label="Pressure" value="Pressure"/>
+                <element inactive_on_update="false" label="Temperature" value="Temperature"/>
+                <element inactive_on_update="false" label="Speed" value="Speed"/>
+            </choice>
+        </element>
+        <element audit="true" label="Actual Value" max_length="20" name="actual_value" type="decimal"/>
+        <element label="Max Val" max_length="20" name="max_val" type="decimal"/>
+        <element choice="1" label="Report Type" max_length="40" name="report_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Thermometer" sequence="300" value="thermometer"/>
+                <element inactive_on_update="false" label="Gauge" sequence="100" value="gauge"/>
+                <element inactive_on_update="false" label="Tachometer" sequence="200" value="big-number"/>
+            </choice>
+        </element>
+        <element label="Green Min Val" max_length="20" name="green_min_val" type="decimal"/>
+        <element label="Active Work Order" max_length="40" name="active_work_order" type="boolean"/>
+        <index name="index">
+            <element name="escalation_group_1"/>
+        </index>
+        <index name="index2">
+            <element name="escalation_group_2"/>
+        </index>
+        <index name="index3">
+            <element name="machine_name"/>
+        </index>
+        <index name="index4">
+            <element name="machine_parameter"/>
+        </index>
+    </element>
+</database>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element audit="true" db_object_id="e3e50e1feb584390eb98f82000d0cd22" label="TBM" max_length="40" name="x_aenpl_ot_perfo_0_tbm" type="collection">
+        <element label="Status" max_length="65536" name="status_color" type="user_image"/>
+        <element label="Part / Tool Description" max_length="32" name="part_tool_description" reference="cmdb_ci_oe" type="reference"/>
+        <element label="Upcoming Maintenance" max_length="40" name="upcoming_maintenance" type="boolean"/>
+        <element audit="true" label="Actual Value" max_length="20" name="actual_value" type="decimal"/>
+        <element label="Call Notification" max_length="40" name="call_notification" type="boolean"/>
+        <element label="Life Per Cycle" max_length="20" name="life_per_cycle" type="decimal"/>
+        <element label="Stop At" max_length="20" name="stop_at" type="decimal"/>
+        <element label="Designated Life" max_length="20" name="designated_life" type="decimal"/>
+        <element label="Whatsapp Notification" max_length="40" name="whatsapp_notification" type="boolean"/>
+        <element label="Active Work Order" max_length="40" name="active_work_order" type="boolean"/>
+        <element label="Warning At" max_length="20" name="warning_at" type="decimal"/>
+        <element label="Escalation Group" max_length="32" name="escalation_group" reference="sys_user_group" type="reference"/>
+        <element choice="1" label="Status" max_length="40" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Faulty" value="Faulty"/>
+                <element inactive_on_update="false" label="Running" value="Running"/>
+                <element inactive_on_update="false" label="Idle" value="Idle"/>
+                <element inactive_on_update="false" label="Disconnected" value="Disconnected"/>
+            </choice>
+        </element>
+        <element label="Remaining Life" max_length="20" name="remaining_life" type="decimal"/>
+        <element label="Machine Name" max_length="32" name="machine_name" reference="cmdb_ci_oe" type="reference"/>
+        <index name="index">
+            <element name="escalation_group"/>
+        </index>
+        <index name="index2">
+            <element name="machine_name"/>
+        </index>
+        <index name="index3">
+            <element name="part_tool_description"/>
+        </index>
+    </element>
+</database>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="ca130ce42bce47508984f395f291bf55" label="OT Oracle Prod" max_length="40" name="x_aenpl_ot_perfo_0_ot_oracle_prod" type="collection">
+        <element label="Prodcount" max_length="20" name="prodcount" type="decimal"/>
+        <element label="JPH" max_length="20" name="jph" type="decimal"/>
+        <element label="Gap" max_length="20" name="gap" type="decimal"/>
+        <element label="Days" max_length="40" name="days" type="glide_date_time"/>
+        <element label="ShopName" max_length="40" name="shopname" type="string"/>
+        <element choice="1" label="Shift" max_length="40" name="shift" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="C" value="3"/>
+                <element inactive_on_update="false" label="B" value="2"/>
+                <element inactive_on_update="false" label="A" value="1"/>
+            </choice>
+        </element>
+        <element label="Target" max_length="20" name="target" type="decimal"/>
+    </element>
+</database>

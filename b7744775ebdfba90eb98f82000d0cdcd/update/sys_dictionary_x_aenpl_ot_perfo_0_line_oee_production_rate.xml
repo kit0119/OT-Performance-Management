@@ -52,7 +52,6 @@
         <sys_class_name>sys_dictionary</sys_class_name>
         <sys_created_by>kamlesh.k</sys_created_by>
         <sys_created_on>2026-04-17 15:41:47</sys_created_on>
-        <sys_id>d26ec9b5eb900350eb98f82000d0cd5b</sys_id>
         <sys_name>Production rate</sys_name>
         <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
         <sys_policy/>

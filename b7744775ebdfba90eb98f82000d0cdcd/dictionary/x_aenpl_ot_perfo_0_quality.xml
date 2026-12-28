@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="e849cbb5eb13fa90eb98f82000d0cd42" label="Quality" max_length="40" name="x_aenpl_ot_perfo_0_quality" type="collection">
+        <element label="Total Parts" max_length="40" name="total_parts" type="string"/>
+        <element label="NG Parts" max_length="40" name="ng_parts" type="string"/>
+        <element label="Date" max_length="40" name="date" type="glide_date"/>
+        <element display="true" label="OT Device" max_length="32" name="asset" reference="cmdb_ot_entity" type="reference"/>
+        <element label="Quality" max_length="20" name="quality" type="decimal"/>
+        <index name="index">
+            <element name="asset"/>
+        </index>
+    </element>
+</database>

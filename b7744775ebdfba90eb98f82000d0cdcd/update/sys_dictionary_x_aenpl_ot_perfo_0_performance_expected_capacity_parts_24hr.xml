@@ -52,7 +52,6 @@
         <sys_class_name>sys_dictionary</sys_class_name>
         <sys_created_by>Kunal.K</sys_created_by>
         <sys_created_on>2026-03-03 12:22:55</sys_created_on>
-        <sys_id>0a61f8df2b17f214f391fc58f291bf26</sys_id>
         <sys_name>Expected Capacity (Parts/24hr)</sys_name>
         <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
         <sys_policy/>

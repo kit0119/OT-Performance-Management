@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="c4eb8fbdeb13fa90eb98f82000d0cdc7" label="Performance" max_length="40" name="x_aenpl_ot_perfo_0_performance" type="collection">
+        <element label="Expected Capacity (Parts/24hr)" max_length="20" name="expected_capacity_parts_24hr" type="decimal"/>
+        <element label="Asset Capacity (Parts/24hr)" max_length="20" name="asset_capacity_parts_24hr" type="decimal"/>
+        <element function_definition="glidefunction:subtract(expected_capacity_parts_24hr,asset_capacity_parts_24hr)" function_field="true" label="Performance" max_length="15" name="rpt_performance" type="decimal"/>
+        <element display="true" label="OT Device" mandatory="true" max_length="32" name="asset" reference="cmdb_ot_entity" type="reference"/>
+        <element label="Performance" max_length="20" name="performance" type="decimal"/>
+        <index name="index">
+            <element name="asset"/>
+        </index>
+    </element>
+</database>

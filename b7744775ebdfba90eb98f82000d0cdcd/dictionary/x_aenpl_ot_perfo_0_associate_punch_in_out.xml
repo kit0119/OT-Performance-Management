@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="2305725a3b0a03d08ff7ceb643e45a3f" label="Associate Punch In/Out" max_length="40" name="x_aenpl_ot_perfo_0_associate_punch_in_out" type="collection">
+        <element label="Person Number" max_length="40" name="person_number" type="integer"/>
+        <element label="Shift" max_length="40" name="shift" type="string"/>
+        <element label="Punch Time" max_length="40" name="punch_time" type="string"/>
+        <element label="Punch Date" max_length="40" name="punch_date" type="string"/>
+        <element label="Clock Number" max_length="40" name="clock_number" type="integer"/>
+        <element label="Shop Name" max_length="40" name="shop_name" type="string"/>
+        <element choice="1" label="Punch Type" max_length="40" name="punch_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="In" value="1"/>
+                <element inactive_on_update="false" label="Out" value="2"/>
+            </choice>
+        </element>
+    </element>
+</database>

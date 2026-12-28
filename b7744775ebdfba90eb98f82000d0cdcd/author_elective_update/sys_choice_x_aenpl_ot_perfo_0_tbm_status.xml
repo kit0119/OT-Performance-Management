@@ -1,80 +1,95 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update>
-    <sys_choice action="INSERT_OR_UPDATE" field="shift_name" table="x_aenpl_ot_perfo_0_resource_allocation" version="3">
+    <sys_choice action="INSERT_OR_UPDATE" field="status" table="x_aenpl_ot_perfo_0_tbm" version="3">
         <sys_choice_set action="INSERT_OR_UPDATE">
-            <element>shift_name</element>
-            <name>x_aenpl_ot_perfo_0_resource_allocation</name>
+            <element>status</element>
+            <name>x_aenpl_ot_perfo_0_tbm</name>
             <sys_class_name>sys_choice_set</sys_class_name>
             <sys_created_by>hiten.d</sys_created_by>
-            <sys_created_on>2026-07-15 13:38:14</sys_created_on>
-            <sys_id>db08c3563bce03d08ff7ceb643e45a89</sys_id>
+            <sys_created_on>2026-05-08 06:33:10</sys_created_on>
             <sys_mod_count>0</sys_mod_count>
-            <sys_name>shift_name</sys_name>
+            <sys_name>status</sys_name>
             <sys_package display_value="OT Performance Management" source="x_aenpl_ot_perfo_0">b7744775ebdfba90eb98f82000d0cdcd</sys_package>
             <sys_policy/>
             <sys_scope display_value="OT Performance Management">b7744775ebdfba90eb98f82000d0cdcd</sys_scope>
-            <sys_update_name>sys_choice_x_aenpl_ot_perfo_0_resource_allocation_shift_name</sys_update_name>
+            <sys_update_name>sys_choice_x_aenpl_ot_perfo_0_tbm_status</sys_update_name>
             <sys_updated_by>hiten.d</sys_updated_by>
-            <sys_updated_on>2026-07-15 13:38:14</sys_updated_on>
+            <sys_updated_on>2026-05-08 06:33:10</sys_updated_on>
         </sys_choice_set>
         <sys_choice action="INSERT_OR_UPDATE">
             <dependent_value/>
-            <element>shift_name</element>
+            <element>status</element>
             <hint/>
             <inactive>false</inactive>
-            <label>Shift-A</label>
+            <label>Disconnected</label>
             <language>en</language>
-            <name>x_aenpl_ot_perfo_0_resource_allocation</name>
+            <name>x_aenpl_ot_perfo_0_tbm</name>
             <sequence/>
             <synonyms/>
             <sys_created_by>hiten.d</sys_created_by>
-            <sys_created_on>2026-07-15 13:38:14</sys_created_on>
+            <sys_created_on>2026-05-08 06:33:10</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
-            <sys_id>bc0847d63bce03d08ff7ceb643e45a1d</sys_id>
             <sys_mod_count>1</sys_mod_count>
             <sys_updated_by>hiten.d</sys_updated_by>
-            <sys_updated_on>2026-07-15 13:38:17</sys_updated_on>
-            <value>Shift-A</value>
+            <sys_updated_on>2026-05-08 06:33:13</sys_updated_on>
+            <value>Disconnected</value>
         </sys_choice>
         <sys_choice action="INSERT_OR_UPDATE">
             <dependent_value/>
-            <element>shift_name</element>
+            <element>status</element>
             <hint/>
             <inactive>false</inactive>
-            <label>Shift-B</label>
+            <label>Faulty</label>
             <language>en</language>
-            <name>x_aenpl_ot_perfo_0_resource_allocation</name>
+            <name>x_aenpl_ot_perfo_0_tbm</name>
             <sequence/>
             <synonyms/>
             <sys_created_by>hiten.d</sys_created_by>
-            <sys_created_on>2026-07-15 13:38:21</sys_created_on>
+            <sys_created_on>2026-05-08 06:34:09</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
-            <sys_id>1308c7d63bce03d08ff7ceb643e45af9</sys_id>
             <sys_mod_count>1</sys_mod_count>
             <sys_updated_by>hiten.d</sys_updated_by>
-            <sys_updated_on>2026-07-15 13:38:25</sys_updated_on>
-            <value>Shift-B</value>
+            <sys_updated_on>2026-05-08 06:34:12</sys_updated_on>
+            <value>Faulty</value>
         </sys_choice>
         <sys_choice action="INSERT_OR_UPDATE">
             <dependent_value/>
-            <element>shift_name</element>
+            <element>status</element>
             <hint/>
             <inactive>false</inactive>
-            <label>Shift-C</label>
+            <label>Idle</label>
             <language>en</language>
-            <name>x_aenpl_ot_perfo_0_resource_allocation</name>
+            <name>x_aenpl_ot_perfo_0_tbm</name>
             <sequence/>
             <synonyms/>
             <sys_created_by>hiten.d</sys_created_by>
-            <sys_created_on>2026-07-15 13:38:30</sys_created_on>
+            <sys_created_on>2026-05-08 06:34:34</sys_created_on>
             <sys_domain>global</sys_domain>
             <sys_domain_path>/</sys_domain_path>
-            <sys_id>81184bd63bce03d08ff7ceb643e45a9c</sys_id>
             <sys_mod_count>1</sys_mod_count>
             <sys_updated_by>hiten.d</sys_updated_by>
-            <sys_updated_on>2026-07-15 13:38:34</sys_updated_on>
-            <value>Shift-C</value>
+            <sys_updated_on>2026-05-08 06:34:37</sys_updated_on>
+            <value>Idle</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>status</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>Running</label>
+            <language>en</language>
+            <name>x_aenpl_ot_perfo_0_tbm</name>
+            <sequence/>
+            <synonyms/>
+            <sys_created_by>hiten.d</sys_created_by>
+            <sys_created_on>2026-05-08 06:34:21</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>1</sys_mod_count>
+            <sys_updated_by>hiten.d</sys_updated_by>
+            <sys_updated_on>2026-05-08 06:34:25</sys_updated_on>
+            <value>Running</value>
         </sys_choice>
     </sys_choice>
 </record_update>

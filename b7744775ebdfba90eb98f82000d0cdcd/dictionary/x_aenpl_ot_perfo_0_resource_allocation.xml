@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="0bbc33102b8e47508984f395f291bf87" label="Resource allocation" max_length="40" name="x_aenpl_ot_perfo_0_resource_allocation" type="collection">
+        <element label="Entry Date" max_length="40" name="entry_date" type="glide_date_time"/>
+        <element label="Expected Associates" max_length="40" name="expected_associates" type="integer"/>
+        <element choice="1" label="Shop Name" max_length="40" name="shop_name" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="D1 Block-  BIW" value="D1 Block- KUV BIW"/>
+                <element inactive_on_update="false" label="S Block - ALM" value="S Block -XUV 700"/>
+                <element inactive_on_update="false" label="J3 Shop" value="J3 Shop"/>
+                <element inactive_on_update="false" label="F Block- ALM PAINT" value="F Block- MHCV PAINT"/>
+            </choice>
+        </element>
+        <element label="Present Associates" max_length="40" name="present_associates" type="integer"/>
+        <element label="Attendance Rate" max_length="15" name="attendance_rate" type="percent_complete"/>
+        <element choice="1" label="Shift Name" max_length="40" name="shift_name" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Shift-B" value="Shift-B"/>
+                <element inactive_on_update="false" label="Shift-C" value="Shift-C"/>
+                <element inactive_on_update="false" label="Shift-A" value="Shift-A"/>
+            </choice>
+        </element>
+        <element choice="1" label="Line Name" max_length="40" name="line_name" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="W601 TA MAINLINE" value="W601 TA MAINLINE"/>
+                <element inactive_on_update="false" label="W201 TCF UB2" value="W201 TCF UB2"/>
+                <element inactive_on_update="false" label="W201 TCF DL" value="W201 TCF DL"/>
+                <element inactive_on_update="false" label="Paint Shop" value="Paint Shop"/>
+                <element inactive_on_update="false" label="W201 TCF TL1" value="W201 TCF TL1"/>
+                <element inactive_on_update="false" label="W201 TCF UB1" value="W201 TCF UB1"/>
+                <element inactive_on_update="false" label="W201 TCF TL2" value="W201 TCF TL2"/>
+                <element inactive_on_update="false" label="MB Buffer" value="MB Buffer"/>
+                <element inactive_on_update="false" label="W201 TCF CAI" value="W201 TCF CAI"/>
+                <element inactive_on_update="false" label="W201 TCF EOL" value="W201 TCF EOL"/>
+                <element inactive_on_update="false" label="W201 TCF ENG" value="W201 TCF ENG"/>
+                <element inactive_on_update="false" label="W601 TA TESTLINE" value="W601 TA TESTLINE"/>
+                <element inactive_on_update="false" label="W201 TCF AXEL" value="W201 TCF AXEL"/>
+                <element inactive_on_update="false" label="W201 TCF FEM" value="W201 TCF FEM"/>
+            </choice>
+        </element>
+    </element>
+</database>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="7a72ea53ebdc4390eb98f82000d0cdf8" label="CTD Assets" max_length="40" name="x_aenpl_ot_perfo_0_ctd_assets" type="collection">
+        <element label="Vendor" max_length="40" name="vendor" type="string"/>
+        <element label="Risk level" max_length="40" name="risk_level" type="string"/>
+        <element label="State" max_length="40" name="state" type="string"/>
+        <element label="Custom information" max_length="40" name="custom_information" type="string"/>
+        <element label="Address" max_length="40" name="address" type="string"/>
+        <element label="Protocols" max_length="40" name="protocols" type="string"/>
+        <element label="Ghost" max_length="40" name="ghost" type="string"/>
+        <element label="Name" max_length="40" name="name" type="string"/>
+        <element label="ID" max_length="40" name="id" type="string"/>
+        <element label="Asset type" max_length="40" name="asset_type" type="string"/>
+        <element label="Site Id" max_length="40" name="site_id" type="string"/>
+        <element label="First seen" max_length="40" name="first_seen" type="string"/>
+        <element label="Ip" max_length="40" name="ip" type="string"/>
+        <element label="Virtual zone" max_length="40" name="virtual_zone" type="string"/>
+        <element label="Usb devices" max_length="40" name="usb_devices" type="string"/>
+        <element label="Site name" max_length="40" name="site_name" type="string"/>
+        <element label="Installed programs" max_length="40" name="installed_programs" type="string"/>
+        <element label="Network" max_length="40" name="network" type="string"/>
+        <element label="Resource Id" max_length="40" name="resource_id" type="string"/>
+        <element label="Plc slots" max_length="40" name="plc_slots" type="string"/>
+        <element label="Model" max_length="40" name="model" type="string"/>
+        <element label="Hostname" max_length="40" name="hostname" type="string"/>
+        <element label="Criticality" max_length="40" name="criticality" type="string"/>
+        <element label="Parent id" max_length="40" name="parent_id" type="string"/>
+        <element label="Valid" max_length="40" name="valid" type="string"/>
+        <element label="Custom attribute" max_length="40" name="custom_attribute" type="string"/>
+        <element label="Domain workgroup" max_length="40" name="domain_workgroup" type="string"/>
+        <element label="Parsed" max_length="40" name="parsed" type="string"/>
+        <element label="Serial number" max_length="40" name="serial_number" type="string"/>
+        <element label="Class" max_length="40" name="class" type="string"/>
+        <element label="Firmware" max_length="40" name="firmware" type="string"/>
+        <element label="Mac address" max_length="40" name="mac_address" type="string"/>
+        <element label="Approved" max_length="40" name="approved" type="string"/>
+        <element label="Operation system" max_length="40" name="operation_system" type="string"/>
+    </element>
+</database>

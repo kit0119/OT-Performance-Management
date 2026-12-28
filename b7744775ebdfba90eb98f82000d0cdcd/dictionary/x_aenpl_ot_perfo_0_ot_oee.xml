@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="894ace1beb984390eb98f82000d0cd54" label="OT OEE" max_length="40" name="x_aenpl_ot_perfo_0_ot_oee" type="collection">
+        <element label="Total Loss" max_length="40" name="total_loss" type="string"/>
+        <element label="Availability" max_length="40" name="availability" type="string"/>
+        <element label="Shift" max_length="40" name="shift" type="string"/>
+        <element label="Quality Total" max_length="40" name="quality_total" type="string"/>
+        <element label="Row ID" max_length="40" name="row_id" type="string"/>
+        <element label="Performance" max_length="40" name="performance" type="string"/>
+        <element label="Quality OK" max_length="40" name="quality_ok" type="string"/>
+        <element label="Buyoff Stage" max_length="40" name="buyoff_stage" type="string"/>
+        <element label="Bottle Neck Machine" max_length="32" name="bottle_neck_machine" reference="cmdb_ci_hardware" type="reference"/>
+        <element label="Quality" max_length="40" name="quality" type="string"/>
+        <element label="Operating Time" max_length="40" name="operating_time" type="string"/>
+        <element label="Line ID" max_length="40" name="line_id" type="string"/>
+        <element label="Line Name" max_length="40" name="line_name" type="string"/>
+        <element label="Date" max_length="40" name="date" type="glide_date"/>
+        <element label="Order Start" max_length="40" name="order_start" type="string"/>
+        <element label="Cumulative Target" max_length="40" name="cumulative_target" type="string"/>
+        <element label="SID" max_length="40" name="sid" type="string"/>
+        <element label="Tack Time" max_length="40" name="tack_time" type="string"/>
+        <element label="Target" max_length="40" name="target" type="string"/>
+        <element label="Shop Name" max_length="40" name="shop_name" type="string"/>
+        <element label="Row Insert time" max_length="40" name="row_insert_time" type="glide_date_time"/>
+        <element label="Line OLE" max_length="40" name="line_ole" type="string"/>
+        <index name="index">
+            <element name="bottle_neck_machine"/>
+        </index>
+    </element>
+</database>

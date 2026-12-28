@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="0c5f961beb9c4390eb98f82000d0cda1" label="CTD Alerts" max_length="40" name="x_aenpl_ot_perfo_0_ctd_alerts" type="collection">
+        <element label="Class" max_length="40" name="class" type="string"/>
+        <element label="Alert time" max_length="40" name="alert_time" type="string"/>
+        <element label="Alert description" max_length="40" name="alert_description" type="string"/>
+        <element label="Site name" max_length="40" name="site_name" type="string"/>
+        <element label="Timezone" max_length="40" name="timezone" type="string"/>
+        <element label="Involved assets" max_length="40" name="involved_assets" type="string"/>
+        <element label="Alert id" max_length="40" name="alert_id" type="string"/>
+        <element label="Timestamp" max_length="40" name="timestamp" type="string"/>
+        <element label="Alert score" max_length="40" name="alert_score" type="string"/>
+        <element label="Alert type" max_length="40" name="alert_type" type="string"/>
+    </element>
+</database>
